@@ -26,6 +26,10 @@ O Professores Marketplace oferece uma experiência completa para compradores e v
 
 Clique em "Buscar" no menu superior para acessar a busca avançada. Digite palavras-chave na barra de pesquisa para encontrar recursos específicos. Use os filtros no painel lateral para refinar sua busca por Nível de Ensino, Ano/Série específico, Disciplina, Tipo de Recurso e Faixa de Preço. Expanda "Competências BNCC" para selecionar as 10 competências gerais da Base Nacional Comum Curricular. Para Educação Infantil, filtre por Campos de Experiência. Escolha Temas Transversais como Alfabetização ou Educação Ambiental. Use o menu de ordenação para classificar por "Mais Recentes", "Mais Vendidos", "Menor Preço" ou "Maior Preço".
 
+### Vitrine Pública do Vendedor
+
+Cada vendedor possui uma loja pública personalizada acessível via URL amigável. Clique no nome do vendedor em qualquer página de produto para visitar sua loja. A vitrine exibe foto de perfil, nome da loja, biografia e especialidades do vendedor. Estatísticas públicas mostram total de vendas, avaliação média e quantidade de produtos disponíveis. Todos os produtos publicados do vendedor aparecem organizados em cards com imagem, título, preço e informações educacionais. Vendedores configuram sua URL personalizada em Configurações usando formato "/loja/seu-nome" com validação de unicidade.
+
 ### Preview Gratuito de Produtos
 
 Ao visualizar um produto, procure pelo botão "Baixar Preview Grátis" na lateral direita. Vendedores podem disponibilizar um PDF de preview que mostra amostras do material completo. Clique no botão para fazer download instantâneo sem necessidade de compra. Use o preview para avaliar a qualidade e adequação do recurso antes de decidir pela compra.
@@ -36,7 +40,7 @@ Após comprar um recurso, você pode avaliá-lo para ajudar outros professores. 
 
 ### Para Compradores
 
-Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Baixe o preview gratuito quando disponível para avaliar o material. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
+Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Visite a loja pública do vendedor clicando no nome dele. Baixe o preview gratuito quando disponível para avaliar o material. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
 
 ### Para Vendedores - Upload de Produtos
 
@@ -46,13 +50,13 @@ Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Ace
 
 No dashboard do vendedor, clique em "Criar Bundle" para agrupar produtos com desconto. Digite um título atrativo como "Kit Completo de Alfabetização" e uma descrição opcional. Defina o desconto percentual (0-100%) que será aplicado sobre o preço total. Opcionalmente, faça upload de uma imagem de capa para o bundle. Na seção "Selecione os Produtos", marque pelo menos 2 produtos da sua loja que farão parte do bundle. O sistema calcula automaticamente o preço total, desconto aplicado e economia para o comprador. Escolha entre "Rascunho" ou "Publicado" e clique em "Criar Bundle".
 
+### Para Vendedores - Personalizar Vitrine da Loja
+
+No dashboard do vendedor, clique em "Configurações" para personalizar sua vitrine pública. Na seção "URL da Loja", digite um slug único usando apenas letras minúsculas, números e hífens. Clique em "Atualizar" para salvar sua URL personalizada no formato "/loja/seu-slug". O sistema valida unicidade e exibe link clicável para sua loja. Digite um "Nome da Loja" atrativo que represente sua marca. Cole a URL de uma foto de perfil hospedada online para dar identidade visual. Escreva uma "Biografia" de até 2000 caracteres contando sobre sua experiência como educador. Adicione "Especialidades" como Alfabetização ou Matemática. Clique em "Salvar Alterações" para atualizar. Todas essas informações aparecem publicamente na sua vitrine.
+
 ### Analytics de Vendas para Vendedores
 
 No dashboard do vendedor, clique em "Analytics" para acessar relatórios detalhados de desempenho. Selecione o período de análise (últimas 24 horas, última semana, último mês ou todo período) no menu superior direito. Visualize Total de Vendas e Receita Total em cards destacados. O gráfico de linha mostra vendas e receita ao longo dos últimos 30 dias, permitindo identificar tendências e picos de vendas. A seção "Produtos Mais Vendidos" exibe um ranking dos seus produtos por número de vendas e receita gerada. A seção "Taxa de Conversão" mostra quantas visualizações cada produto recebe versus quantas vendas efetiva, ajudando a identificar produtos com boa descrição e precificação.
-
-### Personalização da Loja
-
-No dashboard do vendedor, clique em "Configurações" para personalizar o perfil público da sua loja. Digite um "Nome da Loja" atrativo que represente sua marca. Cole a URL de uma foto de perfil hospedada online para dar identidade visual à sua loja. Escreva uma "Biografia" de até 2000 caracteres contando sobre sua experiência como educador e o que torna seus materiais especiais. Adicione "Especialidades" como Alfabetização, Matemática ou Jogos Educativos para ajudar compradores a entender suas áreas de expertise. Clique em "Salvar Alterações" para atualizar seu perfil. Essas informações serão exibidas publicamente para os compradores.
 
 ### Gerenciamento de Avaliações para Vendedores
 
@@ -80,4 +84,4 @@ Em "Settings → Domains", modifique o prefixo do domínio auto-gerado (xxx.manu
 
 ## Próximos Passos
 
-Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Comece criando seus primeiros produtos com upload de arquivos reais e previews gratuitos, agrupe produtos em bundles com desconto, personalize sua loja com foto e biografia, acompanhe suas vendas no Analytics, ou explore os recursos disponíveis como comprador!
+Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Comece criando sua vitrine personalizada com URL única, faça upload de produtos com previews gratuitos, agrupe materiais em bundles com desconto, responda avaliações para construir confiança, ou explore as lojas de outros professores!

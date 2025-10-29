@@ -216,6 +216,37 @@ export const appRouter = router({
       }),
   }),
 
+  storefront: router({
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        const seller = await db.getSellerBySlug(input.slug);
+        if (!seller) {
+          throw new Error('Loja não encontrada');
+        }
+        return db.getSellerStorefrontData(seller.id);
+      }),
+
+    updateSlug: protectedProcedure
+      .input(z.object({ slug: z.string().min(3).max(100) }))
+      .mutation(async ({ ctx, input }) => {
+        // Validate slug format
+        const slugRegex = /^[a-z0-9-]+$/;
+        if (!slugRegex.test(input.slug)) {
+          throw new Error('O slug deve conter apenas letras minúsculas, números e hífens');
+        }
+
+        await db.updateSellerStorefrontSlug(ctx.user.id, input.slug);
+        return { success: true };
+      }),
+
+    generateSlug: protectedProcedure
+      .input(z.object({ name: z.string() }))
+      .query(({ input }) => {
+        return { slug: db.generateSlugFromName(input.name) };
+      }),
+  }),
+
   seller: router({
     updateProfile: protectedProcedure
       .input(z.object({

@@ -11,6 +11,7 @@ import BuyerDashboard from "./pages/BuyerDashboard";
 import AccountSetup from "./pages/AccountSetup";
 import UploadProduct from "./pages/UploadProduct";
 import CreateBundle from "./pages/CreateBundle";
+import Storefront from "./pages/Storefront";
 import Search from "./pages/Search";
 import SellerReviews from "./pages/SellerReviews";
 import SellerAnalytics from "./pages/SellerAnalytics";
@@ -22,6 +23,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path="/buscar" component={Search} />
       <Route path="/produto/:id" component={ProductDetail} />
+      <Route path="/loja/:slug" component={Storefront} />
       <Route path="/vendedor/dashboard" component={SellerDashboard} />
       <Route path="/vendedor/upload" component={UploadProduct} />
       <Route path="/vendedor/criar-bundle" component={CreateBundle} />

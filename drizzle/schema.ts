@@ -23,6 +23,7 @@ export const users = mysqlTable("users", {
   bio: text("bio"),
   specialties: text("specialties"), // JSON array of specialties
   storeName: varchar("storeName", { length: 200 }),
+  storefrontSlug: varchar("storefrontSlug", { length: 100 }).unique(), // URL-friendly slug for public storefront
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),

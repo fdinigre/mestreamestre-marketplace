@@ -108,7 +108,15 @@ export default function ProductDetail() {
                   {seller && (
                     <div className="flex items-center gap-2">
                       <User className="w-4 h-4" />
-                      <span>{seller.name}</span>
+                      {seller.storefrontSlug ? (
+                        <Link href={`/loja/${seller.storefrontSlug}`}>
+                          <a className="text-blue-600 hover:underline font-medium">
+                            {seller.storeName || seller.name}
+                          </a>
+                        </Link>
+                      ) : (
+                        <span>{seller.storeName || seller.name}</span>
+                      )}
                     </div>
                   )}
                   {stats && stats.totalReviews > 0 && (

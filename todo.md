@@ -147,3 +147,17 @@
 - [ ] Adicionar bundles ao dashboard do vendedor (listagem)
 - [ ] Exibir bundles disponíveis na página inicial
 - [ ] Adicionar badge "Bundle" nos cards de produtos que fazem parte de bundles
+
+
+## Vitrine Pública do Vendedor
+
+- [x] Adicionar campo de slug/URL personalizada ao perfil do vendedor
+- [x] Criar página pública de vitrine do vendedor (`/loja/:slug`)
+- [x] Exibir informações do vendedor (nome, foto, biografia, especialidades)
+- [x] Mostrar estatísticas públicas (total de vendas, avaliação média)
+- [x] Listar todos os produtos publicados do vendedor
+- [x] Adicionar link para a loja do vendedor nas páginas de produto
+- [x] Permitir personalização do slug na página de configurações
+- [x] Validar unicidade do slug
+- [x] Implementar SEO-friendly URLs
+- [ ] Adicionar botão "Visitar Minha Loja" no dashboard do vendedor

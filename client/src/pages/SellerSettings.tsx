@@ -20,6 +20,7 @@ export default function SellerSettings() {
   const [specialties, setSpecialties] = useState<string[]>([]);
   const [newSpecialty, setNewSpecialty] = useState("");
   const [profileImageUrl, setProfileImageUrl] = useState("");
+  const [storefrontSlug, setStorefrontSlug] = useState("");
 
   useEffect(() => {
     if (profile) {
@@ -27,10 +28,22 @@ export default function SellerSettings() {
       setBio(profile.bio || "");
       setSpecialties(profile.specialties || []);
       setProfileImageUrl(profile.profileImageUrl || "");
+      setStorefrontSlug(user?.storefrontSlug || "");
     }
-  }, [profile]);
+  }, [profile, user]);
 
   const utils = trpc.useUtils();
+  
+  const updateSlug = trpc.storefront.updateSlug.useMutation({
+    onSuccess: () => {
+      toast.success("URL da loja atualizada com sucesso!");
+      utils.auth.me.invalidate();
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
   const updateProfile = trpc.seller.updateProfile.useMutation({
     onSuccess: () => {
       toast.success("Perfil atualizado com sucesso!");
@@ -120,6 +133,44 @@ export default function SellerSettings() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Storefront Slug */}
+              <div className="space-y-2">
+                <Label htmlFor="storefrontSlug">URL da Loja</Label>
+                <div className="flex gap-2">
+                  <div className="flex-1">
+                    <div className="flex items-center">
+                      <span className="px-3 py-2 bg-gray-100 border border-r-0 rounded-l-md text-sm text-gray-600">
+                        /loja/
+                      </span>
+                      <Input
+                        id="storefrontSlug"
+                        value={storefrontSlug}
+                        onChange={(e) => setStorefrontSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'))}
+                        placeholder="seu-nome"
+                        className="rounded-l-none"
+                        maxLength={100}
+                      />
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    onClick={() => updateSlug.mutate({ slug: storefrontSlug })}
+                    disabled={!storefrontSlug || updateSlug.isPending}
+                    variant="outline"
+                  >
+                    {updateSlug.isPending ? "Salvando..." : "Atualizar"}
+                  </Button>
+                </div>
+                {user?.storefrontSlug && (
+                  <p className="text-xs text-green-600">
+                    Sua loja está em: <a href={`/loja/${user.storefrontSlug}`} target="_blank" rel="noopener noreferrer" className="underline">/loja/{user.storefrontSlug}</a>
+                  </p>
+                )}
+                <p className="text-xs text-gray-500">
+                  Use apenas letras minúsculas, números e hífens
+                </p>
+              </div>
+
               {/* Store Name */}
               <div className="space-y-2">
                 <Label htmlFor="storeName">Nome da Loja</Label>

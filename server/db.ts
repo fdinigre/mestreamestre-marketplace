@@ -685,3 +685,79 @@ export async function deleteBundle(id: number) {
   // Delete bundle
   await db.delete(bundles).where(eq(bundles.id, id));
 }
+
+
+// ========== SELLER STOREFRONT ==========
+
+export async function getSellerBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(users).where(eq(users.storefrontSlug, slug)).limit(1);
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function getSellerStorefrontData(sellerId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  // Get seller info
+  const seller = await getUserById(sellerId);
+  if (!seller) return null;
+
+  // Get seller's published products
+  const sellerProducts = await db
+    .select()
+    .from(products)
+    .where(and(eq(products.sellerId, sellerId), eq(products.status, 'published')))
+    .orderBy(desc(products.createdAt));
+
+  // Calculate total sales
+  const totalSales = sellerProducts.reduce((sum, p) => sum + p.salesCount, 0);
+
+  // Calculate average rating across all seller's products
+  const reviewsResult = await db
+    .select({
+      avgRating: sql<number>`AVG(${reviews.rating})`,
+      totalReviews: sql<number>`COUNT(${reviews.id})`,
+    })
+    .from(reviews)
+    .innerJoin(products, eq(reviews.productId, products.id))
+    .where(eq(products.sellerId, sellerId));
+
+  const avgRating = reviewsResult[0]?.avgRating || 0;
+  const totalReviews = reviewsResult[0]?.totalReviews || 0;
+
+  return {
+    seller,
+    products: sellerProducts,
+    stats: {
+      totalSales,
+      totalProducts: sellerProducts.length,
+      averageRating: Number(avgRating),
+      totalReviews: Number(totalReviews),
+    },
+  };
+}
+
+export async function updateSellerStorefrontSlug(userId: number, slug: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Check if slug is already taken
+  const existing = await db.select().from(users).where(eq(users.storefrontSlug, slug)).limit(1);
+  if (existing.length > 0 && existing[0].id !== userId) {
+    throw new Error("Este slug já está em uso. Por favor, escolha outro.");
+  }
+
+  await db.update(users).set({ storefrontSlug: slug }).where(eq(users.id, userId));
+}
+
+export function generateSlugFromName(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize('NFD') // Decompose accented characters
+    .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
+    .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric with hyphens
+    .replace(/^-+|-+$/g, ''); // Remove leading/trailing hyphens
+}
