@@ -3,12 +3,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store } from "lucide-react";
+import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
   const { data: cartCount } = trpc.cart.getCount.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+  const { data: notificationCount } = trpc.notifications.unreadCount.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+  const { data: favoritesCount } = trpc.favorites.count.useQuery(undefined, {
     enabled: isAuthenticated,
   });
   const { data: products, isLoading } = trpc.products.list.useQuery({ limit: 12 });
@@ -27,9 +33,29 @@ export default function Home() {
               </a>
             </Link>
             
-            <nav className="flex items-center gap-4">
+            <nav className="flex items-center gap-2">
               {isAuthenticated && user ? (
                 <>
+                  <Link href="/notificacoes">
+                    <Button variant="ghost" size="sm" className="relative">
+                      <Bell className="w-5 h-5" />
+                      {notificationCount && notificationCount.count > 0 && (
+                        <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                          {notificationCount.count}
+                        </span>
+                      )}
+                    </Button>
+                  </Link>
+                  <Link href="/favoritos">
+                    <Button variant="ghost" size="sm" className="relative">
+                      <Heart className="w-5 h-5" />
+                      {favoritesCount && favoritesCount.count > 0 && (
+                        <span className="absolute -top-1 -right-1 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                          {favoritesCount.count}
+                        </span>
+                      )}
+                    </Button>
+                  </Link>
                   <Link href="/carrinho">
                     <Button variant="outline" size="sm" className="relative">
                       <ShoppingCart className="w-4 h-4 mr-2" />

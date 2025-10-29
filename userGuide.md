@@ -4,7 +4,7 @@
 
 **Propósito:** Compre e venda recursos educacionais digitais criados por professores brasileiros. Encontre atividades, planos de aula, jogos educativos e materiais didáticos alinhados com a BNCC.
 
-**Acesso:** Público para navegação e busca. Login necessário para comprar, vender ou avaliar recursos.
+**Acesso:** Público para navegação e busca. Login necessário para comprar, vender, favoritar ou avaliar recursos.
 
 ## Powered by Manus
 
@@ -21,6 +21,14 @@ O Professores Marketplace é construído com tecnologias modernas e escaláveis 
 ## Usando Seu Website
 
 O Professores Marketplace oferece uma experiência completa para compradores e vendedores de recursos educacionais.
+
+### Sistema de Notificações
+
+Clique no ícone de sino no menu superior para acessar suas notificações. O contador vermelho mostra quantas notificações não lidas você possui. Vendedores recebem notificações sobre novas vendas e avaliações. Compradores são notificados sobre confirmações de compra e respostas dos vendedores às suas avaliações. Na página de notificações, clique no ícone de check para marcar individualmente como lida ou use "Marcar todas como lidas" no topo. Exclua notificações antigas clicando no ícone de lixeira. Cada notificação tem um link direto para o produto relacionado.
+
+### Favoritos e Wishlist
+
+Salve produtos que você gostou clicando no ícone de coração. Na página do produto, clique em "Adicionar aos Favoritos" para salvar. O ícone de coração no menu superior mostra quantos produtos você favoritou. Acesse "/favoritos" para ver sua lista completa de produtos salvos. Na página de favoritos, adicione produtos ao carrinho diretamente ou remova da lista. Use favoritos para criar uma wishlist de materiais que pretende adquirir futuramente.
 
 ### Carrinho de Compras
 
@@ -48,7 +56,7 @@ Após comprar um recurso, você pode avaliá-lo para ajudar outros professores. 
 
 ### Para Compradores
 
-Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Visite a loja pública do vendedor clicando no nome dele. Baixe o preview gratuito quando disponível para avaliar o material. Clique em "Adicionar ao Carrinho" para incluir produtos. Acesse o carrinho clicando no ícone no menu superior. Revise os itens e clique em "Finalizar Compra". Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
+Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Visite a loja pública do vendedor clicando no nome dele. Baixe o preview gratuito quando disponível para avaliar o material. Clique em "Adicionar ao Carrinho" para incluir produtos ou "Adicionar aos Favoritos" para salvar para depois. Acesse o carrinho clicando no ícone no menu superior. Revise os itens e clique em "Finalizar Compra". Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
 
 ### Para Vendedores - Upload de Produtos
 
@@ -80,7 +88,7 @@ Acesse "Settings → General" para personalizar o nome e logo do marketplace. Mo
 
 ### Banco de Dados
 
-Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras, avaliações, bundles e carrinho. Use a interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
+Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras, avaliações, bundles, carrinho, notificações e favoritos. Use a interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
 
 ### Dashboard e Analytics
 
@@ -92,4 +100,4 @@ Em "Settings → Domains", modifique o prefixo do domínio auto-gerado (xxx.manu
 
 ## Próximos Passos
 
-Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Experimente adicionar produtos ao carrinho, explore recursos gratuitos, crie sua vitrine personalizada com URL única, ou agrupe materiais em bundles com desconto!
+Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Experimente adicionar produtos aos favoritos, receba notificações sobre vendas e avaliações, ou explore a wishlist para salvar materiais interessantes!

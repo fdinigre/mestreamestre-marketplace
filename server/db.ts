@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { bundles, bundleProducts, carts, cartItems, categories, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
+import { bundles, bundleProducts, carts, cartItems, categories, favorites, notifications, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -263,6 +263,30 @@ export async function createPurchase(purchase: InsertPurchase) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const result = await db.insert(purchases).values(purchase);
+  
+  // Get product info for notifications
+  const product = await db.select().from(products).where(eq(products.id, purchase.productId)).limit(1);
+  
+  if (product.length > 0 && purchase.buyerId && purchase.sellerId) {
+    // Notify seller about new sale
+    await createNotification({
+      userId: purchase.sellerId,
+      type: "new_sale",
+      title: "Nova Venda!",
+      message: `Você vendeu "${product[0].title}" por R$ ${(purchase.amount / 100).toFixed(2)}`,
+      relatedId: purchase.productId,
+    });
+
+    // Notify buyer about purchase confirmation
+    await createNotification({
+      userId: purchase.buyerId,
+      type: "purchase_confirmation",
+      title: "Compra Confirmada!",
+      message: `Sua compra de "${product[0].title}" foi confirmada. Acesse seus downloads em Minhas Compras.`,
+      relatedId: purchase.productId,
+    });
+  }
+  
   return Number(result[0].insertId);
 }
 
@@ -292,6 +316,21 @@ export async function createReview(review: InsertReview) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const result = await db.insert(reviews).values(review);
+  
+  // Get product and seller info for notification
+  const product = await db.select().from(products).where(eq(products.id, review.productId)).limit(1);
+  
+  if (product.length > 0) {
+    // Notify seller about new review
+    await createNotification({
+      userId: product[0].sellerId,
+      type: "new_review",
+      title: "Nova Avaliação!",
+      message: `Seu produto "${product[0].title}" recebeu uma avaliação de ${review.rating} estrelas`,
+      relatedId: review.productId,
+    });
+  }
+  
   return Number(result[0].insertId);
 }
 
@@ -391,6 +430,15 @@ export async function addSellerResponse(reviewId: number, sellerId: number, resp
       sellerRespondedAt: new Date(),
     })
     .where(eq(reviews.id, reviewId));
+  
+  // Notify buyer about seller response
+  await createNotification({
+    userId: reviewData[0].review.buyerId,
+    type: "seller_response",
+    title: "O vendedor respondeu sua avaliação!",
+    message: `O vendedor respondeu sua avaliação do produto "${reviewData[0].product.title}"`,
+    relatedId: reviewData[0].product.id,
+  });
 }
 
 export async function getSellerReviewStats(sellerId: number) {
@@ -856,6 +904,146 @@ export async function getCartCount(userId: number) {
     .select({ count: sql<number>`COUNT(*)` })
     .from(cartItems)
     .where(eq(cartItems.cartId, cart.id));
+
+  return Number(result[0]?.count || 0);
+}
+
+
+// ========== NOTIFICATIONS ==========
+
+export async function createNotification(notification: {
+  userId: number;
+  type: "new_sale" | "new_review" | "seller_response" | "purchase_confirmation";
+  title: string;
+  message: string;
+  relatedId?: number;
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(notifications).values(notification);
+}
+
+export async function getUserNotifications(userId: number, limit = 50) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select()
+    .from(notifications)
+    .where(eq(notifications.userId, userId))
+    .orderBy(desc(notifications.createdAt))
+    .limit(limit);
+}
+
+export async function getUnreadNotificationCount(userId: number) {
+  const db = await getDb();
+  if (!db) return 0;
+
+  const result = await db
+    .select({ count: sql<number>`COUNT(*)` })
+    .from(notifications)
+    .where(and(eq(notifications.userId, userId), eq(notifications.isRead, 0)));
+
+  return Number(result[0]?.count || 0);
+}
+
+export async function markNotificationAsRead(notificationId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(notifications)
+    .set({ isRead: 1 })
+    .where(eq(notifications.id, notificationId));
+}
+
+export async function markAllNotificationsAsRead(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(notifications)
+    .set({ isRead: 1 })
+    .where(and(eq(notifications.userId, userId), eq(notifications.isRead, 0)));
+}
+
+export async function deleteNotification(notificationId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.delete(notifications).where(eq(notifications.id, notificationId));
+}
+
+// ========== FAVORITES/WISHLIST ==========
+
+export async function addToFavorites(userId: number, productId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Check if already favorited
+  const existing = await db
+    .select()
+    .from(favorites)
+    .where(and(eq(favorites.userId, userId), eq(favorites.productId, productId)))
+    .limit(1);
+
+  if (existing.length > 0) {
+    throw new Error("Produto já está nos favoritos");
+  }
+
+  await db.insert(favorites).values({ userId, productId });
+}
+
+export async function removeFromFavorites(userId: number, productId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .delete(favorites)
+    .where(and(eq(favorites.userId, userId), eq(favorites.productId, productId)));
+}
+
+export async function getUserFavorites(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const result = await db
+    .select({
+      id: favorites.id,
+      productId: favorites.productId,
+      createdAt: favorites.createdAt,
+      product: products,
+    })
+    .from(favorites)
+    .innerJoin(products, eq(favorites.productId, products.id))
+    .where(eq(favorites.userId, userId))
+    .orderBy(desc(favorites.createdAt));
+
+  return result;
+}
+
+export async function isFavorited(userId: number, productId: number) {
+  const db = await getDb();
+  if (!db) return false;
+
+  const result = await db
+    .select()
+    .from(favorites)
+    .where(and(eq(favorites.userId, userId), eq(favorites.productId, productId)))
+    .limit(1);
+
+  return result.length > 0;
+}
+
+export async function getFavoritesCount(userId: number) {
+  const db = await getDb();
+  if (!db) return 0;
+
+  const result = await db
+    .select({ count: sql<number>`COUNT(*)` })
+    .from(favorites)
+    .where(eq(favorites.userId, userId));
 
   return Number(result[0]?.count || 0);
 }

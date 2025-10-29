@@ -188,3 +188,33 @@
 - [ ] Criar seção de produtos gratuitos na homepage
 - [x] Permitir adicionar produtos gratuitos ao carrinho
 - [x] Checkout simplificado para produtos gratuitos (sem pagamento)
+
+
+## Sistema de Notificações
+
+- [x] Criar tabela de notificações no banco de dados
+- [x] Implementar notificação de nova venda para vendedor
+- [x] Implementar notificação de nova avaliação para vendedor
+- [x] Implementar notificação de resposta do vendedor para comprador
+- [x] Implementar notificação de confirmação de compra para comprador
+- [x] Criar ícone de notificações no header com contador
+- [ ] Criar dropdown de notificações no header
+- [x] Criar página de todas as notificações
+- [x] Implementar marcar notificação como lida
+- [x] Implementar marcar todas como lidas
+- [x] Adicionar badge de notificações não lidas
+- [x] Implementar exclusão de notificações antigas
+
+## Sistema de Favoritos e Wishlist
+
+- [x] Criar tabela de favoritos no banco de dados
+- [x] Implementar adicionar produto aos favoritos
+- [x] Implementar remover produto dos favoritos
+- [x] Adicionar botão de favoritar na página do produto
+- [ ] Adicionar ícone de coração nos cards de produtos
+- [x] Criar página de favoritos/wishlist
+- [x] Exibir lista de produtos favoritados
+- [ ] Implementar notificação quando produto favorito entra em promoção
+- [x] Adicionar contador de favoritos no header
+- [x] Permitir adicionar ao carrinho direto da wishlist
+- [ ] Mostrar status "Já comprado" em produtos favoritados

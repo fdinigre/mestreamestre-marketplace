@@ -268,6 +268,65 @@ export const appRouter = router({
     }),
   }),
 
+  notifications: router({
+    list: protectedProcedure.query(async ({ ctx }) => {
+      return db.getUserNotifications(ctx.user.id);
+    }),
+
+    unreadCount: protectedProcedure.query(async ({ ctx }) => {
+      return { count: await db.getUnreadNotificationCount(ctx.user.id) };
+    }),
+
+    markAsRead: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.markNotificationAsRead(input.id);
+        return { success: true };
+      }),
+
+    markAllAsRead: protectedProcedure.mutation(async ({ ctx }) => {
+      await db.markAllNotificationsAsRead(ctx.user.id);
+      return { success: true };
+    }),
+
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteNotification(input.id);
+        return { success: true };
+      }),
+  }),
+
+  favorites: router({
+    list: protectedProcedure.query(async ({ ctx }) => {
+      return db.getUserFavorites(ctx.user.id);
+    }),
+
+    count: protectedProcedure.query(async ({ ctx }) => {
+      return { count: await db.getFavoritesCount(ctx.user.id) };
+    }),
+
+    isFavorited: protectedProcedure
+      .input(z.object({ productId: z.number() }))
+      .query(async ({ ctx, input }) => {
+        return { isFavorited: await db.isFavorited(ctx.user.id, input.productId) };
+      }),
+
+    add: protectedProcedure
+      .input(z.object({ productId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        await db.addToFavorites(ctx.user.id, input.productId);
+        return { success: true };
+      }),
+
+    remove: protectedProcedure
+      .input(z.object({ productId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        await db.removeFromFavorites(ctx.user.id, input.productId);
+        return { success: true };
+      }),
+  }),
+
   storefront: router({
     getBySlug: publicProcedure
       .input(z.object({ slug: z.string() }))

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, BookOpen, ShoppingCart, User, Download, Plus } from "lucide-react";
+import { ArrowLeft, BookOpen, ShoppingCart, User, Download, Plus, Heart } from "lucide-react";
 import ReviewList from "@/components/ReviewList";
 import ReviewForm from "@/components/ReviewForm";
 import { Link, useParams } from "wouter";
@@ -28,6 +28,10 @@ export default function ProductDetail() {
     { productId },
     { enabled: isAuthenticated }
   );
+  const { data: isFavoritedData } = trpc.favorites.isFavorited.useQuery(
+    { productId },
+    { enabled: isAuthenticated }
+  );
 
   const utils = trpc.useUtils();
   const addToCart = trpc.cart.addItem.useMutation({
@@ -39,6 +43,40 @@ export default function ProductDetail() {
       toast.error(error.message);
     },
   });
+
+  const toggleFavorite = trpc.favorites.add.useMutation({
+    onSuccess: () => {
+      toast.success("Adicionado aos favoritos!");
+      utils.favorites.isFavorited.invalidate();
+      utils.favorites.count.invalidate();
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const removeFavorite = trpc.favorites.remove.useMutation({
+    onSuccess: () => {
+      toast.success("Removido dos favoritos");
+      utils.favorites.isFavorited.invalidate();
+      utils.favorites.count.invalidate();
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const handleToggleFavorite = () => {
+    if (!isAuthenticated) {
+      window.location.href = getLoginUrl();
+      return;
+    }
+    if (isFavoritedData?.isFavorited) {
+      removeFavorite.mutate({ productId });
+    } else {
+      toggleFavorite.mutate({ productId });
+    }
+  };
 
   if (isLoading) {
     return (
@@ -200,15 +238,29 @@ export default function ProductDetail() {
                     </Link>
                   </div>
                 ) : isAuthenticated ? (
-                  <Button 
-                    className="w-full mb-4" 
-                    size="lg"
-                    onClick={() => addToCart.mutate({ productId })}
-                    disabled={addToCart.isPending}
-                  >
-                    <Plus className="w-5 h-5 mr-2" />
-                    {addToCart.isPending ? "Adicionando..." : "Adicionar ao Carrinho"}
-                  </Button>
+                  <>
+                    <Button 
+                      className="w-full mb-3" 
+                      size="lg"
+                      onClick={() => addToCart.mutate({ productId })}
+                      disabled={addToCart.isPending}
+                    >
+                      <Plus className="w-5 h-5 mr-2" />
+                      {addToCart.isPending ? "Adicionando..." : "Adicionar ao Carrinho"}
+                    </Button>
+                    <Button
+                      variant={isFavoritedData?.isFavorited ? "default" : "outline"}
+                      className="w-full mb-4"
+                      size="lg"
+                      onClick={handleToggleFavorite}
+                      disabled={toggleFavorite.isPending || removeFavorite.isPending}
+                    >
+                      <Heart 
+                        className={`w-5 h-5 mr-2 ${isFavoritedData?.isFavorited ? 'fill-current' : ''}`} 
+                      />
+                      {isFavoritedData?.isFavorited ? "Remover dos Favoritos" : "Adicionar aos Favoritos"}
+                    </Button>
+                  </>
                 ) : (
                   <a href={getLoginUrl()}>
                     <Button className="w-full mb-4" size="lg">
