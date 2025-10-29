@@ -4,7 +4,7 @@
 
 **Propósito:** Compre e venda recursos educacionais digitais criados por professores brasileiros. Encontre atividades, planos de aula, jogos educativos e materiais didáticos alinhados com a BNCC.
 
-**Acesso:** Público para navegação e busca. Login necessário para comprar ou vender.
+**Acesso:** Público para navegação e busca. Login necessário para comprar, vender ou avaliar recursos.
 
 ## Powered by Manus
 
@@ -26,13 +26,17 @@ O Professores Marketplace oferece uma experiência completa para compradores e v
 
 Clique em "Buscar" no menu superior para acessar a busca avançada. Digite palavras-chave na barra de pesquisa para encontrar recursos específicos. Use os filtros no painel lateral para refinar sua busca por Nível de Ensino (Educação Infantil, Fundamental ou Médio), Ano/Série específico, Disciplina (Português, Matemática, Ciências, etc.), Tipo de Recurso (Atividades, Planos de Aula, Jogos, etc.) e Faixa de Preço. Expanda "Competências BNCC" para selecionar as 10 competências gerais da Base Nacional Comum Curricular que o recurso deve desenvolver. Para Educação Infantil, filtre por Campos de Experiência como "O eu, o outro e o nós" ou "Corpo, gestos e movimentos". Escolha Temas Transversais como Alfabetização, Educação Ambiental ou Diversidade. Use o menu de ordenação para classificar por "Mais Recentes", "Mais Vendidos", "Menor Preço" ou "Maior Preço". O contador mostra quantos filtros estão ativos, e você pode clicar em "Limpar" para remover todos.
 
+### Sistema de Avaliações
+
+Após comprar um recurso, você pode avaliá-lo para ajudar outros professores. Acesse a página do produto e role até a seção de avaliação. Selecione de 1 a 5 estrelas (1 = Muito insatisfeito, 5 = Muito satisfeito) e escreva um comentário opcional sobre sua experiência. Clique em "Enviar Avaliação" para publicar. Você só pode avaliar produtos que comprou e apenas uma vez por produto. Veja a média de avaliações e comentários de outros professores na página de cada recurso para tomar decisões informadas.
+
 ### Para Compradores
 
-Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, número de páginas, nível de ensino e avaliações de outros professores. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos em formato PDF, DOC ou outros formatos disponíveis.
+Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e estatísticas. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
 
 ### Para Vendedores
 
-Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior para ver seu dashboard com estatísticas de vendas, receita total e produtos publicados. Clique em "Adicionar Produto" para criar um novo recurso. Preencha o formulário com título, descrição detalhada, preço em reais, categoria, nível de ensino e disciplina. Faça upload da imagem de capa (recomendado 800x600px) e do arquivo do produto (PDF, DOC, PPT ou ZIP). Escolha entre salvar como rascunho ou publicar imediatamente. Acompanhe suas vendas e visualizações no dashboard. Edite produtos existentes clicando em "Editar" na lista de produtos.
+Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior para ver seu dashboard com estatísticas de vendas, receita total e produtos publicados. Clique em "Adicionar Produto" para criar um novo recurso. Preencha o formulário com título, descrição detalhada, preço em reais, categoria, nível de ensino e disciplina. Faça upload da imagem de capa (recomendado 800x600px) e do arquivo do produto (PDF, DOC, PPT ou ZIP). Escolha entre salvar como rascunho ou publicar imediatamente. Acompanhe suas vendas e visualizações no dashboard.
 
 ## Gerenciando Seu Website
 
@@ -56,6 +60,6 @@ Em "Settings → Domains", modifique o prefixo do domínio auto-gerado (xxx.manu
 
 ## Próximos Passos
 
-Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Você pode pedir para implementar sistema de pagamento integrado, adicionar mais filtros, criar sistema de avaliações com comentários, ou personalizar o design e cores do marketplace.
+Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Você pode pedir para implementar sistema de pagamento integrado, adicionar mais filtros, personalizar o design ou qualquer outra melhoria.
 
-Comece adicionando seus primeiros produtos como vendedor ou explore os recursos disponíveis como comprador usando os filtros BNCC para encontrar exatamente o que precisa!
+Comece adicionando seus primeiros produtos como vendedor ou explore os recursos disponíveis como comprador. Use os filtros BNCC para encontrar exatamente o que precisa e avalie os recursos para ajudar a comunidade de professores!

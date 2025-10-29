@@ -76,3 +76,18 @@
 - [ ] Atualizar formulário de upload com novos campos BNCC
 - [x] Criar interface de busca e filtros na homepage
 - [x] Implementar página de resultados de busca
+
+## Sistema de Avaliações e Reviews
+
+- [x] Criar procedimento tRPC para adicionar review
+- [x] Criar procedimento tRPC para listar reviews de um produto
+- [x] Criar procedimento tRPC para calcular média de avaliações
+- [x] Adicionar validação para permitir apenas compradores avaliarem
+- [x] Criar componente de formulário de avaliação
+- [x] Criar componente de exibição de reviews
+- [x] Adicionar sistema de estrelas (1-5)
+- [x] Permitir comentários de texto nas avaliações
+- [x] Exibir média de avaliações na página do produto
+- [x] Exibir lista de reviews na página do produto
+- [ ] Adicionar reviews ao card de produto (média e quantidade)
+- [ ] Implementar ordenação de reviews (mais recentes, mais úteis)

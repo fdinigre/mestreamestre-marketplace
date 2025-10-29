@@ -3,7 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, BookOpen, ShoppingCart, Star, User } from "lucide-react";
+import { ArrowLeft, BookOpen, ShoppingCart, User } from "lucide-react";
+import ReviewList from "@/components/ReviewList";
+import ReviewForm from "@/components/ReviewForm";
 import { Link, useParams } from "wouter";
 
 export default function ProductDetail() {
@@ -16,8 +18,12 @@ export default function ProductDetail() {
     { id: product?.sellerId || 0 },
     { enabled: !!product?.sellerId }
   );
-  const { data: reviews } = trpc.reviews.getByProduct.useQuery({ productId });
+  const { data: stats } = trpc.reviews.getStats.useQuery({ productId });
   const { data: hasPurchased } = trpc.purchases.checkPurchased.useQuery(
+    { productId },
+    { enabled: isAuthenticated }
+  );
+  const { data: canReview } = trpc.reviews.canUserReview.useQuery(
     { productId },
     { enabled: isAuthenticated }
   );
@@ -43,9 +49,7 @@ export default function ProductDetail() {
     );
   }
 
-  const averageRating = reviews && reviews.length > 0
-    ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length
-    : 0;
+
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -107,10 +111,10 @@ export default function ProductDetail() {
                       <span>{seller.name}</span>
                     </div>
                   )}
-                  {reviews && reviews.length > 0 && (
+                  {stats && stats.totalReviews > 0 && (
                     <div className="flex items-center gap-2">
-                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      <span>{averageRating.toFixed(1)} ({reviews.length} avaliações)</span>
+                      <span className="text-yellow-500">★</span>
+                      <span>{stats.averageRating.toFixed(1)} ({stats.totalReviews} {stats.totalReviews === 1 ? 'avaliação' : 'avaliações'})</span>
                     </div>
                   )}
                   <span>{product.viewCount} visualizações</span>
@@ -141,35 +145,17 @@ export default function ProductDetail() {
               </CardContent>
             </Card>
 
-            {/* Reviews */}
-            {reviews && reviews.length > 0 && (
-              <Card className="mt-6">
-                <CardContent className="p-6">
-                  <h2 className="text-xl font-semibold mb-4">Avaliações</h2>
-                  <div className="space-y-4">
-                    {reviews.map((review) => (
-                      <div key={review.id} className="border-b pb-4 last:border-0">
-                        <div className="flex items-center gap-2 mb-2">
-                          {[...Array(5)].map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`w-4 h-4 ${
-                                i < review.rating
-                                  ? "fill-yellow-400 text-yellow-400"
-                                  : "text-gray-300"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        {review.comment && (
-                          <p className="text-gray-700">{review.comment}</p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+            {/* Review Form - Only for buyers who purchased */}
+            {canReview?.canReview && (
+              <div className="mt-6">
+                <ReviewForm productId={productId} />
+              </div>
             )}
+
+            {/* Reviews List */}
+            <div className="mt-6">
+              <ReviewList productId={productId} />
+            </div>
           </div>
 
           {/* Purchase Card */}

@@ -1,7 +1,8 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { TRPCError } from "@trpc/server";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import * as db from "./db";
 
@@ -137,6 +138,59 @@ export const appRouter = router({
     getByProduct: publicProcedure
       .input(z.object({ productId: z.number() }))
       .query(({ input }) => db.getReviewsByProduct(input.productId)),
+
+    create: protectedProcedure
+      .input(z.object({
+        productId: z.number(),
+        rating: z.number().min(1).max(5),
+        comment: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        // Check if user has purchased this product
+        const hasPurchased = await db.checkUserPurchased(ctx.user.id, input.productId);
+        if (!hasPurchased) {
+          throw new TRPCError({
+            code: "FORBIDDEN",
+            message: "Você precisa comprar este produto antes de avaliá-lo",
+          });
+        }
+
+        // Check if user already reviewed this product
+        const existingReview = await db.getUserReviewForProduct(ctx.user.id, input.productId);
+        if (existingReview) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Você já avaliou este produto",
+          });
+        }
+
+        const reviewId = await db.createReview({
+          buyerId: ctx.user.id,
+          productId: input.productId,
+          rating: input.rating,
+          comment: input.comment || null,
+        });
+        return { success: true, reviewId };
+      }),
+
+    getStats: publicProcedure
+      .input(z.object({ productId: z.number() }))
+      .query(async ({ input }) => {
+        const stats = await db.getProductReviewStats(input.productId);
+        return stats;
+      }),
+
+    canUserReview: protectedProcedure
+      .input(z.object({ productId: z.number() }))
+      .query(async ({ ctx, input }) => {
+        const hasPurchased = await db.checkUserPurchased(ctx.user.id, input.productId);
+        if (!hasPurchased) return { canReview: false, reason: "not_purchased" };
+        
+        const existingReview = await db.getUserReviewForProduct(ctx.user.id, input.productId);
+        if (existingReview) return { canReview: false, reason: "already_reviewed" };
+        
+        return { canReview: true };
+      }),
   }),
 });
 

@@ -307,3 +307,36 @@ export async function updateUserAccountType(userId: number, accountType: "buyer"
   if (!db) throw new Error("Database not available");
   await db.update(users).set({ accountType }).where(eq(users.id, userId));
 }
+
+export async function getUserReviewForProduct(userId: number, productId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db
+    .select()
+    .from(reviews)
+    .where(and(eq(reviews.buyerId, userId), eq(reviews.productId, productId)))
+    .limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getProductReviewStats(productId: number) {
+  const db = await getDb();
+  if (!db) return { averageRating: 0, totalReviews: 0 };
+  
+  const result = await db
+    .select({
+      averageRating: sql<number>`AVG(${reviews.rating})`,
+      totalReviews: sql<number>`COUNT(*)`,
+    })
+    .from(reviews)
+    .where(eq(reviews.productId, productId));
+  
+  if (result.length === 0 || result[0].totalReviews === 0) {
+    return { averageRating: 0, totalReviews: 0 };
+  }
+  
+  return {
+    averageRating: Number(result[0].averageRating.toFixed(1)),
+    totalReviews: Number(result[0].totalReviews),
+  };
+}
