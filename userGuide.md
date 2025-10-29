@@ -10,7 +10,7 @@
 
 O Professores Marketplace é construído com tecnologias modernas e escaláveis que garantem uma experiência rápida e confiável.
 
-**Stack Tecnológica:** Frontend desenvolvido em React 19 com TypeScript e Tailwind CSS 4, proporcionando uma interface moderna e responsiva. Backend construído com Express 4 e tRPC 11 para comunicação type-safe entre cliente e servidor. Banco de dados MySQL/TiDB gerenciado com Drizzle ORM para consultas eficientes e seguras.
+**Stack Tecnológica:** Frontend desenvolvido em React 19 com TypeScript e Tailwind CSS 4, proporcionando uma interface moderna e responsiva. Backend construído com Express 4 e tRPC 11 para comunicação type-safe entre cliente e servidor. Banco de dados MySQL/TiDB gerenciado com Drizzle ORM para consultas eficientes e seguras. Visualização de dados com Recharts para gráficos interativos de analytics.
 
 **Autenticação:** Sistema de autenticação OAuth integrado com Manus, permitindo login seguro e gerenciamento de sessões. Suporte para diferentes tipos de conta (comprador, vendedor ou ambos).
 
@@ -24,11 +24,11 @@ O Professores Marketplace oferece uma experiência completa para compradores e v
 
 ### Busca Avançada com Filtros BNCC
 
-Clique em "Buscar" no menu superior para acessar a busca avançada. Digite palavras-chave na barra de pesquisa para encontrar recursos específicos. Use os filtros no painel lateral para refinar sua busca por Nível de Ensino (Educação Infantil, Fundamental ou Médio), Ano/Série específico, Disciplina (Português, Matemática, Ciências, etc.), Tipo de Recurso (Atividades, Planos de Aula, Jogos, etc.) e Faixa de Preço. Expanda "Competências BNCC" para selecionar as 10 competências gerais da Base Nacional Comum Curricular que o recurso deve desenvolver. Para Educação Infantil, filtre por Campos de Experiência como "O eu, o outro e o nós" ou "Corpo, gestos e movimentos". Escolha Temas Transversais como Alfabetização, Educação Ambiental ou Diversidade. Use o menu de ordenação para classificar por "Mais Recentes", "Mais Vendidos", "Menor Preço" ou "Maior Preço". O contador mostra quantos filtros estão ativos, e você pode clicar em "Limpar" para remover todos.
+Clique em "Buscar" no menu superior para acessar a busca avançada. Digite palavras-chave na barra de pesquisa para encontrar recursos específicos. Use os filtros no painel lateral para refinar sua busca por Nível de Ensino, Ano/Série específico, Disciplina, Tipo de Recurso e Faixa de Preço. Expanda "Competências BNCC" para selecionar as 10 competências gerais da Base Nacional Comum Curricular. Para Educação Infantil, filtre por Campos de Experiência. Escolha Temas Transversais como Alfabetização ou Educação Ambiental. Use o menu de ordenação para classificar por "Mais Recentes", "Mais Vendidos", "Menor Preço" ou "Maior Preço".
 
 ### Sistema de Avaliações
 
-Após comprar um recurso, você pode avaliá-lo para ajudar outros professores. Acesse a página do produto e role até a seção de avaliação. Selecione de 1 a 5 estrelas (1 = Muito insatisfeito, 5 = Muito satisfeito) e escreva um comentário opcional sobre sua experiência. Clique em "Enviar Avaliação" para publicar. Você só pode avaliar produtos que comprou e apenas uma vez por produto. Veja a média de avaliações e comentários de outros professores na página de cada recurso para tomar decisões informadas.
+Após comprar um recurso, você pode avaliá-lo para ajudar outros professores. Acesse a página do produto e role até a seção de avaliação. Selecione de 1 a 5 estrelas e escreva um comentário opcional sobre sua experiência. Clique em "Enviar Avaliação" para publicar. Você só pode avaliar produtos que comprou e apenas uma vez por produto. Veja a média de avaliações e comentários de outros professores, incluindo respostas dos vendedores, na página de cada recurso.
 
 ### Para Compradores
 
@@ -36,11 +36,19 @@ Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprado
 
 ### Para Vendedores
 
-Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior para ver seu dashboard com estatísticas de vendas, receita total e produtos publicados. Clique em "Adicionar Produto" para criar um novo recurso. Preencha o formulário com título, descrição detalhada, preço em reais, categoria, nível de ensino e disciplina. Faça upload da imagem de capa (recomendado 800x600px) e do arquivo do produto (PDF, DOC, PPT ou ZIP). Escolha entre salvar como rascunho ou publicar imediatamente.
+Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior para ver seu dashboard com estatísticas de vendas, receita total e produtos publicados. Clique em "Adicionar Produto" para criar um novo recurso. Preencha o formulário com título, descrição detalhada, preço em reais, categoria, nível de ensino e disciplina. Faça upload da imagem de capa e do arquivo do produto. Escolha entre salvar como rascunho ou publicar imediatamente.
+
+### Analytics de Vendas para Vendedores
+
+No dashboard do vendedor, clique em "Analytics" para acessar relatórios detalhados de desempenho. Selecione o período de análise (últimas 24 horas, última semana, último mês ou todo período) no menu superior direito. Visualize Total de Vendas e Receita Total em cards destacados. O gráfico de linha mostra vendas e receita ao longo dos últimos 30 dias, permitindo identificar tendências e picos de vendas. A seção "Produtos Mais Vendidos" exibe um ranking dos seus produtos por número de vendas e receita gerada. A seção "Taxa de Conversão" mostra quantas visualizações cada produto recebe versus quantas vendas efetiva, ajudando a identificar produtos com boa descrição e precificação.
+
+### Personalização da Loja
+
+No dashboard do vendedor, clique em "Configurações" para personalizar o perfil público da sua loja. Digite um "Nome da Loja" atrativo que represente sua marca. Cole a URL de uma foto de perfil hospedada online para dar identidade visual à sua loja. Escreva uma "Biografia" de até 2000 caracteres contando sobre sua experiência como educador e o que torna seus materiais especiais. Adicione "Especialidades" como Alfabetização, Matemática ou Jogos Educativos para ajudar compradores a entender suas áreas de expertise. Clique em "Salvar Alterações" para atualizar seu perfil. Essas informações serão exibidas publicamente para os compradores.
 
 ### Gerenciamento de Avaliações para Vendedores
 
-No dashboard do vendedor, clique em "Ver Avaliações" para acessar o painel de gerenciamento de avaliações. Você verá três estatísticas principais: Total de Avaliações recebidas, Média de Avaliação geral dos seus produtos e quantidade de avaliações Sem Resposta. A lista mostra todas as avaliações organizadas por produto, com badges coloridos indicando status (Aguardando Resposta em laranja, Respondida em verde). Para responder uma avaliação, clique em "Responder Avaliação", escreva sua mensagem (até 1000 caracteres) e clique em "Enviar Resposta". Suas respostas aparecem publicamente na página do produto com destaque visual, mostrando seu comprometimento com o atendimento aos clientes. Responder avaliações aumenta a confiança dos compradores e melhora a reputação da sua loja.
+No dashboard do vendedor, clique em "Avaliações" para acessar o painel de gerenciamento. Você verá três estatísticas principais: Total de Avaliações recebidas, Média de Avaliação geral dos seus produtos e quantidade de avaliações Sem Resposta. A lista mostra todas as avaliações organizadas por produto, com badges coloridos indicando status. Para responder uma avaliação, clique em "Responder Avaliação", escreva sua mensagem e clique em "Enviar Resposta". Suas respostas aparecem publicamente na página do produto com destaque visual, mostrando seu comprometimento com o atendimento aos clientes.
 
 ## Gerenciando Seu Website
 
@@ -66,4 +74,4 @@ Em "Settings → Domains", modifique o prefixo do domínio auto-gerado (xxx.manu
 
 Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Você pode pedir para implementar sistema de pagamento integrado, adicionar mais filtros, personalizar o design ou qualquer outra melhoria.
 
-Comece adicionando seus primeiros produtos como vendedor, responda às avaliações para construir confiança, ou explore os recursos disponíveis como comprador usando os filtros BNCC para encontrar exatamente o que precisa!
+Comece adicionando seus primeiros produtos como vendedor, personalize sua loja com foto e biografia, acompanhe suas vendas no Analytics, responda às avaliações para construir confiança, ou explore os recursos disponíveis como comprador usando os filtros BNCC!

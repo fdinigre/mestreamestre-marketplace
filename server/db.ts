@@ -417,3 +417,126 @@ export async function getSellerReviewStats(sellerId: number) {
     unansweredReviews: Number(result[0].unansweredReviews),
   };
 }
+
+export async function updateSellerProfile(userId: number, data: {
+  storeName?: string;
+  bio?: string;
+  specialties?: string[];
+  profileImageUrl?: string;
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const updateData: any = {};
+  if (data.storeName !== undefined) updateData.storeName = data.storeName;
+  if (data.bio !== undefined) updateData.bio = data.bio;
+  if (data.specialties !== undefined) updateData.specialties = JSON.stringify(data.specialties);
+  if (data.profileImageUrl !== undefined) updateData.profileImageUrl = data.profileImageUrl;
+  
+  await db.update(users).set(updateData).where(eq(users.id, userId));
+}
+
+export async function getSellerProfile(userId: number) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const result = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  if (result.length === 0) return null;
+  
+  const user = result[0];
+  return {
+    ...user,
+    specialties: user.specialties ? JSON.parse(user.specialties) : [],
+  };
+}
+
+export async function getSellerAnalytics(sellerId: number, period: 'day' | 'week' | 'month' | 'all' = 'all') {
+  const db = await getDb();
+  if (!db) return null;
+  
+  let dateFilter = sql`1=1`;
+  const now = new Date();
+  
+  if (period === 'day') {
+    const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    dateFilter = sql`${purchases.purchasedAt} >= ${yesterday}`;
+  } else if (period === 'week') {
+    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    dateFilter = sql`${purchases.purchasedAt} >= ${weekAgo}`;
+  } else if (period === 'month') {
+    const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    dateFilter = sql`${purchases.purchasedAt} >= ${monthAgo}`;
+  }
+  
+  // Total sales and revenue
+  const totals = await db
+    .select({
+      totalSales: sql<number>`COUNT(*)`,
+      totalRevenue: sql<number>`SUM(${purchases.amount})`,
+    })
+    .from(purchases)
+    .where(and(eq(purchases.sellerId, sellerId), eq(purchases.status, 'completed'), dateFilter));
+  
+  // Sales by product
+  const byProduct = await db
+    .select({
+      productId: purchases.productId,
+      productTitle: products.title,
+      salesCount: sql<number>`COUNT(*)`,
+      revenue: sql<number>`SUM(${purchases.amount})`,
+    })
+    .from(purchases)
+    .innerJoin(products, eq(purchases.productId, products.id))
+    .where(and(eq(purchases.sellerId, sellerId), eq(purchases.status, 'completed'), dateFilter))
+    .groupBy(purchases.productId, products.title)
+    .orderBy(desc(sql`COUNT(*)`));
+  
+  // Sales over time (last 30 days)
+  const salesOverTime = await db
+    .select({
+      date: sql<string>`DATE(${purchases.purchasedAt})`,
+      count: sql<number>`COUNT(*)`,
+      revenue: sql<number>`SUM(${purchases.amount})`,
+    })
+    .from(purchases)
+    .where(
+      and(
+        eq(purchases.sellerId, sellerId),
+        eq(purchases.status, 'completed'),
+        sql`${purchases.purchasedAt} >= DATE_SUB(NOW(), INTERVAL 30 DAY)`
+      )
+    )
+    .groupBy(sql`DATE(${purchases.purchasedAt})`)
+    .orderBy(sql`DATE(${purchases.purchasedAt})`);
+  
+  // Product views vs sales (conversion rate)
+  const conversionData = await db
+    .select({
+      productId: products.id,
+      productTitle: products.title,
+      viewCount: products.viewCount,
+      salesCount: products.salesCount,
+      conversionRate: sql<number>`CASE WHEN ${products.viewCount} > 0 THEN (${products.salesCount} * 100.0 / ${products.viewCount}) ELSE 0 END`,
+    })
+    .from(products)
+    .where(eq(products.sellerId, sellerId))
+    .orderBy(desc(products.salesCount));
+  
+  return {
+    totals: totals[0] || { totalSales: 0, totalRevenue: 0 },
+    byProduct: byProduct.map(p => ({
+      ...p,
+      salesCount: Number(p.salesCount),
+      revenue: Number(p.revenue),
+    })),
+    salesOverTime: salesOverTime.map(s => ({
+      date: s.date,
+      count: Number(s.count),
+      revenue: Number(s.revenue),
+    })),
+    conversionData: conversionData.map(c => ({
+      ...c,
+      conversionRate: Number(c.conversionRate.toFixed(2)),
+    })),
+  };
+}

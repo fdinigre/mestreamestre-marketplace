@@ -208,6 +208,33 @@ export const appRouter = router({
         return { success: true };
       }),
   }),
+
+  seller: router({
+    updateProfile: protectedProcedure
+      .input(z.object({
+        storeName: z.string().max(200).optional(),
+        bio: z.string().max(2000).optional(),
+        specialties: z.array(z.string()).optional(),
+        profileImageUrl: z.string().url().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        await db.updateSellerProfile(ctx.user.id, input);
+        return { success: true };
+      }),
+
+    getProfile: protectedProcedure
+      .query(({ ctx }) => db.getSellerProfile(ctx.user.id)),
+
+    getPublicProfile: publicProcedure
+      .input(z.object({ sellerId: z.number() }))
+      .query(({ input }) => db.getSellerProfile(input.sellerId)),
+
+    getAnalytics: protectedProcedure
+      .input(z.object({
+        period: z.enum(['day', 'week', 'month', 'all']).default('all'),
+      }))
+      .query(({ ctx, input }) => db.getSellerAnalytics(ctx.user.id, input.period)),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

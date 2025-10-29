@@ -18,7 +18,11 @@ export const users = mysqlTable("users", {
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
   accountType: mysqlEnum("accountType", ["buyer", "seller", "both"]),
+  // Seller profile fields
+  profileImageUrl: varchar("profileImageUrl", { length: 500 }),
   bio: text("bio"),
+  specialties: text("specialties"), // JSON array of specialties
+  storeName: varchar("storeName", { length: 200 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),

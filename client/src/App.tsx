@@ -12,6 +12,8 @@ import AccountSetup from "./pages/AccountSetup";
 import UploadProduct from "./pages/UploadProduct";
 import Search from "./pages/Search";
 import SellerReviews from "./pages/SellerReviews";
+import SellerAnalytics from "./pages/SellerAnalytics";
+import SellerSettings from "./pages/SellerSettings";
 
 function Router() {
   return (
@@ -22,6 +24,8 @@ function Router() {
       <Route path="/vendedor/dashboard" component={SellerDashboard} />
       <Route path="/vendedor/novo-produto" component={UploadProduct} />
       <Route path="/vendedor/avaliacoes" component={SellerReviews} />
+      <Route path="/vendedor/analytics" component={SellerAnalytics} />
+      <Route path="/vendedor/configuracoes" component={SellerSettings} />
       <Route path="/comprador/dashboard" component={BuyerDashboard} />
       <Route path="/configurar-conta" component={AccountSetup} />
       <Route path={"/404"} component={NotFound} />

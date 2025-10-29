@@ -103,3 +103,19 @@
 - [x] Exibir respostas do vendedor na lista de reviews pública
 - [x] Adicionar notificação visual para avaliações sem resposta
 - [x] Implementar estatísticas de avaliações no dashboard do vendedor
+
+## Analytics de Vendas e Personalização da Loja
+
+- [x] Adicionar campos de perfil do vendedor (bio, foto, especialidades)
+- [ ] Criar página pública de perfil/loja do vendedor
+- [x] Implementar analytics de vendas por período (dia, semana, mês)
+- [x] Adicionar gráfico de vendas ao longo do tempo
+- [x] Mostrar produtos mais vendidos do vendedor
+- [x] Exibir receita por produto
+- [x] Adicionar métricas de conversão (visualizações vs vendas)
+- [x] Criar página de configurações da loja
+- [x] Permitir upload de foto de perfil do vendedor
+- [x] Adicionar campo de biografia/descrição da loja
+- [x] Mostrar especialidades/áreas de atuação
+- [ ] Exibir informações do vendedor nas páginas de produto
+- [ ] Criar link para perfil público do vendedor

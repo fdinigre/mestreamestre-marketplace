@@ -67,9 +67,19 @@ export default function SellerDashboard() {
             <h2 className="text-3xl font-bold mt-2">Minha Loja</h2>
           </div>
           <div className="flex gap-3">
+            <Link href="/vendedor/analytics">
+              <Button size="lg" variant="outline">
+                Analytics
+              </Button>
+            </Link>
             <Link href="/vendedor/avaliacoes">
               <Button size="lg" variant="outline">
-                Ver Avaliações
+                Avaliações
+              </Button>
+            </Link>
+            <Link href="/vendedor/configuracoes">
+              <Button size="lg" variant="outline">
+                Configurações
               </Button>
             </Link>
             <Link href="/vendedor/novo-produto">
