@@ -218,3 +218,30 @@
 - [x] Adicionar contador de favoritos no header
 - [x] Permitir adicionar ao carrinho direto da wishlist
 - [ ] Mostrar status "Já comprado" em produtos favoritados
+
+
+## Melhorias na Busca
+
+- [ ] Implementar busca fuzzy (tolerante a erros de digitação)
+- [ ] Criar sistema de sugestões automáticas (autocomplete)
+- [ ] Implementar salvamento de filtros de busca
+- [ ] Criar página de filtros salvos
+- [ ] Implementar histórico de buscas
+- [ ] Adicionar página de histórico de buscas
+- [ ] Melhorar relevância dos resultados de busca
+- [ ] Adicionar busca por sinônimos
+
+## Dashboard Administrativo
+
+- [x] Criar role de administrador no sistema
+- [x] Criar página de dashboard administrativo
+- [x] Implementar moderação de produtos (aprovar/rejeitar)
+- [x] Criar fila de produtos pendentes de aprovação
+- [x] Adicionar campo de status de moderação nos produtos
+- [x] Implementar gerenciamento de usuários (listar, editar, suspender)
+- [ ] Implementar gerenciamento de vendedores (verificar, promover)
+- [x] Criar relatórios de vendas globais do marketplace
+- [x] Adicionar configuração de comissão do marketplace
+- [ ] Implementar cálculo de comissão nas vendas
+- [x] Criar página de configurações administrativas
+- [ ] Adicionar logs de ações administrativas

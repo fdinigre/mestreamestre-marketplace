@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO marketplace_settings (`key`, `value`, description) VALUES ('commission_percentage', '10', 'Percentual de comissão do marketplace sobre cada venda (0-100)')",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user zyzgDtJyDSjSLoM.root --database PnY4RUifHJKkFi7skRC8kF --execute INSERT INTO marketplace_settings (`key`, `value`, description) VALUES ('commission_percentage', '10', 'Percentual de comissão do marketplace sobre cada venda (0-100)')",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1613
+}

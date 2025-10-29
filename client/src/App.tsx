@@ -15,6 +15,7 @@ import Storefront from "./pages/Storefront";
 import Cart from "./pages/Cart";
 import Notifications from "./pages/Notifications";
 import Favorites from "./pages/Favorites";
+import AdminDashboard from "./pages/AdminDashboard";
 import Search from "./pages/Search";
 import SellerReviews from "./pages/SellerReviews";
 import SellerAnalytics from "./pages/SellerAnalytics";
@@ -28,7 +29,8 @@ function Router() {
       <Route path="/produto/:id" component={ProductDetail} />
       <Route path="/loja/:slug" component={Storefront} />      <Route path={"/carrinho"} component={Cart} />
       <Route path={"/notificacoes"} component={Notifications} />
-      <Route path={"/favoritos"} component={Favorites} />      <Route path="/vendedor/dashboard" component={SellerDashboard} />
+      <Route path={"/favoritos"} component={Favorites} />
+      <Route path="/admin" component={AdminDashboard} />      <Route path="/vendedor/dashboard" component={SellerDashboard} />
       <Route path="/vendedor/upload" component={UploadProduct} />
       <Route path="/vendedor/criar-bundle" component={CreateBundle} />
       <Route path="/vendedor/avaliacoes" component={SellerReviews} />

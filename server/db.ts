@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { bundles, bundleProducts, carts, cartItems, categories, favorites, notifications, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
+import { bundles, bundleProducts, carts, cartItems, categories, favorites, notifications, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users, marketplaceSettings, searchHistory, savedSearches } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -1046,4 +1046,162 @@ export async function getFavoritesCount(userId: number) {
     .where(eq(favorites.userId, userId));
 
   return Number(result[0]?.count || 0);
+}
+
+
+// ===== ADMIN FUNCTIONS =====
+
+export async function getPendingProducts() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const results = await db
+    .select()
+    .from(products)
+    .where(eq(products.moderationStatus, "pending"))
+    .orderBy(desc(products.createdAt));
+  
+  return results;
+}
+
+export async function moderateProduct(productId: number, status: "approved" | "rejected", moderatorId: number, rejectionReason?: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db
+    .update(products)
+    .set({
+      moderationStatus: status,
+      moderatedBy: moderatorId,
+      moderatedAt: new Date(),
+      rejectionReason: rejectionReason || null,
+    })
+    .where(eq(products.id, productId));
+}
+
+export async function getAllUsers(limit: number = 100, offset: number = 0) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const results = await db
+    .select()
+    .from(users)
+    .limit(limit)
+    .offset(offset)
+    .orderBy(desc(users.createdAt));
+  
+  return results;
+}
+
+export async function getMarketplaceStats() {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const [totalUsers] = await db.select({ count: sql<number>`count(*)` }).from(users);
+  const [totalProducts] = await db.select({ count: sql<number>`count(*)` }).from(products);
+  const [totalSales] = await db.select({ count: sql<number>`count(*)` }).from(purchases);
+  const [totalRevenue] = await db.select({ sum: sql<number>`sum(${purchases.amount})` }).from(purchases);
+  const [pendingModeration] = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(products)
+    .where(eq(products.moderationStatus, "pending"));
+  
+  return {
+    totalUsers: totalUsers.count,
+    totalProducts: totalProducts.count,
+    totalSales: totalSales.count,
+    totalRevenue: totalRevenue.sum || 0,
+    pendingModeration: pendingModeration.count,
+  };
+}
+
+export async function getMarketplaceSetting(key: string) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const [result] = await db
+    .select()
+    .from(marketplaceSettings)
+    .where(eq(marketplaceSettings.key, key))
+    .limit(1);
+  
+  return result;
+}
+
+export async function updateMarketplaceSetting(key: string, value: string, updatedBy: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const existing = await getMarketplaceSetting(key);
+  
+  if (existing) {
+    await db
+      .update(marketplaceSettings)
+      .set({ value, updatedBy, updatedAt: new Date() })
+      .where(eq(marketplaceSettings.key, key));
+  } else {
+    await db.insert(marketplaceSettings).values({ key, value, updatedBy });
+  }
+}
+
+// ===== SEARCH FUNCTIONS =====
+
+export async function saveSearchHistory(userId: number, query: string, filters: string, resultsCount: number) {
+  const db = await getDb();
+  if (!db) return;
+  
+  await db.insert(searchHistory).values({
+    userId,
+    query,
+    filters,
+    resultsCount,
+  });
+}
+
+export async function getSearchHistory(userId: number, limit: number = 10) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const results = await db
+    .select()
+    .from(searchHistory)
+    .where(eq(searchHistory.userId, userId))
+    .orderBy(desc(searchHistory.createdAt))
+    .limit(limit);
+  
+  return results;
+}
+
+export async function saveSearch(userId: number, name: string, query: string, filters: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(savedSearches).values({
+    userId,
+    name,
+    query,
+    filters,
+  });
+}
+
+export async function getSavedSearches(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const results = await db
+    .select()
+    .from(savedSearches)
+    .where(eq(savedSearches.userId, userId))
+    .orderBy(desc(savedSearches.createdAt));
+  
+  return results;
+}
+
+export async function deleteSavedSearch(id: number, userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db
+    .delete(savedSearches)
+    .where(and(eq(savedSearches.id, id), eq(savedSearches.userId, userId)));
 }

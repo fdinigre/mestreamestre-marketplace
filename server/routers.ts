@@ -470,6 +470,73 @@ export const appRouter = router({
       }),
   }),
 
+  admin: router({
+    getPendingProducts: protectedProcedure.use(({ ctx, next }) => {
+      if (ctx.user.role !== 'admin') {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
+      }
+      return next({ ctx });
+    }).query(async () => {
+      return await db.getPendingProducts();
+    }),
+    moderateProduct: protectedProcedure.use(({ ctx, next }) => {
+      if (ctx.user.role !== 'admin') {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
+      }
+      return next({ ctx });
+    })
+      .input(z.object({
+        productId: z.number(),
+        status: z.enum(["approved", "rejected"]),
+        rejectionReason: z.string().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        await db.moderateProduct(input.productId, input.status, ctx.user.id, input.rejectionReason);
+        return { success: true };
+      }),
+    getStats: protectedProcedure.use(({ ctx, next }) => {
+      if (ctx.user.role !== 'admin') {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
+      }
+      return next({ ctx });
+    }).query(async () => {
+      return await db.getMarketplaceStats();
+    }),
+    getAllUsers: protectedProcedure.use(({ ctx, next }) => {
+      if (ctx.user.role !== 'admin') {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
+      }
+      return next({ ctx });
+    })
+      .input(z.object({
+        limit: z.number().default(100),
+        offset: z.number().default(0),
+      }))
+      .query(async ({ input }) => {
+        return await db.getAllUsers(input.limit, input.offset);
+      }),
+    getCommission: protectedProcedure.use(({ ctx, next }) => {
+      if (ctx.user.role !== 'admin') {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
+      }
+      return next({ ctx });
+    }).query(async () => {
+      const setting = await db.getMarketplaceSetting('commission_percentage');
+      return { percentage: setting ? parseInt(setting.value) : 10 };
+    }),
+    updateCommission: protectedProcedure.use(({ ctx, next }) => {
+      if (ctx.user.role !== 'admin') {
+        throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
+      }
+      return next({ ctx });
+    })
+      .input(z.object({ percentage: z.number().min(0).max(100) }))
+      .mutation(async ({ input, ctx }) => {
+        await db.updateMarketplaceSetting('commission_percentage', input.percentage.toString(), ctx.user.id);
+        return { success: true };
+      }),
+  }),
+
   upload: router({
     file: protectedProcedure
       .input(z.object({

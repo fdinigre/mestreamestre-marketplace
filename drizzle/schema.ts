@@ -94,6 +94,10 @@ export const products = mysqlTable("products", {
   previewUrls: text("previewUrls"),
   
   status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
+  moderationStatus: mysqlEnum("moderationStatus", ["pending", "approved", "rejected"]).notNull().default("pending"),
+  moderatedBy: int("moderatedBy"),
+  moderatedAt: timestamp("moderatedAt"),
+  rejectionReason: text("rejectionReason"),
   salesCount: int("salesCount").default(0).notNull(),
   viewCount: int("viewCount").default(0).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -141,7 +145,11 @@ export const bundles = mysqlTable("bundles", {
   description: text("description"),
   discountPercentage: int("discountPercentage").notNull(), // 0-100
   coverImageUrl: varchar("coverImageUrl", { length: 500 }),
-  status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
+  status: mysqlEnum("status", ["draft", "published", "archived"]).notNull().default("draft"),
+  moderationStatus: mysqlEnum("moderationStatus", ["pending", "approved", "rejected"]).notNull().default("pending"),
+  moderatedBy: int("moderatedBy"),
+  moderatedAt: timestamp("moderatedAt"),
+  rejectionReason: text("rejectionReason"),
   salesCount: int("salesCount").default(0).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
@@ -208,3 +216,43 @@ export const favorites = mysqlTable("favorites", {
 
 export type Favorite = typeof favorites.$inferSelect;
 export type InsertFavorite = typeof favorites.$inferInsert;
+
+
+// Marketplace Settings - global configuration
+export const marketplaceSettings = mysqlTable("marketplace_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  key: varchar("key", { length: 100 }).notNull().unique(),
+  value: text("value").notNull(),
+  description: text("description"),
+  updatedBy: int("updatedBy"),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type MarketplaceSetting = typeof marketplaceSettings.$inferSelect;
+export type InsertMarketplaceSetting = typeof marketplaceSettings.$inferInsert;
+
+// Search History - track user searches
+export const searchHistory = mysqlTable("search_history", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  query: varchar("query", { length: 500 }).notNull(),
+  filters: text("filters"), // JSON of applied filters
+  resultsCount: int("resultsCount").default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SearchHistory = typeof searchHistory.$inferSelect;
+export type InsertSearchHistory = typeof searchHistory.$inferInsert;
+
+// Saved Searches - user-saved search filters
+export const savedSearches = mysqlTable("saved_searches", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  name: varchar("name", { length: 200 }).notNull(),
+  query: varchar("query", { length: 500 }),
+  filters: text("filters").notNull(), // JSON of saved filters
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SavedSearch = typeof savedSearches.$inferSelect;
+export type InsertSavedSearch = typeof savedSearches.$inferInsert;
