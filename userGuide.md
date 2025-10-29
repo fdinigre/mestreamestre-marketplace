@@ -32,11 +32,15 @@ Após comprar um recurso, você pode avaliá-lo para ajudar outros professores. 
 
 ### Para Compradores
 
-Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e estatísticas. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
+Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
 
 ### Para Vendedores
 
-Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior para ver seu dashboard com estatísticas de vendas, receita total e produtos publicados. Clique em "Adicionar Produto" para criar um novo recurso. Preencha o formulário com título, descrição detalhada, preço em reais, categoria, nível de ensino e disciplina. Faça upload da imagem de capa (recomendado 800x600px) e do arquivo do produto (PDF, DOC, PPT ou ZIP). Escolha entre salvar como rascunho ou publicar imediatamente. Acompanhe suas vendas e visualizações no dashboard.
+Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior para ver seu dashboard com estatísticas de vendas, receita total e produtos publicados. Clique em "Adicionar Produto" para criar um novo recurso. Preencha o formulário com título, descrição detalhada, preço em reais, categoria, nível de ensino e disciplina. Faça upload da imagem de capa (recomendado 800x600px) e do arquivo do produto (PDF, DOC, PPT ou ZIP). Escolha entre salvar como rascunho ou publicar imediatamente.
+
+### Gerenciamento de Avaliações para Vendedores
+
+No dashboard do vendedor, clique em "Ver Avaliações" para acessar o painel de gerenciamento de avaliações. Você verá três estatísticas principais: Total de Avaliações recebidas, Média de Avaliação geral dos seus produtos e quantidade de avaliações Sem Resposta. A lista mostra todas as avaliações organizadas por produto, com badges coloridos indicando status (Aguardando Resposta em laranja, Respondida em verde). Para responder uma avaliação, clique em "Responder Avaliação", escreva sua mensagem (até 1000 caracteres) e clique em "Enviar Resposta". Suas respostas aparecem publicamente na página do produto com destaque visual, mostrando seu comprometimento com o atendimento aos clientes. Responder avaliações aumenta a confiança dos compradores e melhora a reputação da sua loja.
 
 ## Gerenciando Seu Website
 
@@ -62,4 +66,4 @@ Em "Settings → Domains", modifique o prefixo do domínio auto-gerado (xxx.manu
 
 Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Você pode pedir para implementar sistema de pagamento integrado, adicionar mais filtros, personalizar o design ou qualquer outra melhoria.
 
-Comece adicionando seus primeiros produtos como vendedor ou explore os recursos disponíveis como comprador. Use os filtros BNCC para encontrar exatamente o que precisa e avalie os recursos para ajudar a comunidade de professores!
+Comece adicionando seus primeiros produtos como vendedor, responda às avaliações para construir confiança, ou explore os recursos disponíveis como comprador usando os filtros BNCC para encontrar exatamente o que precisa!

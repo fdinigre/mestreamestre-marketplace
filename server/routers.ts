@@ -191,6 +191,22 @@ export const appRouter = router({
         
         return { canReview: true };
       }),
+
+    getSellerReviews: protectedProcedure
+      .query(({ ctx }) => db.getReviewsBySellerProducts(ctx.user.id)),
+
+    getSellerStats: protectedProcedure
+      .query(({ ctx }) => db.getSellerReviewStats(ctx.user.id)),
+
+    addSellerResponse: protectedProcedure
+      .input(z.object({
+        reviewId: z.number(),
+        response: z.string().min(1).max(1000),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        await db.addSellerResponse(input.reviewId, ctx.user.id, input.response);
+        return { success: true };
+      }),
   }),
 });
 

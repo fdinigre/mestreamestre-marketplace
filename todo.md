@@ -91,3 +91,15 @@
 - [x] Exibir lista de reviews na página do produto
 - [ ] Adicionar reviews ao card de produto (média e quantidade)
 - [ ] Implementar ordenação de reviews (mais recentes, mais úteis)
+
+## Painel de Avaliações do Vendedor
+
+- [x] Adicionar campo de resposta do vendedor na tabela de reviews
+- [x] Criar procedimento tRPC para vendedor responder avaliação
+- [x] Criar procedimento tRPC para listar avaliações dos produtos do vendedor
+- [x] Criar página de painel de avaliações do vendedor
+- [x] Exibir lista de avaliações recebidas com filtros por produto
+- [x] Adicionar formulário de resposta para cada avaliação
+- [x] Exibir respostas do vendedor na lista de reviews pública
+- [x] Adicionar notificação visual para avaliações sem resposta
+- [x] Implementar estatísticas de avaliações no dashboard do vendedor

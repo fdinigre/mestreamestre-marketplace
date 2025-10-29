@@ -108,6 +108,28 @@ export default function ReviewList({ productId }: ReviewListProps) {
                   {review.comment && (
                     <p className="text-gray-700 leading-relaxed">{review.comment}</p>
                   )}
+                  
+                  {/* Seller Response */}
+                  {review.sellerResponse && (
+                    <div className="mt-4 ml-8 bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                      <div className="flex items-start gap-2">
+                        <div className="w-8 h-8 rounded-full bg-green-600 flex items-center justify-center flex-shrink-0 text-white text-xs font-bold">
+                          V
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-sm font-medium text-green-800 mb-1">Resposta do Vendedor:</p>
+                          <p className="text-gray-700">{review.sellerResponse}</p>
+                          {review.sellerRespondedAt && (
+                            <p className="text-xs text-gray-500 mt-2">
+                              {format(new Date(review.sellerRespondedAt), "d 'de' MMMM 'de' yyyy", {
+                                locale: ptBR,
+                              })}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

@@ -340,3 +340,80 @@ export async function getProductReviewStats(productId: number) {
     totalReviews: Number(result[0].totalReviews),
   };
 }
+
+export async function getReviewsBySellerProducts(sellerId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  // Get all reviews for products owned by this seller
+  const result = await db
+    .select({
+      review: reviews,
+      product: products,
+      buyer: users,
+    })
+    .from(reviews)
+    .innerJoin(products, eq(reviews.productId, products.id))
+    .leftJoin(users, eq(reviews.buyerId, users.id))
+    .where(eq(products.sellerId, sellerId))
+    .orderBy(desc(reviews.createdAt));
+  
+  return result;
+}
+
+export async function addSellerResponse(reviewId: number, sellerId: number, response: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  // First verify that this review belongs to a product owned by this seller
+  const reviewData = await db
+    .select({
+      review: reviews,
+      product: products,
+    })
+    .from(reviews)
+    .innerJoin(products, eq(reviews.productId, products.id))
+    .where(eq(reviews.id, reviewId))
+    .limit(1);
+  
+  if (reviewData.length === 0) {
+    throw new Error("Review not found");
+  }
+  
+  if (reviewData[0].product.sellerId !== sellerId) {
+    throw new Error("You can only respond to reviews of your own products");
+  }
+  
+  await db
+    .update(reviews)
+    .set({
+      sellerResponse: response,
+      sellerRespondedAt: new Date(),
+    })
+    .where(eq(reviews.id, reviewId));
+}
+
+export async function getSellerReviewStats(sellerId: number) {
+  const db = await getDb();
+  if (!db) return { totalReviews: 0, averageRating: 0, unansweredReviews: 0 };
+  
+  const result = await db
+    .select({
+      totalReviews: sql<number>`COUNT(*)`,
+      averageRating: sql<number>`AVG(${reviews.rating})`,
+      unansweredReviews: sql<number>`SUM(CASE WHEN ${reviews.sellerResponse} IS NULL THEN 1 ELSE 0 END)`,
+    })
+    .from(reviews)
+    .innerJoin(products, eq(reviews.productId, products.id))
+    .where(eq(products.sellerId, sellerId));
+  
+  if (result.length === 0 || result[0].totalReviews === 0) {
+    return { totalReviews: 0, averageRating: 0, unansweredReviews: 0 };
+  }
+  
+  return {
+    totalReviews: Number(result[0].totalReviews),
+    averageRating: Number(result[0].averageRating.toFixed(1)),
+    unansweredReviews: Number(result[0].unansweredReviews),
+  };
+}

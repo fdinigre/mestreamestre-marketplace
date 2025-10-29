@@ -112,6 +112,8 @@ export const reviews = mysqlTable("reviews", {
   buyerId: int("buyerId").notNull(),
   rating: int("rating").notNull(), // 1-5 stars
   comment: text("comment"),
+  sellerResponse: text("sellerResponse"),
+  sellerRespondedAt: timestamp("sellerRespondedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
