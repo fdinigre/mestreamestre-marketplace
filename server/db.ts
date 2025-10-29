@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { categories, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,109 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Categories
+export async function getAllCategories() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(categories).orderBy(categories.name);
+}
+
+export async function getCategoryBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(categories).where(eq(categories.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Products
+export async function getPublishedProducts(limit?: number) {
+  const db = await getDb();
+  if (!db) return [];
+  let query = db.select().from(products).where(eq(products.status, "published")).orderBy(desc(products.createdAt));
+  if (limit) {
+    query = query.limit(limit) as any;
+  }
+  return await query;
+}
+
+export async function getProductById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getProductsBySeller(sellerId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(products).where(eq(products.sellerId, sellerId)).orderBy(desc(products.createdAt));
+}
+
+export async function createProduct(product: InsertProduct) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(products).values(product);
+  return Number(result[0].insertId);
+}
+
+export async function updateProduct(id: number, updates: Partial<InsertProduct>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(products).set(updates).where(eq(products.id, id));
+}
+
+export async function incrementProductView(id: number) {
+  const db = await getDb();
+  if (!db) return;
+  await db.update(products).set({ viewCount: sql`${products.viewCount} + 1` }).where(eq(products.id, id));
+}
+
+// Purchases
+export async function createPurchase(purchase: InsertPurchase) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(purchases).values(purchase);
+  return Number(result[0].insertId);
+}
+
+export async function getPurchasesByBuyer(buyerId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(purchases).where(eq(purchases.buyerId, buyerId)).orderBy(desc(purchases.purchasedAt));
+}
+
+export async function checkUserPurchased(buyerId: number, productId: number) {
+  const db = await getDb();
+  if (!db) return false;
+  const result = await db.select().from(purchases).where(
+    and(eq(purchases.buyerId, buyerId), eq(purchases.productId, productId), eq(purchases.status, "completed"))
+  ).limit(1);
+  return result.length > 0;
+}
+
+// Reviews
+export async function getReviewsByProduct(productId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(reviews).where(eq(reviews.productId, productId)).orderBy(desc(reviews.createdAt));
+}
+
+export async function createReview(review: InsertReview) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(reviews).values(review);
+  return Number(result[0].insertId);
+}
+
+export async function getUserById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateUserAccountType(userId: number, accountType: "buyer" | "seller" | "both") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(users).set({ accountType }).where(eq(users.id, userId));
+}

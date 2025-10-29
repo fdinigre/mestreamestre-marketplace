@@ -1,33 +1,185 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
-import { Streamdown } from 'streamdown';
+import { trpc } from "@/lib/trpc";
+import { BookOpen, GraduationCap, ShoppingCart, Store } from "lucide-react";
+import { Link } from "wouter";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // The userAuth hooks provides authentication state
-  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
-
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
-
-  // Use APP_LOGO (as image src) and APP_TITLE if needed
+  const { user, isAuthenticated } = useAuth();
+  const { data: products, isLoading } = trpc.products.list.useQuery({ limit: 12 });
+  const { data: categories } = trpc.categories.list.useQuery();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-blue-50 to-white">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <Link href="/">
+              <a className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                {APP_LOGO && <img src={APP_LOGO} alt={APP_TITLE} className="h-10 w-10 object-contain" />}
+                <h1 className="text-2xl font-bold text-blue-900">{APP_TITLE}</h1>
+              </a>
+            </Link>
+            
+            <nav className="flex items-center gap-4">
+              {isAuthenticated && user ? (
+                <>
+                  {user.accountType === "seller" || user.accountType === "both" ? (
+                    <Link href="/vendedor/dashboard">
+                      <Button variant="outline" size="sm">
+                        <Store className="w-4 h-4 mr-2" />
+                        Minha Loja
+                      </Button>
+                    </Link>
+                  ) : null}
+                  
+                  {user.accountType === "buyer" || user.accountType === "both" ? (
+                    <Link href="/comprador/dashboard">
+                      <Button variant="outline" size="sm">
+                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        Minhas Compras
+                      </Button>
+                    </Link>
+                  ) : null}
+                  
+                  {!user.accountType && (
+                    <Link href="/configurar-conta">
+                      <Button size="sm">Configurar Conta</Button>
+                    </Link>
+                  )}
+                  
+                  <span className="text-sm text-gray-600">Olá, {user.name || "Professor(a)"}</span>
+                </>
+              ) : (
+                <a href={getLoginUrl()}>
+                  <Button size="sm">Entrar</Button>
+                </a>
+              )}
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+        <div className="container mx-auto px-4 text-center">
+          <GraduationCap className="w-16 h-16 mx-auto mb-4" />
+          <h2 className="text-4xl font-bold mb-4">Marketplace de Recursos Educacionais</h2>
+          <p className="text-xl mb-8 max-w-2xl mx-auto">
+            Compre e venda materiais didáticos criados por professores para professores. 
+            Encontre atividades, planos de aula, jogos educativos e muito mais!
+          </p>
+          {!isAuthenticated && (
+            <a href={getLoginUrl()}>
+              <Button size="lg" variant="secondary" className="bg-white text-blue-900 hover:bg-gray-100">
+                Começar Agora
+              </Button>
+            </a>
+          )}
+        </div>
+      </section>
+
+      {/* Categories */}
+      {categories && categories.length > 0 && (
+        <section className="py-8 bg-white border-b">
+          <div className="container mx-auto px-4">
+            <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+              {categories.slice(0, 10).map((category) => (
+                <Button
+                  key={category.id}
+                  variant="outline"
+                  size="sm"
+                  className="whitespace-nowrap"
+                >
+                  {category.name}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Products Grid */}
+      <main className="flex-1 py-12">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between mb-8">
+            <h3 className="text-2xl font-bold text-gray-900">Recursos em Destaque</h3>
+            <BookOpen className="w-6 h-6 text-blue-600" />
+          </div>
+
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {[...Array(8)].map((_, i) => (
+                <Card key={i} className="animate-pulse">
+                  <div className="h-48 bg-gray-200 rounded-t-lg" />
+                  <CardHeader>
+                    <div className="h-4 bg-gray-200 rounded w-3/4" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="h-3 bg-gray-200 rounded w-full mb-2" />
+                    <div className="h-3 bg-gray-200 rounded w-2/3" />
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : products && products.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {products.map((product) => (
+                <Link key={product.id} href={`/produto/${product.id}`}>
+                  <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full flex flex-col">
+                    {product.coverImageUrl ? (
+                      <div className="h-48 overflow-hidden rounded-t-lg bg-gray-100">
+                        <img
+                          src={product.coverImageUrl}
+                          alt={product.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-t-lg flex items-center justify-center">
+                        <BookOpen className="w-12 h-12 text-blue-600" />
+                      </div>
+                    )}
+                    
+                    <CardHeader className="flex-1">
+                      <CardTitle className="text-lg line-clamp-2">{product.title}</CardTitle>
+                      <p className="text-sm text-gray-600 line-clamp-2 mt-2">
+                        {product.description}
+                      </p>
+                    </CardHeader>
+                    
+                    <CardFooter className="flex items-center justify-between pt-0">
+                      <span className="text-2xl font-bold text-blue-600">
+                        R$ {(product.price / 100).toFixed(2)}
+                      </span>
+                      <div className="text-xs text-gray-500">
+                        {product.salesCount} vendas
+                      </div>
+                    </CardFooter>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <BookOpen className="w-16 h-16 mx-auto text-gray-400 mb-4" />
+              <p className="text-gray-600">Nenhum produto disponível no momento.</p>
+            </div>
+          )}
+        </div>
       </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-8 mt-12">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-gray-400">
+            © 2025 {APP_TITLE}. Marketplace de recursos educacionais criado por professores para professores.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

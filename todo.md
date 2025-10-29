@@ -1,0 +1,59 @@
+# Professores Marketplace - TODO
+
+## Fase 1: Schema do Banco de Dados e Modelos
+- [x] Criar tabela de produtos (resources)
+- [x] Criar tabela de categorias
+- [x] Criar tabela de compras/pedidos
+- [x] Criar tabela de arquivos comprados
+- [x] Criar tabela de avaliações/reviews
+- [x] Adicionar campo de tipo de conta (vendedor/comprador) ao usuário
+
+## Fase 2: Autenticação e Tipos de Conta
+- [x] Implementar seleção de tipo de conta (vendedor/comprador) no primeiro login
+- [x] Criar procedimento para atualizar tipo de conta do usuário
+- [x] Adicionar validação de permissões por tipo de conta
+
+## Fase 3: Homepage e Interface de Navegação
+- [x] Criar página inicial com recursos em destaque
+- [x] Implementar navegação principal
+- [x] Criar grid de produtos
+- [x] Adicionar categorias na navegação
+
+## Fase 4: Dashboard do Vendedor e Upload de Recursos
+- [x] Criar dashboard do vendedor
+- [x] Implementar formulário de upload de produto
+- [ ] Adicionar upload de arquivos para S3 (placeholder implementado)
+- [x] Criar upload de imagem de capa
+- [ ] Implementar upload de thumbnails/previews
+- [x] Adicionar gerenciamento de produtos do vendedor
+
+## Fase 5: Páginas de Detalhes do Produto
+- [x] Criar página de detalhes do produto
+- [x] Mostrar imagens e descrição completa
+- [x] Exibir avaliações de compradores
+- [x] Adicionar botão de compra
+
+## Fase 6: Carrinho de Compras e Sistema de Checkout
+- [ ] Implementar carrinho de compras
+- [ ] Criar página de checkout
+- [ ] Integrar sistema de pagamento
+- [ ] Processar pedidos e salvar no banco
+
+## Fase 7: Dashboard do Comprador e Acesso aos Arquivos
+- [x] Criar dashboard do comprador
+- [x] Mostrar histórico de compras
+- [x] Implementar download de arquivos comprados
+- [ ] Adicionar sistema de avaliações
+
+## Fase 8: Busca, Filtros e Navegação por Categorias
+- [ ] Implementar busca de produtos
+- [ ] Adicionar filtros (preço, categoria, série)
+- [ ] Criar navegação por categorias
+- [ ] Implementar ordenação de resultados
+
+## Fase 9: Testes e Preparação para Deploy
+- [ ] Testar fluxo completo de vendedor
+- [ ] Testar fluxo completo de comprador
+- [ ] Verificar upload e download de arquivos
+- [ ] Criar checkpoint para deploy
+- [ ] Criar guia do usuário (userGuide.md)
