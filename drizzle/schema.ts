@@ -45,16 +45,42 @@ export const products = mysqlTable("products", {
   sellerId: int("sellerId").notNull(),
   title: varchar("title", { length: 255 }).notNull(),
   description: text("description").notNull(),
-  price: int("price").notNull(), // Price in cents (BRL)
-  coverImageUrl: text("coverImageUrl"),
+  price: int("price").notNull(),
+  coverImageUrl: varchar("coverImageUrl", { length: 500 }),
   categoryId: int("categoryId"),
-  gradeLevel: varchar("gradeLevel", { length: 100 }),
+  
+  // Classificação educacional
+  educationLevel: mysqlEnum("educationLevel", [
+    "educacao_infantil",
+    "fundamental_anos_iniciais",
+    "fundamental_anos_finais",
+    "ensino_medio",
+    "eja",
+    "educacao_especial"
+  ]),
+  specificGrade: varchar("specificGrade", { length: 50 }), // "1_ano", "2_ano", etc.
   subject: varchar("subject", { length: 100 }),
+  
+  // Competências BNCC (JSON array de IDs)
+  bnccCompetencies: text("bnccCompetencies"), // JSON: ["conhecimento", "pensamento_critico", ...]
+  
+  // Campos de Experiência (Educação Infantil)
+  experienceFields: text("experienceFields"), // JSON: ["o_eu_o_outro", "corpo_gestos", ...]
+  
+  // Tipo de recurso
+  resourceType: varchar("resourceType", { length: 100 }), // "atividades", "planos_aula", "jogos", etc.
+  
+  // Temas transversais
+  themes: text("themes"), // JSON: ["alfabetizacao", "meio_ambiente", ...]
+  
+  // Informações do arquivo
+  gradeLevel: varchar("gradeLevel", { length: 100 }), // Mantido para compatibilidade
   pageCount: int("pageCount"),
-  fileType: varchar("fileType", { length: 50 }),
-  fileUrl: text("fileUrl").notNull(),
-  fileKey: text("fileKey").notNull(),
-  previewUrls: text("previewUrls"), // JSON array of preview image URLs
+  fileType: varchar("fileType", { length: 50 }).notNull(),
+  fileUrl: varchar("fileUrl", { length: 500 }).notNull(),
+  fileKey: varchar("fileKey", { length: 500 }).notNull(),
+  previewUrls: text("previewUrls"),
+  
   status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
   salesCount: int("salesCount").default(0).notNull(),
   viewCount: int("viewCount").default(0).notNull(),

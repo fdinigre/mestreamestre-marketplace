@@ -15,6 +15,13 @@
       "when": 1761716666024,
       "tag": "0001_empty_thunderball",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1761718009166,
+      "tag": "0002_shocking_the_fury",
+      "breakpoints": true
     }
   ]
 }

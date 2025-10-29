@@ -1,4 +1,4 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { categories, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -140,13 +140,125 @@ export async function updateProduct(id: number, updates: Partial<InsertProduct>)
   await db.update(products).set(updates).where(eq(products.id, id));
 }
 
-export async function incrementProductView(id: number) {
+export async function incrementProductView(productId: number): Promise<void> {
   const db = await getDb();
   if (!db) return;
-  await db.update(products).set({ viewCount: sql`${products.viewCount} + 1` }).where(eq(products.id, id));
+
+  await db
+    .update(products)
+    .set({ viewCount: sql`${products.viewCount} + 1` })
+    .where(eq(products.id, productId));
 }
 
-// Purchases
+export async function searchProducts(filters: {
+  query?: string;
+  educationLevel?: string;
+  specificGrade?: string;
+  subject?: string;
+  resourceType?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  bnccCompetencies?: string[];
+  experienceFields?: string[];
+  themes?: string[];
+  sortBy?: "recent" | "popular" | "price_asc" | "price_desc";
+  limit?: number;
+  offset?: number;
+}) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const conditions = [eq(products.status, "published")];
+
+  // Text search in title and description
+  if (filters.query) {
+    const searchTerm = `%${filters.query}%`;
+    conditions.push(
+      sql`${products.title} LIKE ${searchTerm} OR ${products.description} LIKE ${searchTerm}`
+    );
+  }
+
+  // Education level filter
+  if (filters.educationLevel) {
+    conditions.push(eq(products.educationLevel, filters.educationLevel as any));
+  }
+
+  // Specific grade filter
+  if (filters.specificGrade) {
+    conditions.push(eq(products.specificGrade, filters.specificGrade));
+  }
+
+  // Subject filter
+  if (filters.subject) {
+    conditions.push(eq(products.subject, filters.subject));
+  }
+
+  // Resource type filter
+  if (filters.resourceType) {
+    conditions.push(eq(products.resourceType, filters.resourceType));
+  }
+
+  // Price range filters
+  if (filters.minPrice !== undefined) {
+    conditions.push(sql`${products.price} >= ${filters.minPrice * 100}`);
+  }
+  if (filters.maxPrice !== undefined) {
+    conditions.push(sql`${products.price} <= ${filters.maxPrice * 100}`);
+  }
+
+  // BNCC competencies filter (JSON contains)
+  if (filters.bnccCompetencies && filters.bnccCompetencies.length > 0) {
+    for (const competency of filters.bnccCompetencies) {
+      conditions.push(sql`JSON_CONTAINS(${products.bnccCompetencies}, ${JSON.stringify([competency])})`);
+    }
+  }
+
+  // Experience fields filter (JSON contains)
+  if (filters.experienceFields && filters.experienceFields.length > 0) {
+    for (const field of filters.experienceFields) {
+      conditions.push(sql`JSON_CONTAINS(${products.experienceFields}, ${JSON.stringify([field])})`);
+    }
+  }
+
+  // Themes filter (JSON contains)
+  if (filters.themes && filters.themes.length > 0) {
+    for (const theme of filters.themes) {
+      conditions.push(sql`JSON_CONTAINS(${products.themes}, ${JSON.stringify([theme])})`);
+    }
+  }
+
+  // Build the query
+  const baseQuery = db.select().from(products).where(and(...conditions));
+
+  // Determine sorting order
+  let orderByClause;
+  switch (filters.sortBy) {
+    case "recent":
+      orderByClause = desc(products.createdAt);
+      break;
+    case "popular":
+      orderByClause = desc(products.salesCount);
+      break;
+    case "price_asc":
+      orderByClause = asc(products.price);
+      break;
+    case "price_desc":
+      orderByClause = desc(products.price);
+      break;
+    default:
+      orderByClause = desc(products.createdAt);
+  }
+
+  // Apply sorting
+  const sortedQuery = baseQuery.orderBy(orderByClause);
+  
+  // Apply pagination if specified
+  const limit = filters.limit || 50;
+  const offset = filters.offset || 0;
+
+  return await sortedQuery.limit(limit).offset(offset);
+}
+
 export async function createPurchase(purchase: InsertPurchase) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");

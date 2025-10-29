@@ -10,11 +10,13 @@ import SellerDashboard from "./pages/SellerDashboard";
 import BuyerDashboard from "./pages/BuyerDashboard";
 import AccountSetup from "./pages/AccountSetup";
 import UploadProduct from "./pages/UploadProduct";
+import Search from "./pages/Search";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path="/buscar" component={Search} />
       <Route path="/produto/:id" component={ProductDetail} />
       <Route path="/vendedor/dashboard" component={SellerDashboard} />
       <Route path="/vendedor/novo-produto" component={UploadProduct} />

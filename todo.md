@@ -57,3 +57,22 @@
 - [ ] Verificar upload e download de arquivos
 - [ ] Criar checkpoint para deploy
 - [ ] Criar guia do usuário (userGuide.md)
+
+## Novas Funcionalidades - Busca e Filtros Avançados
+
+- [x] Adicionar campos BNCC ao schema de produtos (competências, campos de experiência)
+- [x] Criar tabela de competências BNCC no banco de dados
+- [x] Criar tabela de campos de experiência no banco de dados
+- [x] Adicionar campos detalhados de classificação (ano específico, tipo de recurso, temas)
+- [x] Implementar busca por texto (título e descrição)
+- [x] Criar filtros por nível de ensino
+- [x] Criar filtros por ano/série específico
+- [x] Criar filtros por disciplina
+- [x] Criar filtros por competências BNCC (múltipla seleção)
+- [x] Criar filtros por campos de experiência (Educação Infantil)
+- [x] Criar filtros por tipo de recurso
+- [x] Criar filtros por faixa de preço
+- [x] Adicionar ordenação (mais vendidos, mais recentes, menor/maior preço)
+- [ ] Atualizar formulário de upload com novos campos BNCC
+- [x] Criar interface de busca e filtros na homepage
+- [x] Implementar página de resultados de busca

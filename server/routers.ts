@@ -28,6 +28,24 @@ export const appRouter = router({
       .input(z.object({ limit: z.number().optional() }).optional())
       .query(({ input }) => db.getPublishedProducts(input?.limit)),
     
+    search: publicProcedure
+      .input(z.object({
+        query: z.string().optional(),
+        educationLevel: z.string().optional(),
+        specificGrade: z.string().optional(),
+        subject: z.string().optional(),
+        resourceType: z.string().optional(),
+        minPrice: z.number().optional(),
+        maxPrice: z.number().optional(),
+        bnccCompetencies: z.array(z.string()).optional(),
+        experienceFields: z.array(z.string()).optional(),
+        themes: z.array(z.string()).optional(),
+        sortBy: z.enum(["recent", "popular", "price_asc", "price_desc"]).optional(),
+        limit: z.number().optional(),
+        offset: z.number().optional(),
+      }))
+      .query(({ input }) => db.searchProducts(input)),
+    
     getById: publicProcedure
       .input(z.object({ id: z.number() }))
       .query(async ({ input }) => {

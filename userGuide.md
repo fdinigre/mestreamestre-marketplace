@@ -2,9 +2,9 @@
 
 ## Informações Básicas
 
-**Propósito:** Compre e venda recursos educacionais digitais criados por professores brasileiros. Encontre atividades, planos de aula, jogos educativos e materiais didáticos.
+**Propósito:** Compre e venda recursos educacionais digitais criados por professores brasileiros. Encontre atividades, planos de aula, jogos educativos e materiais didáticos alinhados com a BNCC.
 
-**Acesso:** Público para navegação. Login necessário para comprar ou vender.
+**Acesso:** Público para navegação e busca. Login necessário para comprar ou vender.
 
 ## Powered by Manus
 
@@ -22,17 +22,17 @@ O Professores Marketplace é construído com tecnologias modernas e escaláveis 
 
 O Professores Marketplace oferece uma experiência completa para compradores e vendedores de recursos educacionais.
 
+### Busca Avançada com Filtros BNCC
+
+Clique em "Buscar" no menu superior para acessar a busca avançada. Digite palavras-chave na barra de pesquisa para encontrar recursos específicos. Use os filtros no painel lateral para refinar sua busca por Nível de Ensino (Educação Infantil, Fundamental ou Médio), Ano/Série específico, Disciplina (Português, Matemática, Ciências, etc.), Tipo de Recurso (Atividades, Planos de Aula, Jogos, etc.) e Faixa de Preço. Expanda "Competências BNCC" para selecionar as 10 competências gerais da Base Nacional Comum Curricular que o recurso deve desenvolver. Para Educação Infantil, filtre por Campos de Experiência como "O eu, o outro e o nós" ou "Corpo, gestos e movimentos". Escolha Temas Transversais como Alfabetização, Educação Ambiental ou Diversidade. Use o menu de ordenação para classificar por "Mais Recentes", "Mais Vendidos", "Menor Preço" ou "Maior Preço". O contador mostra quantos filtros estão ativos, e você pode clicar em "Limpar" para remover todos.
+
 ### Para Compradores
 
-Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias como Alfabetização, Matemática, Ciências e outras disciplinas. Clique em qualquer produto para ver detalhes completos, incluindo descrição, número de páginas, nível de ensino e avaliações de outros professores. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos em formato PDF, DOC ou outros formatos disponíveis.
+Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, número de páginas, nível de ensino e avaliações de outros professores. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos em formato PDF, DOC ou outros formatos disponíveis.
 
 ### Para Vendedores
 
 Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior para ver seu dashboard com estatísticas de vendas, receita total e produtos publicados. Clique em "Adicionar Produto" para criar um novo recurso. Preencha o formulário com título, descrição detalhada, preço em reais, categoria, nível de ensino e disciplina. Faça upload da imagem de capa (recomendado 800x600px) e do arquivo do produto (PDF, DOC, PPT ou ZIP). Escolha entre salvar como rascunho ou publicar imediatamente. Acompanhe suas vendas e visualizações no dashboard. Edite produtos existentes clicando em "Editar" na lista de produtos.
-
-### Navegação e Busca
-
-Use a barra de categorias na página inicial para filtrar recursos por disciplina ou nível de ensino. Visualize produtos em destaque na grade principal com imagens, títulos, preços e número de vendas. Clique em qualquer card de produto para ver detalhes completos antes de comprar.
 
 ## Gerenciando Seu Website
 
@@ -56,6 +56,6 @@ Em "Settings → Domains", modifique o prefixo do domínio auto-gerado (xxx.manu
 
 ## Próximos Passos
 
-Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Você pode pedir para implementar sistema de pagamento integrado, adicionar filtros avançados de busca, criar sistema de avaliações com comentários, ou personalizar o design e cores do marketplace.
+Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Você pode pedir para implementar sistema de pagamento integrado, adicionar mais filtros, criar sistema de avaliações com comentários, ou personalizar o design e cores do marketplace.
 
-Comece adicionando seus primeiros produtos como vendedor ou explore os recursos disponíveis como comprador. O marketplace está pronto para conectar professores e facilitar o compartilhamento de materiais educacionais de qualidade!
+Comece adicionando seus primeiros produtos como vendedor ou explore os recursos disponíveis como comprador usando os filtros BNCC para encontrar exatamente o que precisa!
