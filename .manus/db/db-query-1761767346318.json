@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO categories (name, slug, description) VALUES ('Recursos Gratuitos', 'recursos-gratuitos', 'Materiais educacionais disponíveis gratuitamente para download') ON DUPLICATE KEY UPDATE name=name;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user zyzgDtJyDSjSLoM.root --database PnY4RUifHJKkFi7skRC8kF --execute INSERT INTO categories (name, slug, description) VALUES ('Recursos Gratuitos', 'recursos-gratuitos', 'Materiais educacionais disponíveis gratuitamente para download') ON DUPLICATE KEY UPDATE name=name;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1689
+}

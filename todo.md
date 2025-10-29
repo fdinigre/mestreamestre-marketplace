@@ -161,3 +161,30 @@
 - [x] Validar unicidade do slug
 - [x] Implementar SEO-friendly URLs
 - [ ] Adicionar botão "Visitar Minha Loja" no dashboard do vendedor
+
+
+## Sistema de Carrinho de Compras
+
+- [x] Criar tabela de carrinho no banco de dados
+- [x] Criar tabela de itens do carrinho
+- [x] Implementar adicionar produto ao carrinho
+- [x] Implementar remover produto do carrinho
+- [ ] Implementar atualizar quantidade no carrinho
+- [x] Criar página de carrinho de compras
+- [x] Exibir lista de produtos no carrinho
+- [x] Calcular total do carrinho
+- [x] Implementar checkout de múltiplos produtos
+- [x] Adicionar ícone de carrinho no header com contador
+- [x] Persistir carrinho entre sessões
+
+## Produtos Gratuitos
+
+- [x] Permitir preço R$ 0,00 na criação de produtos
+- [x] Criar categoria especial "Recursos Gratuitos"
+- [x] Exibir badge "Grátis" em vez de preço nos cards de produtos gratuitos
+- [x] Exibir "Grátis" em vez de "R$ 0,00" na página de detalhes
+- [x] Implementar download direto para produtos gratuitos (sem pagamento)
+- [ ] Adicionar filtro "Apenas Gratuitos" na busca
+- [ ] Criar seção de produtos gratuitos na homepage
+- [x] Permitir adicionar produtos gratuitos ao carrinho
+- [x] Checkout simplificado para produtos gratuitos (sem pagamento)

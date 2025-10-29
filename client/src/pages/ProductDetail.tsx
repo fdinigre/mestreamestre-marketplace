@@ -3,10 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, BookOpen, ShoppingCart, User, Download } from "lucide-react";
+import { ArrowLeft, BookOpen, ShoppingCart, User, Download, Plus } from "lucide-react";
 import ReviewList from "@/components/ReviewList";
 import ReviewForm from "@/components/ReviewForm";
 import { Link, useParams } from "wouter";
+import { toast } from "sonner";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -27,6 +28,17 @@ export default function ProductDetail() {
     { productId },
     { enabled: isAuthenticated }
   );
+
+  const utils = trpc.useUtils();
+  const addToCart = trpc.cart.addItem.useMutation({
+    onSuccess: () => {
+      toast.success("Produto adicionado ao carrinho!");
+      utils.cart.getCount.invalidate();
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
 
   if (isLoading) {
     return (
@@ -171,7 +183,11 @@ export default function ProductDetail() {
             <Card className="sticky top-24">
               <CardContent className="p-6">
                 <div className="text-4xl font-bold text-blue-600 mb-6">
-                  R$ {(product.price / 100).toFixed(2)}
+                  {product.price === 0 ? (
+                    <span className="text-green-600">Grátis</span>
+                  ) : (
+                    `R$ ${(product.price / 100).toFixed(2)}`
+                  )}
                 </div>
 
                 {hasPurchased ? (
@@ -184,9 +200,14 @@ export default function ProductDetail() {
                     </Link>
                   </div>
                 ) : isAuthenticated ? (
-                  <Button className="w-full mb-4" size="lg">
-                    <ShoppingCart className="w-5 h-5 mr-2" />
-                    Comprar Agora
+                  <Button 
+                    className="w-full mb-4" 
+                    size="lg"
+                    onClick={() => addToCart.mutate({ productId })}
+                    disabled={addToCart.isPending}
+                  >
+                    <Plus className="w-5 h-5 mr-2" />
+                    {addToCart.isPending ? "Adicionando..." : "Adicionar ao Carrinho"}
                   </Button>
                 ) : (
                   <a href={getLoginUrl()}>

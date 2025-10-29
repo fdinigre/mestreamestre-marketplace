@@ -216,6 +216,58 @@ export const appRouter = router({
       }),
   }),
 
+  cart: router({
+    getItems: protectedProcedure.query(async ({ ctx }) => {
+      return db.getCartItems(ctx.user.id);
+    }),
+
+    getCount: protectedProcedure.query(async ({ ctx }) => {
+      return { count: await db.getCartCount(ctx.user.id) };
+    }),
+
+    addItem: protectedProcedure
+      .input(z.object({ productId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        await db.addToCart(ctx.user.id, input.productId);
+        return { success: true };
+      }),
+
+    removeItem: protectedProcedure
+      .input(z.object({ productId: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        await db.removeFromCart(ctx.user.id, input.productId);
+        return { success: true };
+      }),
+
+    clear: protectedProcedure.mutation(async ({ ctx }) => {
+      await db.clearCart(ctx.user.id);
+      return { success: true };
+    }),
+
+    checkout: protectedProcedure.mutation(async ({ ctx }) => {
+      const items = await db.getCartItems(ctx.user.id);
+      
+      if (items.length === 0) {
+        throw new Error('Carrinho vazio');
+      }
+
+      // Create purchases for all items
+      for (const item of items) {
+        await db.createPurchase({
+          buyerId: ctx.user.id,
+          sellerId: item.product.sellerId,
+          productId: item.productId,
+          amount: item.product.price,
+        });
+      }
+
+      // Clear cart after checkout
+      await db.clearCart(ctx.user.id);
+
+      return { success: true, itemCount: items.length };
+    }),
+  }),
+
   storefront: router({
     getBySlug: publicProcedure
       .input(z.object({ slug: z.string() }))

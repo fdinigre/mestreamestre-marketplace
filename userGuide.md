@@ -22,6 +22,14 @@ O Professores Marketplace é construído com tecnologias modernas e escaláveis 
 
 O Professores Marketplace oferece uma experiência completa para compradores e vendedores de recursos educacionais.
 
+### Carrinho de Compras
+
+Clique no ícone "Carrinho" no menu superior para acessar seu carrinho. O contador vermelho mostra quantos itens você adicionou. Na página de detalhes de qualquer produto, clique em "Adicionar ao Carrinho" para incluir o recurso. Acesse "/carrinho" para revisar todos os itens antes de finalizar. O sistema calcula automaticamente o total, incluindo produtos gratuitos. Remova itens indesejados clicando no botão "Remover". Clique em "Finalizar Compra" para adquirir todos os produtos de uma vez. Para produtos totalmente gratuitos, o botão muda para "Obter Recursos" sem necessidade de pagamento. Após checkout, todos os materiais ficam disponíveis em "Minhas Compras".
+
+### Produtos Gratuitos
+
+Vendedores podem oferecer recursos com preço R$ 0,00 para compartilhar materiais gratuitamente. Produtos gratuitos exibem "Grátis" em verde em vez do preço nos cards e páginas de detalhes. A categoria especial "Recursos Gratuitos" agrupa todos os materiais sem custo. Adicione produtos gratuitos ao carrinho normalmente. No checkout, produtos gratuitos são processados sem pagamento, indo direto para sua biblioteca. Use materiais gratuitos para descobrir novos vendedores ou acessar recursos introdutórios.
+
 ### Busca Avançada com Filtros BNCC
 
 Clique em "Buscar" no menu superior para acessar a busca avançada. Digite palavras-chave na barra de pesquisa para encontrar recursos específicos. Use os filtros no painel lateral para refinar sua busca por Nível de Ensino, Ano/Série específico, Disciplina, Tipo de Recurso e Faixa de Preço. Expanda "Competências BNCC" para selecionar as 10 competências gerais da Base Nacional Comum Curricular. Para Educação Infantil, filtre por Campos de Experiência. Escolha Temas Transversais como Alfabetização ou Educação Ambiental. Use o menu de ordenação para classificar por "Mais Recentes", "Mais Vendidos", "Menor Preço" ou "Maior Preço".
@@ -40,11 +48,11 @@ Após comprar um recurso, você pode avaliá-lo para ajudar outros professores. 
 
 ### Para Compradores
 
-Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Visite a loja pública do vendedor clicando no nome dele. Baixe o preview gratuito quando disponível para avaliar o material. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
+Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Visite a loja pública do vendedor clicando no nome dele. Baixe o preview gratuito quando disponível para avaliar o material. Clique em "Adicionar ao Carrinho" para incluir produtos. Acesse o carrinho clicando no ícone no menu superior. Revise os itens e clique em "Finalizar Compra". Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
 
 ### Para Vendedores - Upload de Produtos
 
-Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior e clique em "Adicionar Produto". Preencha título, descrição detalhada, preço em reais, categoria, nível de ensino, ano/série específico, disciplina e tipo de recurso. Clique na área de upload de "Imagem de Capa" para selecionar uma imagem JPG, PNG ou GIF de até 50MB. Na seção "Arquivo do Produto", selecione o arquivo principal em PDF, DOC, DOCX, PPT ou PPTX. Opcionalmente, faça upload de um "Arquivo de Preview Gratuito" em PDF que compradores podem baixar sem custo. Acompanhe a barra de progresso durante o upload. Escolha entre salvar como "Rascunho" ou "Publicado" e clique em "Criar Produto".
+Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior e clique em "Adicionar Produto". Preencha título, descrição detalhada, preço em reais (ou R$ 0,00 para recursos gratuitos), categoria, nível de ensino, ano/série específico, disciplina e tipo de recurso. Clique na área de upload de "Imagem de Capa" para selecionar uma imagem JPG, PNG ou GIF de até 50MB. Na seção "Arquivo do Produto", selecione o arquivo principal em PDF, DOC, DOCX, PPT ou PPTX. Opcionalmente, faça upload de um "Arquivo de Preview Gratuito" em PDF que compradores podem baixar sem custo. Acompanhe a barra de progresso durante o upload. Escolha entre salvar como "Rascunho" ou "Publicado" e clique em "Criar Produto".
 
 ### Para Vendedores - Criar Bundles
 
@@ -72,7 +80,7 @@ Acesse "Settings → General" para personalizar o nome e logo do marketplace. Mo
 
 ### Banco de Dados
 
-Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras, avaliações e bundles. Use a interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
+Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras, avaliações, bundles e carrinho. Use a interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
 
 ### Dashboard e Analytics
 
@@ -84,4 +92,4 @@ Em "Settings → Domains", modifique o prefixo do domínio auto-gerado (xxx.manu
 
 ## Próximos Passos
 
-Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Comece criando sua vitrine personalizada com URL única, faça upload de produtos com previews gratuitos, agrupe materiais em bundles com desconto, responda avaliações para construir confiança, ou explore as lojas de outros professores!
+Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Experimente adicionar produtos ao carrinho, explore recursos gratuitos, crie sua vitrine personalizada com URL única, ou agrupe materiais em bundles com desconto!

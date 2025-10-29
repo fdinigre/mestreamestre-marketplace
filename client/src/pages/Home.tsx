@@ -3,11 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { BookOpen, GraduationCap, ShoppingCart, Store } from "lucide-react";
+import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
+  const { data: cartCount } = trpc.cart.getCount.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
   const { data: products, isLoading } = trpc.products.list.useQuery({ limit: 12 });
   const { data: categories } = trpc.categories.list.useQuery();
 
@@ -27,6 +30,17 @@ export default function Home() {
             <nav className="flex items-center gap-4">
               {isAuthenticated && user ? (
                 <>
+                  <Link href="/carrinho">
+                    <Button variant="outline" size="sm" className="relative">
+                      <ShoppingCart className="w-4 h-4 mr-2" />
+                      Carrinho
+                      {cartCount && cartCount.count > 0 && (
+                        <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                          {cartCount.count}
+                        </span>
+                      )}
+                    </Button>
+                  </Link>
                   {user.accountType === "seller" || user.accountType === "both" ? (
                     <Link href="/vendedor/dashboard">
                       <Button variant="outline" size="sm">
@@ -34,16 +48,14 @@ export default function Home() {
                         Minha Loja
                       </Button>
                     </Link>
-                  ) : null}
-                  
-                  {user.accountType === "buyer" || user.accountType === "both" ? (
+                  ) : (
                     <Link href="/comprador/dashboard">
                       <Button variant="outline" size="sm">
-                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        <User className="w-4 h-4 mr-2" />
                         Minhas Compras
                       </Button>
                     </Link>
-                  ) : null}
+                  )}
                   
                   {!user.accountType && (
                     <Link href="/configurar-conta">
@@ -153,7 +165,11 @@ export default function Home() {
                     
                     <CardFooter className="flex items-center justify-between pt-0">
                       <span className="text-2xl font-bold text-blue-600">
-                        R$ {(product.price / 100).toFixed(2)}
+                        {product.price === 0 ? (
+                          <span className="text-green-600">Grátis</span>
+                        ) : (
+                          `R$ ${(product.price / 100).toFixed(2)}`
+                        )}
                       </span>
                       <div className="text-xs text-gray-500">
                         {product.salesCount} vendas

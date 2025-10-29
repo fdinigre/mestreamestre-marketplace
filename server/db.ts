@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { bundles, bundleProducts, categories, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
+import { bundles, bundleProducts, carts, cartItems, categories, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -760,4 +760,102 @@ export function generateSlugFromName(name: string): string {
     .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
     .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric with hyphens
     .replace(/^-+|-+$/g, ''); // Remove leading/trailing hyphens
+}
+
+
+// ========== SHOPPING CART ==========
+
+export async function getOrCreateCart(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const existing = await db.select().from(carts).where(eq(carts.userId, userId)).limit(1);
+  
+  if (existing.length > 0) {
+    return existing[0];
+  }
+
+  const [newCart] = await db.insert(carts).values({ userId });
+  return { id: newCart.insertId, userId, createdAt: new Date(), updatedAt: new Date() };
+}
+
+export async function addToCart(userId: number, productId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const cart = await getOrCreateCart(userId);
+
+  // Check if item already in cart
+  const existing = await db
+    .select()
+    .from(cartItems)
+    .where(and(eq(cartItems.cartId, cart.id), eq(cartItems.productId, productId)))
+    .limit(1);
+
+  if (existing.length > 0) {
+    // Update quantity
+    await db
+      .update(cartItems)
+      .set({ quantity: existing[0].quantity + 1 })
+      .where(eq(cartItems.id, existing[0].id));
+  } else {
+    // Add new item
+    await db.insert(cartItems).values({
+      cartId: cart.id,
+      productId,
+      quantity: 1,
+    });
+  }
+}
+
+export async function removeFromCart(userId: number, productId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const cart = await getOrCreateCart(userId);
+
+  await db
+    .delete(cartItems)
+    .where(and(eq(cartItems.cartId, cart.id), eq(cartItems.productId, productId)));
+}
+
+export async function getCartItems(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const cart = await getOrCreateCart(userId);
+
+  const items = await db
+    .select({
+      id: cartItems.id,
+      productId: cartItems.productId,
+      quantity: cartItems.quantity,
+      product: products,
+    })
+    .from(cartItems)
+    .innerJoin(products, eq(cartItems.productId, products.id))
+    .where(eq(cartItems.cartId, cart.id));
+
+  return items;
+}
+
+export async function clearCart(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const cart = await getOrCreateCart(userId);
+  await db.delete(cartItems).where(eq(cartItems.cartId, cart.id));
+}
+
+export async function getCartCount(userId: number) {
+  const db = await getDb();
+  if (!db) return 0;
+
+  const cart = await getOrCreateCart(userId);
+  const result = await db
+    .select({ count: sql<number>`COUNT(*)` })
+    .from(cartItems)
+    .where(eq(cartItems.cartId, cart.id));
+
+  return Number(result[0]?.count || 0);
 }
