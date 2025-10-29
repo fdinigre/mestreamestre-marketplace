@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, BookOpen, ShoppingCart, User } from "lucide-react";
+import { ArrowLeft, BookOpen, ShoppingCart, User, Download } from "lucide-react";
 import ReviewList from "@/components/ReviewList";
 import ReviewForm from "@/components/ReviewForm";
 import { Link, useParams } from "wouter";
@@ -188,10 +188,21 @@ export default function ProductDetail() {
                   </a>
                 )}
 
+                {/* Preview Download Button */}
+                {product.previewFileUrl && (
+                  <a href={product.previewFileUrl} download target="_blank" rel="noopener noreferrer">
+                    <Button variant="outline" className="w-full mb-4">
+                      <Download className="w-4 h-4 mr-2" />
+                      Baixar Preview Grátis
+                    </Button>
+                  </a>
+                )}
+
                 <div className="text-sm text-gray-600 space-y-2">
                   <p>✓ Download instantâneo</p>
                   <p>✓ Acesso vitalício</p>
                   <p>✓ Suporte do vendedor</p>
+                  {product.previewFileUrl && <p>✓ Preview gratuito disponível</p>}
                 </div>
 
                 <div className="mt-6 pt-6 border-t">

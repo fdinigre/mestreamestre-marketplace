@@ -119,3 +119,31 @@
 - [x] Mostrar especialidades/áreas de atuação
 - [ ] Exibir informações do vendedor nas páginas de produto
 - [ ] Criar link para perfil público do vendedor
+
+
+## Upload Real de Arquivos e Sistema de Bundles
+
+### Upload de Arquivos
+- [x] Implementar upload de arquivo principal (produto) para S3
+- [x] Implementar upload de arquivo de preview gratuito (PDF)
+- [x] Adicionar validação de tipo de arquivo (PDF, DOC, PPT, etc)
+- [x] Adicionar validação de tamanho de arquivo (limite de 50MB)
+- [x] Atualizar formulário de upload com campos de arquivo
+- [x] Implementar preview do PDF gratuito na página do produto
+- [x] Adicionar botão de download do preview
+- [x] Garantir que apenas compradores possam baixar arquivo principal
+- [x] Adicionar indicador de progresso durante upload
+- [x] Armazenar metadados do arquivo (tamanho, tipo, nome original)
+
+### Sistema de Bundles
+- [x] Criar tabela de bundles no banco de dados
+- [x] Criar tabela de relacionamento bundle-produtos
+- [x] Adicionar campo de desconto percentual no bundle
+- [x] Criar página de criação de bundle para vendedores
+- [x] Permitir seleção múltipla de produtos do vendedor
+- [x] Calcular preço total e preço com desconto automaticamente
+- [ ] Criar página pública de visualização de bundle
+- [ ] Implementar compra de bundle (todos os produtos de uma vez)
+- [ ] Adicionar bundles ao dashboard do vendedor (listagem)
+- [ ] Exibir bundles disponíveis na página inicial
+- [ ] Adicionar badge "Bundle" nos cards de produtos que fazem parte de bundles

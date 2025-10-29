@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { categories, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
+import { bundles, bundleProducts, categories, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -539,4 +539,149 @@ export async function getSellerAnalytics(sellerId: number, period: 'day' | 'week
       conversionRate: Number(c.conversionRate.toFixed(2)),
     })),
   };
+}
+
+
+// ========== BUNDLES ==========
+
+export async function createBundle(data: {
+  sellerId: number;
+  title: string;
+  description?: string;
+  discountPercentage: number;
+  coverImageUrl?: string;
+  productIds: number[];
+  status?: 'draft' | 'published' | 'archived';
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const { productIds, ...bundleData } = data;
+
+  // Create bundle
+  const result = await db.insert(bundles).values(bundleData);
+  const bundleId = Number(result[0].insertId);
+
+  // Add products to bundle
+  for (const productId of productIds) {
+    await db.insert(bundleProducts).values({
+      bundleId,
+      productId,
+    });
+  }
+
+  return bundleId;
+}
+
+export async function getBundleById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const bundleResult = await db.select().from(bundles).where(eq(bundles.id, id)).limit(1);
+  if (bundleResult.length === 0) return null;
+
+  const bundle = bundleResult[0];
+
+  // Get products in bundle
+  const bundleProductsResult = await db
+    .select({
+      product: products,
+    })
+    .from(bundleProducts)
+    .innerJoin(products, eq(bundleProducts.productId, products.id))
+    .where(eq(bundleProducts.bundleId, id));
+
+  const bundleProductsList = bundleProductsResult.map(bp => bp.product);
+
+  // Calculate total price and discounted price
+  const totalPrice = bundleProductsList.reduce((sum, p) => sum + p.price, 0);
+  const discountedPrice = Math.round(totalPrice * (1 - bundle.discountPercentage / 100));
+
+  return {
+    ...bundle,
+    products: bundleProductsList,
+    totalPrice,
+    discountedPrice,
+    savings: totalPrice - discountedPrice,
+  };
+}
+
+export async function getBundlesBySeller(sellerId: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const sellerBundles = await db.select().from(bundles).where(eq(bundles.sellerId, sellerId));
+
+  const bundlesWithProducts = await Promise.all(
+    sellerBundles.map(async (bundle) => {
+      const bundleData = await getBundleById(bundle.id);
+      return bundleData;
+    })
+  );
+
+  return bundlesWithProducts.filter(b => b !== null);
+}
+
+export async function getPublishedBundles(limit = 20) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const publishedBundles = await db
+    .select()
+    .from(bundles)
+    .where(eq(bundles.status, 'published'))
+    .limit(limit);
+
+  const bundlesWithProducts = await Promise.all(
+    publishedBundles.map(async (bundle) => {
+      const bundleData = await getBundleById(bundle.id);
+      return bundleData;
+    })
+  );
+
+  return bundlesWithProducts.filter(b => b !== null);
+}
+
+export async function updateBundle(id: number, data: {
+  title?: string;
+  description?: string;
+  discountPercentage?: number;
+  coverImageUrl?: string;
+  status?: 'draft' | 'published' | 'archived';
+  productIds?: number[];
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const { productIds, ...updateData } = data;
+
+  // Update bundle
+  if (Object.keys(updateData).length > 0) {
+    await db.update(bundles).set(updateData).where(eq(bundles.id, id));
+  }
+
+  // Update products if provided
+  if (productIds) {
+    // Remove all existing products
+    await db.delete(bundleProducts).where(eq(bundleProducts.bundleId, id));
+
+    // Add new products
+    for (const productId of productIds) {
+      await db.insert(bundleProducts).values({
+        bundleId: id,
+        productId,
+      });
+    }
+  }
+}
+
+export async function deleteBundle(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Delete bundle products first
+  await db.delete(bundleProducts).where(eq(bundleProducts.bundleId, id));
+
+  // Delete bundle
+  await db.delete(bundles).where(eq(bundles.id, id));
 }

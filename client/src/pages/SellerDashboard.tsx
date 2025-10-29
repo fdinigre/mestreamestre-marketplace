@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, BookOpen, Plus, TrendingUp } from "lucide-react";
+import { ArrowLeft, BookOpen, Plus, TrendingUp, Layers } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
@@ -82,10 +82,16 @@ export default function SellerDashboard() {
                 Configurações
               </Button>
             </Link>
-            <Link href="/vendedor/novo-produto">
+            <Link href="/vendedor/upload">
               <Button size="lg">
                 <Plus className="w-5 h-5 mr-2" />
                 Adicionar Produto
+              </Button>
+            </Link>
+            <Link href="/vendedor/criar-bundle">
+              <Button size="lg" variant="outline">
+                <Layers className="w-5 h-5 mr-2" />
+                Criar Bundle
               </Button>
             </Link>
           </div>

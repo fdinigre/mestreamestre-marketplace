@@ -14,7 +14,7 @@ O Professores Marketplace é construído com tecnologias modernas e escaláveis 
 
 **Autenticação:** Sistema de autenticação OAuth integrado com Manus, permitindo login seguro e gerenciamento de sessões. Suporte para diferentes tipos de conta (comprador, vendedor ou ambos).
 
-**Armazenamento:** Arquivos digitais armazenados em S3 com URLs seguras e acesso controlado. Sistema de upload otimizado para PDFs, documentos e materiais educacionais.
+**Armazenamento:** Arquivos digitais armazenados em S3 com URLs seguras e acesso controlado. Sistema de upload otimizado para PDFs, documentos Word, PowerPoint e materiais educacionais com limite de 50MB por arquivo.
 
 **Deployment:** Infraestrutura auto-escalável com CDN global, garantindo acesso rápido de qualquer região do Brasil. Monitoramento contínuo e atualizações automáticas.
 
@@ -26,17 +26,25 @@ O Professores Marketplace oferece uma experiência completa para compradores e v
 
 Clique em "Buscar" no menu superior para acessar a busca avançada. Digite palavras-chave na barra de pesquisa para encontrar recursos específicos. Use os filtros no painel lateral para refinar sua busca por Nível de Ensino, Ano/Série específico, Disciplina, Tipo de Recurso e Faixa de Preço. Expanda "Competências BNCC" para selecionar as 10 competências gerais da Base Nacional Comum Curricular. Para Educação Infantil, filtre por Campos de Experiência. Escolha Temas Transversais como Alfabetização ou Educação Ambiental. Use o menu de ordenação para classificar por "Mais Recentes", "Mais Vendidos", "Menor Preço" ou "Maior Preço".
 
+### Preview Gratuito de Produtos
+
+Ao visualizar um produto, procure pelo botão "Baixar Preview Grátis" na lateral direita. Vendedores podem disponibilizar um PDF de preview que mostra amostras do material completo. Clique no botão para fazer download instantâneo sem necessidade de compra. Use o preview para avaliar a qualidade e adequação do recurso antes de decidir pela compra.
+
 ### Sistema de Avaliações
 
 Após comprar um recurso, você pode avaliá-lo para ajudar outros professores. Acesse a página do produto e role até a seção de avaliação. Selecione de 1 a 5 estrelas e escreva um comentário opcional sobre sua experiência. Clique em "Enviar Avaliação" para publicar. Você só pode avaliar produtos que comprou e apenas uma vez por produto. Veja a média de avaliações e comentários de outros professores, incluindo respostas dos vendedores, na página de cada recurso.
 
 ### Para Compradores
 
-Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
+Após fazer login, clique em "Configurar Conta" para selecionar o tipo "Comprador". Na página inicial, navegue pelas categorias ou use a busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos, incluindo descrição, avaliações de outros professores e respostas dos vendedores. Baixe o preview gratuito quando disponível para avaliar o material. Use o botão "Comprar Agora" para adquirir o recurso. Após a compra, acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
 
-### Para Vendedores
+### Para Vendedores - Upload de Produtos
 
-Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior para ver seu dashboard com estatísticas de vendas, receita total e produtos publicados. Clique em "Adicionar Produto" para criar um novo recurso. Preencha o formulário com título, descrição detalhada, preço em reais, categoria, nível de ensino e disciplina. Faça upload da imagem de capa e do arquivo do produto. Escolha entre salvar como rascunho ou publicar imediatamente.
+Configure sua conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior e clique em "Adicionar Produto". Preencha título, descrição detalhada, preço em reais, categoria, nível de ensino, ano/série específico, disciplina e tipo de recurso. Clique na área de upload de "Imagem de Capa" para selecionar uma imagem JPG, PNG ou GIF de até 50MB. Na seção "Arquivo do Produto", selecione o arquivo principal em PDF, DOC, DOCX, PPT ou PPTX. Opcionalmente, faça upload de um "Arquivo de Preview Gratuito" em PDF que compradores podem baixar sem custo. Acompanhe a barra de progresso durante o upload. Escolha entre salvar como "Rascunho" ou "Publicado" e clique em "Criar Produto".
+
+### Para Vendedores - Criar Bundles
+
+No dashboard do vendedor, clique em "Criar Bundle" para agrupar produtos com desconto. Digite um título atrativo como "Kit Completo de Alfabetização" e uma descrição opcional. Defina o desconto percentual (0-100%) que será aplicado sobre o preço total. Opcionalmente, faça upload de uma imagem de capa para o bundle. Na seção "Selecione os Produtos", marque pelo menos 2 produtos da sua loja que farão parte do bundle. O sistema calcula automaticamente o preço total, desconto aplicado e economia para o comprador. Escolha entre "Rascunho" ou "Publicado" e clique em "Criar Bundle".
 
 ### Analytics de Vendas para Vendedores
 
@@ -60,7 +68,7 @@ Acesse "Settings → General" para personalizar o nome e logo do marketplace. Mo
 
 ### Banco de Dados
 
-Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras e avaliações. Use a interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
+Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras, avaliações e bundles. Use a interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
 
 ### Dashboard e Analytics
 
@@ -72,6 +80,4 @@ Em "Settings → Domains", modifique o prefixo do domínio auto-gerado (xxx.manu
 
 ## Próximos Passos
 
-Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Você pode pedir para implementar sistema de pagamento integrado, adicionar mais filtros, personalizar o design ou qualquer outra melhoria.
-
-Comece adicionando seus primeiros produtos como vendedor, personalize sua loja com foto e biografia, acompanhe suas vendas no Analytics, responda às avaliações para construir confiança, ou explore os recursos disponíveis como comprador usando os filtros BNCC!
+Converse com a IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Comece criando seus primeiros produtos com upload de arquivos reais e previews gratuitos, agrupe produtos em bundles com desconto, personalize sua loja com foto e biografia, acompanhe suas vendas no Analytics, ou explore os recursos disponíveis como comprador!

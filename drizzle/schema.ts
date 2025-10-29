@@ -83,6 +83,13 @@ export const products = mysqlTable("products", {
   fileType: varchar("fileType", { length: 50 }).notNull(),
   fileUrl: varchar("fileUrl", { length: 500 }).notNull(),
   fileKey: varchar("fileKey", { length: 500 }).notNull(),
+  fileSize: int("fileSize"), // Size in bytes
+  
+  // Preview file (free download)
+  previewFileUrl: varchar("previewFileUrl", { length: 500 }),
+  previewFileKey: varchar("previewFileKey", { length: 500 }),
+  previewFileSize: int("previewFileSize"),
+  
   previewUrls: text("previewUrls"),
   
   status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
@@ -124,3 +131,31 @@ export const reviews = mysqlTable("reviews", {
 
 export type Review = typeof reviews.$inferSelect;
 export type InsertReview = typeof reviews.$inferInsert;
+
+// Bundles - groups of products sold together with discount
+export const bundles = mysqlTable("bundles", {
+  id: int("id").autoincrement().primaryKey(),
+  sellerId: int("sellerId").notNull(),
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description"),
+  discountPercentage: int("discountPercentage").notNull(), // 0-100
+  coverImageUrl: varchar("coverImageUrl", { length: 500 }),
+  status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
+  salesCount: int("salesCount").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Bundle = typeof bundles.$inferSelect;
+export type InsertBundle = typeof bundles.$inferInsert;
+
+// Bundle Products - relationship between bundles and products
+export const bundleProducts = mysqlTable("bundle_products", {
+  id: int("id").autoincrement().primaryKey(),
+  bundleId: int("bundleId").notNull(),
+  productId: int("productId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type BundleProduct = typeof bundleProducts.$inferSelect;
+export type InsertBundleProduct = typeof bundleProducts.$inferInsert;

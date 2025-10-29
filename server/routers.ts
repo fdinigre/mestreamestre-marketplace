@@ -4,6 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { TRPCError } from "@trpc/server";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
+import { storagePut } from "./storage";
 import * as db from "./db";
 
 export const appRouter = router({
@@ -72,11 +73,17 @@ export const appRouter = router({
         coverImageUrl: z.string().optional(),
         categoryId: z.number().optional(),
         gradeLevel: z.string().optional(),
+        specificGrade: z.string().optional(),
         subject: z.string().optional(),
+        resourceType: z.string().optional(),
         pageCount: z.number().optional(),
         fileType: z.string(),
         fileUrl: z.string(),
         fileKey: z.string(),
+        fileSize: z.number().optional(),
+        previewFileUrl: z.string().optional(),
+        previewFileKey: z.string().optional(),
+        previewFileSize: z.number().optional(),
         previewUrls: z.string().optional(),
         status: z.enum(["draft", "published", "archived"]).default("draft"),
       }))
@@ -234,6 +241,127 @@ export const appRouter = router({
         period: z.enum(['day', 'week', 'month', 'all']).default('all'),
       }))
       .query(({ ctx, input }) => db.getSellerAnalytics(ctx.user.id, input.period)),
+  }),
+
+  bundles: router({
+    create: protectedProcedure
+      .input(z.object({
+        title: z.string().min(1),
+        description: z.string().optional(),
+        discountPercentage: z.number().min(0).max(100),
+        coverImageUrl: z.string().optional(),
+        productIds: z.array(z.number()).min(2),
+        status: z.enum(['draft', 'published', 'archived']).default('draft'),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        // Verify all products belong to the seller
+        const sellerProducts = await db.getProductsBySeller(ctx.user.id);
+        const sellerProductIds = sellerProducts.map(p => p.id);
+        const invalidProducts = input.productIds.filter(id => !sellerProductIds.includes(id));
+        
+        if (invalidProducts.length > 0) {
+          throw new Error('Você só pode criar bundles com seus próprios produtos');
+        }
+
+        const bundleId = await db.createBundle({
+          ...input,
+          sellerId: ctx.user.id,
+        });
+        return { id: bundleId };
+      }),
+
+    getById: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .query(({ input }) => db.getBundleById(input.id)),
+
+    myBundles: protectedProcedure
+      .query(({ ctx }) => db.getBundlesBySeller(ctx.user.id)),
+
+    list: publicProcedure
+      .input(z.object({ limit: z.number().optional() }))
+      .query(({ input }) => db.getPublishedBundles(input.limit)),
+
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().optional(),
+        description: z.string().optional(),
+        discountPercentage: z.number().min(0).max(100).optional(),
+        coverImageUrl: z.string().optional(),
+        productIds: z.array(z.number()).min(2).optional(),
+        status: z.enum(['draft', 'published', 'archived']).optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const { id, ...updates } = input;
+        const bundle = await db.getBundleById(id);
+        
+        if (!bundle || bundle.sellerId !== ctx.user.id) {
+          throw new Error('Bundle não encontrado ou sem permissão');
+        }
+
+        // If updating products, verify they belong to seller
+        if (updates.productIds) {
+          const sellerProducts = await db.getProductsBySeller(ctx.user.id);
+          const sellerProductIds = sellerProducts.map(p => p.id);
+          const invalidProducts = updates.productIds.filter(id => !sellerProductIds.includes(id));
+          
+          if (invalidProducts.length > 0) {
+            throw new Error('Você só pode incluir seus próprios produtos no bundle');
+          }
+        }
+
+        await db.updateBundle(id, updates);
+        return { success: true };
+      }),
+
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        const bundle = await db.getBundleById(input.id);
+        
+        if (!bundle || bundle.sellerId !== ctx.user.id) {
+          throw new Error('Bundle não encontrado ou sem permissão');
+        }
+
+        await db.deleteBundle(input.id);
+        return { success: true };
+      }),
+  }),
+
+  upload: router({
+    file: protectedProcedure
+      .input(z.object({
+        fileName: z.string(),
+        fileData: z.string(), // base64 encoded
+        contentType: z.string(),
+        folder: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        // Decode base64
+        const buffer = Buffer.from(input.fileData, 'base64');
+        const fileSize = buffer.length;
+        
+        // Validate file size (50MB limit)
+        const MAX_SIZE = 50 * 1024 * 1024; // 50MB
+        if (fileSize > MAX_SIZE) {
+          throw new Error('Arquivo muito grande. Tamanho máximo: 50MB');
+        }
+        
+        // Generate unique file key
+        const timestamp = Date.now();
+        const randomSuffix = Math.random().toString(36).substring(7);
+        const folder = input.folder || 'products';
+        const fileKey = `${folder}/${ctx.user.id}-${timestamp}-${randomSuffix}-${input.fileName}`;
+        
+        // Upload to S3
+        const { url } = await storagePut(fileKey, buffer, input.contentType);
+        
+        return {
+          url,
+          key: fileKey,
+          size: fileSize,
+        };
+      }),
   }),
 });
 
