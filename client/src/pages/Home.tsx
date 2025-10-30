@@ -130,8 +130,28 @@ export default function Home() {
         </div>
       </header>
 
+      {/* Categories */}
+      {categories && categories.length > 0 && (
+        <section className="py-3 bg-white border-b sticky top-[73px] z-40 shadow-sm">
+          <div className="container mx-auto px-4">
+            <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+              {categories.slice(0, 10).map((category) => (
+                <Button
+                  key={category.id}
+                  variant="outline"
+                  size="sm"
+                  className="whitespace-nowrap"
+                >
+                  {category.name}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-teal-700 to-blue-800 text-white py-24 overflow-hidden">
+      <section className="relative bg-gradient-to-r from-teal-700 to-blue-800 text-white py-16 overflow-hidden">
         {/* Background Image with Overlay */}
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-30"
@@ -141,23 +161,23 @@ export default function Home() {
         
         <div className="container mx-auto px-4 text-center relative z-10">
           {/* Logo Icon */}
-          <div className="flex justify-center mb-6">
-            <div className="bg-white/10 backdrop-blur-sm rounded-full p-4">
-              <GraduationCap className="w-16 h-16" />
+          <div className="flex justify-center mb-4">
+            <div className="bg-white/10 backdrop-blur-sm rounded-full p-3">
+              <GraduationCap className="w-12 h-12" />
             </div>
           </div>
           
-          <h2 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
             Compartilhando <span className="text-yellow-300">Saberes</span>,<br />
             Multiplicando <span className="text-yellow-300">Impactos</span>
           </h2>
-          <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl mb-6 max-w-3xl mx-auto leading-relaxed">
             Descubra recursos digitais incríveis criados por educadores, para educadores. 
             De planos de aula a decorações de sala - encontre tudo que você precisa para inspirar o aprendizado.
           </p>
           
           {/* Search Bar */}
-          <form onSubmit={handleSearch} className="max-w-2xl mx-auto mb-6">
+          <form onSubmit={handleSearch} className="max-w-2xl mx-auto mb-4">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <Input
@@ -185,7 +205,7 @@ export default function Home() {
           </Link>
           
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
             <Link href="/buscar">
               <Button size="lg" className="bg-teal-900 hover:bg-teal-800 text-white px-8 py-6 text-lg shadow-xl">
                 <Search className="w-5 h-5 mr-2" />
@@ -242,25 +262,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Categories */}
-      {categories && categories.length > 0 && (
-        <section className="py-8 bg-white border-b">
-          <div className="container mx-auto px-4">
-            <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-              {categories.slice(0, 10).map((category) => (
-                <Button
-                  key={category.id}
-                  variant="outline"
-                  size="sm"
-                  className="whitespace-nowrap"
-                >
-                  {category.name}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+
 
       {/* Products Grid */}
       <main className="flex-1 py-12">

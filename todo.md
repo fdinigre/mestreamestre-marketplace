@@ -403,3 +403,9 @@
 - [x] Criar página explicativa sobre como se tornar vendedor (/vender)
 - [x] Alterar botão CTA na hero section para "Começar a Vender" linkando para /vender
 - [x] Adicionar informações sobre benefícios, comissões (15%) e processo de criação de conta
+
+
+## Melhorias de Layout da Homepage
+
+- [x] Mover barra de categorias para o topo (abaixo do header, sticky)
+- [x] Reduzir altura do banner hero de py-24 para py-16 e ajustar espaçamentos
