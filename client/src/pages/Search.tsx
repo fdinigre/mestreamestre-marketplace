@@ -7,7 +7,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Search as SearchIcon, Filter, X } from "lucide-react";
+import { Search as SearchIcon, Filter, X, Clock, Star, Bookmark, Save } from "lucide-react";
+import { toast } from "sonner";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Link } from "wouter";
 import {
   EDUCATION_LEVELS,
@@ -33,6 +35,45 @@ export default function Search() {
   const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<"recent" | "popular" | "price_asc" | "price_desc">("recent");
   const [showFilters, setShowFilters] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [savingSearch, setSavingSearch] = useState(false);
+  const { isAuthenticated } = useAuth();
+  
+  const { data: suggestions } = trpc.search.suggestions.useQuery(
+    { query: searchQuery },
+    { enabled: isAuthenticated && searchQuery.length > 0 }
+  );
+  
+  const { data: savedSearches } = trpc.search.getSavedSearches.useQuery(
+    undefined,
+    { enabled: isAuthenticated }
+  );
+  
+  const { data: searchHistory } = trpc.search.getHistory.useQuery(
+    { limit: 5 },
+    { enabled: isAuthenticated }
+  );
+  
+  const utils = trpc.useUtils();
+  
+  const saveSearchMutation = trpc.search.saveSearch.useMutation({
+    onSuccess: () => {
+      toast.success("Busca salva com sucesso!");
+      utils.search.getSavedSearches.invalidate();
+      setSavingSearch(false);
+    },
+    onError: (error) => {
+      toast.error(error.message);
+      setSavingSearch(false);
+    },
+  });
+  
+  const deleteSavedSearchMutation = trpc.search.deleteSavedSearch.useMutation({
+    onSuccess: () => {
+      toast.success("Busca removida");
+      utils.search.getSavedSearches.invalidate();
+    },
+  });
 
   const { data: products, isLoading } = trpc.products.search.useQuery({
     query: searchQuery || undefined,
@@ -340,10 +381,55 @@ export default function Search() {
 
           {/* Main Content */}
           <main className="flex-1">
+            {/* Saved Searches */}
+            {isAuthenticated && savedSearches && savedSearches.length > 0 && (
+              <Card className="mb-4">
+                <CardHeader>
+                  <CardTitle className="text-sm flex items-center gap-2">
+                    <Bookmark className="w-4 h-4" />
+                    Buscas Salvas
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2">
+                    {savedSearches.map((saved) => (
+                      <div key={saved.id} className="flex items-center gap-1 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                        <button
+                          onClick={() => {
+                            const filters = JSON.parse(saved.filters);
+                            setSearchQuery(filters.query || '');
+                            setEducationLevel(filters.educationLevel || '');
+                            setSpecificGrade(filters.specificGrade || '');
+                            setSubject(filters.subject || '');
+                            setResourceType(filters.resourceType || '');
+                            setMinPrice(filters.minPrice?.toString() || '');
+                            setMaxPrice(filters.maxPrice?.toString() || '');
+                            setSelectedCompetencies(filters.bnccCompetencies || []);
+                            setSelectedExperienceFields(filters.experienceFields || []);
+                            setSelectedThemes(filters.themes || []);
+                            toast.success(`Busca "${saved.name}" carregada`);
+                          }}
+                          className="hover:underline"
+                        >
+                          {saved.name}
+                        </button>
+                        <button
+                          onClick={() => deleteSavedSearchMutation.mutate({ id: saved.id })}
+                          className="hover:bg-blue-100 rounded-full p-0.5"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
             {/* Search Bar */}
             <Card className="mb-6">
               <CardContent className="pt-6">
-                <div className="flex gap-2">
+                <div className="flex gap-2 mb-2">
                   <div className="relative flex-1">
                     <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                     <Input
@@ -351,8 +437,36 @@ export default function Search() {
                       placeholder="Buscar recursos educacionais..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
+                      onFocus={() => setShowSuggestions(true)}
+                      onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
                       className="pl-10"
                     />
+                    
+                    {/* Autocomplete Suggestions */}
+                    {isAuthenticated && showSuggestions && searchQuery.length > 0 && suggestions && suggestions.length > 0 && (
+                      <div className="absolute top-full left-0 right-0 mt-1 bg-white border rounded-lg shadow-lg z-10 max-h-64 overflow-y-auto">
+                        {suggestions.map((suggestion, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => {
+                              setSearchQuery(suggestion.text);
+                              setShowSuggestions(false);
+                            }}
+                            className="w-full px-4 py-2 text-left hover:bg-gray-50 flex items-center gap-2 border-b last:border-b-0"
+                          >
+                            {suggestion.type === 'history' ? (
+                              <Clock className="w-4 h-4 text-gray-400" />
+                            ) : (
+                              <Star className="w-4 h-4 text-yellow-500" />
+                            )}
+                            <span className="flex-1">{suggestion.text}</span>
+                            {suggestion.type === 'history' && suggestion.count !== undefined && (
+                              <span className="text-xs text-gray-500">{suggestion.count} resultados</span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   <Select value={sortBy} onValueChange={(value: any) => setSortBy(value)}>
                     <SelectTrigger className="w-48">
@@ -365,6 +479,38 @@ export default function Search() {
                       <SelectItem value="price_desc">Maior Preço</SelectItem>
                     </SelectContent>
                   </Select>
+                  {isAuthenticated && (
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const name = prompt("Nome para esta busca:");
+                        if (name) {
+                          const filters = {
+                            query: searchQuery,
+                            educationLevel,
+                            specificGrade,
+                            subject,
+                            resourceType,
+                            minPrice: minPrice ? parseFloat(minPrice) : undefined,
+                            maxPrice: maxPrice ? parseFloat(maxPrice) : undefined,
+                            bnccCompetencies: selectedCompetencies,
+                            experienceFields: selectedExperienceFields,
+                            themes: selectedThemes,
+                            sortBy,
+                          };
+                          saveSearchMutation.mutate({
+                            name,
+                            query: searchQuery,
+                            filters: JSON.stringify(filters),
+                          });
+                        }
+                      }}
+                      disabled={saveSearchMutation.isPending}
+                    >
+                      <Save className="w-4 h-4 mr-2" />
+                      Salvar Busca
+                    </Button>
+                  )}
                   <Button
                     variant="outline"
                     className="lg:hidden"

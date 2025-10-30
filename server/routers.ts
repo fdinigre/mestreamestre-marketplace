@@ -30,7 +30,7 @@ export const appRouter = router({
       .input(z.object({ limit: z.number().optional() }).optional())
       .query(({ input }) => db.getPublishedProducts(input?.limit)),
     
-    search: publicProcedure
+    search: protectedProcedure
       .input(z.object({
         query: z.string().optional(),
         educationLevel: z.string().optional(),
@@ -46,7 +46,17 @@ export const appRouter = router({
         limit: z.number().optional(),
         offset: z.number().optional(),
       }))
-      .query(({ input }) => db.searchProducts(input)),
+      .query(async ({ input, ctx }) => {
+        const results = await db.searchProducts(input);
+        
+        // Save search history
+        if (input.query || Object.keys(input).length > 2) {
+          const filtersJson = JSON.stringify(input);
+          await db.saveSearchHistory(ctx.user.id, input.query || '', filtersJson, results.length);
+        }
+        
+        return results;
+      }),
     
     getById: publicProcedure
       .input(z.object({ id: z.number() }))
@@ -467,6 +477,56 @@ export const appRouter = router({
 
         await db.deleteBundle(input.id);
         return { success: true };
+      }),
+  }),
+
+  search: router({
+    suggestions: protectedProcedure
+      .input(z.object({ query: z.string() }))
+      .query(async ({ input, ctx }) => {
+        // Get user's recent searches
+        const history = await db.getSearchHistory(ctx.user.id, 5);
+        const savedSearches = await db.getSavedSearches(ctx.user.id);
+        
+        // Filter suggestions based on current query
+        const historySuggestions = history
+          .filter(h => h.query.toLowerCase().includes(input.query.toLowerCase()))
+          .map(h => ({ text: h.query, type: 'history' as const, count: h.resultsCount }));
+        
+        const savedSuggestions = savedSearches
+          .filter(s => s.name.toLowerCase().includes(input.query.toLowerCase()) || 
+                      (s.query && s.query.toLowerCase().includes(input.query.toLowerCase())))
+          .map(s => ({ text: s.query || s.name, type: 'saved' as const, name: s.name }));
+        
+        return [...savedSuggestions, ...historySuggestions].slice(0, 5);
+      }),
+    
+    saveSearch: protectedProcedure
+      .input(z.object({
+        name: z.string(),
+        query: z.string().optional(),
+        filters: z.string(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        await db.saveSearch(ctx.user.id, input.name, input.query || '', input.filters);
+        return { success: true };
+      }),
+    
+    getSavedSearches: protectedProcedure.query(async ({ ctx }) => {
+      return await db.getSavedSearches(ctx.user.id);
+    }),
+    
+    deleteSavedSearch: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        await db.deleteSavedSearch(input.id, ctx.user.id);
+        return { success: true };
+      }),
+    
+    getHistory: protectedProcedure
+      .input(z.object({ limit: z.number().default(10) }))
+      .query(async ({ input, ctx }) => {
+        return await db.getSearchHistory(ctx.user.id, input.limit);
       }),
   }),
 

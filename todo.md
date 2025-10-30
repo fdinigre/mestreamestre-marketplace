@@ -245,3 +245,19 @@
 - [ ] Implementar cálculo de comissão nas vendas
 - [x] Criar página de configurações administrativas
 - [ ] Adicionar logs de ações administrativas
+
+
+## Busca Inteligente com Histórico e Sugestões
+
+- [x] Implementar salvamento automático de buscas no histórico
+- [x] Criar endpoint para buscar sugestões baseadas no histórico
+- [x] Implementar autocomplete com sugestões enquanto digita
+- [ ] Adicionar fuzzy search para busca por texto mais tolerante (biblioteca instalada)
+- [x] Criar interface de buscas salvas
+- [x] Permitir salvar busca atual com nome personalizado
+- [x] Exibir buscas salvas na página de busca
+- [x] Implementar carregamento rápido de busca salva
+- [x] Adicionar botão para excluir busca salva
+- [x] Mostrar histórico de buscas recentes
+- [x] Implementar click em sugestão para executar busca
+- [x] Adicionar contador de resultados nas sugestões

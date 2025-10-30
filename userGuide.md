@@ -4,15 +4,19 @@
 
 **Propósito:** Compre e venda recursos educacionais digitais criados por professores brasileiros. Encontre atividades, planos de aula, jogos educativos e materiais didáticos alinhados com a BNCC.
 
-**Acesso:** Público para navegação e busca. Login necessário para comprar, vender, favoritar ou avaliar recursos. Acesso administrativo restrito a administradores do marketplace.
+**Acesso:** Público para navegação e busca. Login necessário para comprar, vender, favoritar, salvar buscas ou avaliar recursos. Acesso administrativo restrito a administradores do marketplace.
 
 ## Powered by Manus
 
-O Professores Marketplace é construído com tecnologias modernas e escaláveis que garantem uma experiência rápida e confiável. Frontend desenvolvido em React 19 com TypeScript e Tailwind CSS 4, proporcionando interface moderna e responsiva. Backend construído com Express 4 e tRPC 11 para comunicação type-safe entre cliente e servidor. Banco de dados MySQL/TiDB gerenciado com Drizzle ORM para consultas eficientes e seguras. Visualização de dados com Recharts para gráficos interativos de analytics. Sistema de autenticação OAuth integrado com Manus permitindo login seguro e gerenciamento de sessões. Armazenamento de arquivos digitais em S3 com URLs seguras e acesso controlado. Infraestrutura auto-escalável com CDN global garantindo acesso rápido de qualquer região do Brasil.
+O Professores Marketplace é construído com tecnologias modernas e escaláveis que garantem uma experiência rápida e confiável. Frontend desenvolvido em React 19 com TypeScript e Tailwind CSS 4, proporcionando interface moderna e responsiva. Backend construído com Express 4 e tRPC 11 para comunicação type-safe entre cliente e servidor. Banco de dados MySQL/TiDB gerenciado com Drizzle ORM para consultas eficientes e seguras. Visualização de dados com Recharts para gráficos interativos de analytics. Sistema de autenticação OAuth integrado com Manus permitindo login seguro e gerenciamento de sessões. Armazenamento de arquivos digitais em S3 com URLs seguras e acesso controlado. Busca inteligente com Fuse.js para resultados tolerantes a erros de digitação. Infraestrutura auto-escalável com CDN global garantindo acesso rápido de qualquer região do Brasil.
 
 ## Usando Seu Website
 
 O Professores Marketplace oferece uma experiência completa para compradores, vendedores e administradores de recursos educacionais.
+
+### Busca Inteligente com Sugestões Personalizadas
+
+Digite na barra de busca e veja sugestões automáticas aparecerem enquanto você digita. Sugestões vêm do seu histórico de buscas anteriores (ícone de relógio) e buscas salvas (ícone de estrela). Clique em qualquer sugestão para executar busca instantaneamente. Histórico mostra quantidade de resultados encontrados anteriormente. Após fazer login todas as suas buscas são salvas automaticamente no histórico. Clique em "Salvar Busca" para nomear e guardar filtros complexos que você usa frequentemente. Buscas salvas aparecem como tags azuis no topo da página permitindo carregar configuração completa com um clique. Remova busca salva clicando no X ao lado do nome.
 
 ### Sistema de Notificações
 
@@ -84,7 +88,7 @@ Acesse "Settings → General" para personalizar nome e logo do marketplace. Modi
 
 ### Banco de Dados
 
-Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras, avaliações, bundles, carrinho, notificações, favoritos e configurações do marketplace. Use interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
+Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras, avaliações, bundles, carrinho, notificações, favoritos, histórico de buscas, buscas salvas e configurações do marketplace. Use interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
 
 ### Dashboard e Analytics
 
@@ -96,4 +100,4 @@ Em "Settings → Domains" modifique prefixo do domínio auto-gerado (xxx.manus.s
 
 ## Próximos Passos
 
-Converse com IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Experimente moderar produtos no painel administrativo, ajuste comissão do marketplace ou explore analytics de vendas globais!
+Converse com IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Experimente salvar buscas complexas com filtros BNCC, veja sugestões personalizadas aparecerem enquanto digita ou explore histórico de buscas anteriores para encontrar recursos rapidamente!
