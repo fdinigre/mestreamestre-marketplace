@@ -25,10 +25,10 @@ import {
 
 export default function Search() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [educationLevel, setEducationLevel] = useState<string>("");
-  const [specificGrade, setSpecificGrade] = useState<string>("");
-  const [subject, setSubject] = useState<string>("");
-  const [resourceType, setResourceType] = useState<string>("");
+  const [educationLevel, setEducationLevel] = useState<string>("all");
+  const [specificGrade, setSpecificGrade] = useState<string>("all");
+  const [subject, setSubject] = useState<string>("all");
+  const [resourceType, setResourceType] = useState<string>("all");
   const [minPrice, setMinPrice] = useState<string>("");
   const [maxPrice, setMaxPrice] = useState<string>("");
   const [selectedCompetencies, setSelectedCompetencies] = useState<string[]>([]);
@@ -89,10 +89,10 @@ export default function Search() {
 
   const { data: products, isLoading } = trpc.products.search.useQuery({
     query: searchQuery || undefined,
-    educationLevel: educationLevel || undefined,
-    specificGrade: specificGrade || undefined,
-    subject: subject || undefined,
-    resourceType: resourceType || undefined,
+    educationLevel: educationLevel !== "all" ? educationLevel : undefined,
+    specificGrade: specificGrade !== "all" ? specificGrade : undefined,
+    subject: subject !== "all" ? subject : undefined,
+    resourceType: resourceType !== "all" ? resourceType : undefined,
     minPrice: minPrice ? parseFloat(minPrice) : undefined,
     maxPrice: maxPrice ? parseFloat(maxPrice) : undefined,
     bnccCompetencies: selectedCompetencies.length > 0 ? selectedCompetencies : undefined,
@@ -103,7 +103,7 @@ export default function Search() {
     limit: 50,
   });
 
-  const availableGrades = educationLevel ? getGradesForLevel(educationLevel) : SPECIFIC_GRADES;
+  const availableGrades = educationLevel && educationLevel !== "all" ? getGradesForLevel(educationLevel) : SPECIFIC_GRADES;
 
   const handleCompetencyToggle = (value: string) => {
     setSelectedCompetencies(prev =>
@@ -125,10 +125,10 @@ export default function Search() {
 
   const clearAllFilters = () => {
     setSearchQuery("");
-    setEducationLevel("");
-    setSpecificGrade("");
-    setSubject("");
-    setResourceType("");
+    setEducationLevel("all");
+    setSpecificGrade("all");
+    setSubject("all");
+    setResourceType("all");
     setMinPrice("");
     setMaxPrice("");
     setMinRating("");
@@ -140,10 +140,10 @@ export default function Search() {
   };
 
   const activeFiltersCount = [
-    educationLevel,
-    specificGrade,
-    subject,
-    resourceType,
+    educationLevel !== "all" ? educationLevel : null,
+    specificGrade !== "all" ? specificGrade : null,
+    subject !== "all" ? subject : null,
+    resourceType !== "all" ? resourceType : null,
     minPrice,
     maxPrice,
     minRating,
@@ -206,7 +206,7 @@ export default function Search() {
                       <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Todos</SelectItem>
+                      <SelectItem value="all">Todos</SelectItem>
                       {EDUCATION_LEVELS.map(level => (
                         <SelectItem key={level.value} value={level.value}>
                           {level.label}
@@ -217,7 +217,7 @@ export default function Search() {
                 </div>
 
                 {/* Specific Grade */}
-                {educationLevel && (
+                {educationLevel && educationLevel !== "all" && (
                   <div>
                     <Label>Ano/Série</Label>
                     <Select value={specificGrade} onValueChange={setSpecificGrade}>
@@ -225,7 +225,7 @@ export default function Search() {
                         <SelectValue placeholder="Selecione..." />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">Todos</SelectItem>
+                        <SelectItem value="all">Todos</SelectItem>
                         {availableGrades.map(grade => (
                           <SelectItem key={grade.value} value={grade.value}>
                             {grade.label}
@@ -244,7 +244,7 @@ export default function Search() {
                       <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Todas</SelectItem>
+                      <SelectItem value="all">Todas</SelectItem>
                       {SUBJECTS.map(subj => (
                         <SelectItem key={subj.value} value={subj.value}>
                           {subj.label}
@@ -262,7 +262,7 @@ export default function Search() {
                       <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Todos</SelectItem>
+                      <SelectItem value="all">Todos</SelectItem>
                       {RESOURCE_TYPES.map(type => (
                         <SelectItem key={type.value} value={type.value}>
                           {type.label}
