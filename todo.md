@@ -472,3 +472,5 @@
 - [x] Melhorar formatação do campo "Formato" (fileType) para exibir nomes legíveis (PDF, Word, PowerPoint, etc.)
 - [x] Melhorar formatação do campo "Tipo de Recurso" (resourceType) usando labels BNCC
 - [x] Melhorar formatação de Nível de Ensino, Disciplina e Ano/Série usando labels BNCC
+
+- [x] Modificar campo "Formato" para exibir múltiplos formatos com badges coloridos (indigo)

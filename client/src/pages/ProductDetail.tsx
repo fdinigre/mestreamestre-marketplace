@@ -352,7 +352,13 @@ export default function ProductDetail() {
                     {product.fileType && (
                       <div>
                         <span className="font-semibold text-gray-700">Formato:</span>
-                        <p className="mt-1 text-gray-600">{formatFileType(product.fileType)}</p>
+                        <div className="mt-1">
+                          {product.fileType.split(',').map((type: string) => (
+                            <span key={type} className="inline-block bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
+                              {formatFileType(type.trim())}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
