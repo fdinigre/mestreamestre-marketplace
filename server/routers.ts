@@ -43,6 +43,7 @@ export const appRouter = router({
         experienceFields: z.array(z.string()).optional(),
         themes: z.array(z.string()).optional(),
         sortBy: z.enum(["recent", "popular", "price_asc", "price_desc"]).optional(),
+        onlyFree: z.boolean().optional(),
         limit: z.number().optional(),
         offset: z.number().optional(),
       }))
@@ -261,13 +262,24 @@ export const appRouter = router({
         throw new Error('Carrinho vazio');
       }
 
-      // Create purchases for all items
+      // Get current commission rate from marketplace settings
+      const commissionSetting = await db.getMarketplaceSetting('commissionPercentage');
+      const commissionRate = commissionSetting ? parseInt(commissionSetting.value) : 0;
+
+      // Create purchases for all items with commission calculation
       for (const item of items) {
+        const amount = item.product.price;
+        const commissionAmount = Math.floor((amount * commissionRate) / 100);
+        const sellerAmount = amount - commissionAmount;
+
         await db.createPurchase({
           buyerId: ctx.user.id,
           sellerId: item.product.sellerId,
           productId: item.productId,
-          amount: item.product.price,
+          amount,
+          commissionRate,
+          commissionAmount,
+          sellerAmount,
         });
       }
 

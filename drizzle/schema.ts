@@ -114,6 +114,9 @@ export const purchases = mysqlTable("purchases", {
   productId: int("productId").notNull(),
   sellerId: int("sellerId").notNull(),
   amount: int("amount").notNull(), // Amount paid in cents
+  commissionRate: int("commissionRate").notNull().default(0), // Commission percentage (e.g., 15 for 15%)
+  commissionAmount: int("commissionAmount").notNull().default(0), // Commission in cents
+  sellerAmount: int("sellerAmount").notNull().default(0), // Amount seller receives in cents
   status: mysqlEnum("status", ["pending", "completed", "refunded"]).default("pending").notNull(),
   purchasedAt: timestamp("purchasedAt").defaultNow().notNull(),
 });

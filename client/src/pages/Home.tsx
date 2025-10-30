@@ -7,6 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link, useLocation } from "wouter";
+import { toast } from "sonner";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
@@ -221,10 +222,10 @@ export default function Home() {
           ) : products && products.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {products.map((product) => (
-                <Link key={product.id} href={`/produto/${product.id}`}>
-                  <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full flex flex-col">
+                <Card key={product.id} className="hover:shadow-lg transition-shadow h-full flex flex-col relative group">
+                  <Link href={`/produto/${product.id}`}>
                     {product.coverImageUrl ? (
-                      <div className="h-48 overflow-hidden rounded-t-lg bg-gray-100">
+                      <div className="h-48 overflow-hidden rounded-t-lg bg-gray-100 cursor-pointer">
                         <img
                           src={product.coverImageUrl}
                           alt={product.title}
@@ -232,19 +233,38 @@ export default function Home() {
                         />
                       </div>
                     ) : (
-                      <div className="h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-t-lg flex items-center justify-center">
+                      <div className="h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-t-lg flex items-center justify-center cursor-pointer">
                         <BookOpen className="w-12 h-12 text-blue-600" />
                       </div>
                     )}
-                    
-                    <CardHeader className="flex-1">
+                  </Link>
+                  
+                  {/* Favorite Heart Icon */}
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (!isAuthenticated) {
+                        window.location.href = getLoginUrl();
+                      } else {
+                        // TODO: Implement toggle favorite
+                        toast.info("Funcionalidade de favoritos em desenvolvimento");
+                      }
+                    }}
+                    className="absolute top-3 right-3 p-2 bg-white/90 hover:bg-white rounded-full shadow-md transition-all z-10 opacity-0 group-hover:opacity-100"
+                  >
+                    <Heart className="w-5 h-5 text-gray-600 hover:text-red-500 transition-colors" />
+                  </button>
+                  
+                  <Link href={`/produto/${product.id}`}>
+                    <CardHeader className="flex-1 cursor-pointer">
                       <CardTitle className="text-lg line-clamp-2">{product.title}</CardTitle>
                       <p className="text-sm text-gray-600 line-clamp-2 mt-2">
                         {product.description}
                       </p>
                     </CardHeader>
                     
-                    <CardFooter className="flex items-center justify-between pt-0">
+                    <CardFooter className="flex items-center justify-between pt-0 cursor-pointer">
                       <span className="text-2xl font-bold text-blue-600">
                         {product.price === 0 ? (
                           <span className="text-green-600">Grátis</span>
@@ -256,8 +276,8 @@ export default function Home() {
                         {product.salesCount} vendas
                       </div>
                     </CardFooter>
-                  </Card>
-                </Link>
+                  </Link>
+                </Card>
               ))}
             </div>
           ) : (

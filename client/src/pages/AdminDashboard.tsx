@@ -292,7 +292,7 @@ export default function AdminDashboard() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-2 gap-4 mb-6">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                     <div className="p-4 bg-blue-50 rounded-lg">
                       <p className="text-sm text-gray-600">Total de Vendas</p>
                       <p className="text-2xl font-bold text-blue-900">{salesReport?.totalSales || 0}</p>
@@ -301,6 +301,18 @@ export default function AdminDashboard() {
                       <p className="text-sm text-gray-600">Receita Total</p>
                       <p className="text-2xl font-bold text-green-900">
                         R$ {((salesReport?.totalRevenue || 0) / 100).toFixed(2)}
+                      </p>
+                    </div>
+                    <div className="p-4 bg-purple-50 rounded-lg">
+                      <p className="text-sm text-gray-600">Comissão Total</p>
+                      <p className="text-2xl font-bold text-purple-900">
+                        R$ {((salesReport?.totalCommission || 0) / 100).toFixed(2)}
+                      </p>
+                    </div>
+                    <div className="p-4 bg-orange-50 rounded-lg">
+                      <p className="text-sm text-gray-600">Repasse aos Vendedores</p>
+                      <p className="text-2xl font-bold text-orange-900">
+                        R$ {((salesReport?.totalSellerAmount || 0) / 100).toFixed(2)}
                       </p>
                     </div>
                   </div>

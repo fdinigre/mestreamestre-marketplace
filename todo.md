@@ -344,3 +344,10 @@
 - [x] Traduzir ProductDetail.tsx (buttons, messages)
 - [x] Traduzir Storefront.tsx (loading states)
 - [x] Traduzir BuyerDashboard.tsx (loading states)
+
+
+## Novas Funcionalidades Solicitadas
+
+- [x] Adicionar filtro "Apenas Produtos Gratuitos" na busca avançada
+- [x] Adicionar ícone de coração nos cards de produtos para favoritar
+- [x] Implementar cálculo de comissão nas vendas (admin define %, sistema calcula)

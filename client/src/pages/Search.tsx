@@ -36,6 +36,7 @@ export default function Search() {
   const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<"recent" | "popular" | "price_asc" | "price_desc">("recent");
   const [minRating, setMinRating] = useState<string>("");
+  const [onlyFree, setOnlyFree] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const searchParams = new URLSearchParams(useSearch());
   
@@ -98,6 +99,7 @@ export default function Search() {
     experienceFields: selectedExperienceFields.length > 0 ? selectedExperienceFields : undefined,
     themes: selectedThemes.length > 0 ? selectedThemes : undefined,
     sortBy,
+    onlyFree: onlyFree || undefined,
     limit: 50,
   });
 
@@ -130,6 +132,7 @@ export default function Search() {
     setMinPrice("");
     setMaxPrice("");
     setMinRating("");
+    setOnlyFree(false);
     setSelectedCompetencies([]);
     setSelectedExperienceFields([]);
     setSelectedThemes([]);
@@ -144,6 +147,7 @@ export default function Search() {
     minPrice,
     maxPrice,
     minRating,
+    onlyFree,
     ...selectedCompetencies,
     ...selectedExperienceFields,
     ...selectedThemes,
@@ -306,6 +310,21 @@ export default function Search() {
                       <SelectItem value="1">⭐ 1+ estrela</SelectItem>
                     </SelectContent>
                   </Select>
+                </div>
+
+                {/* Only Free Products Filter */}
+                <div className="flex items-center space-x-2 py-2">
+                  <Checkbox 
+                    id="onlyFree" 
+                    checked={onlyFree}
+                    onCheckedChange={(checked) => setOnlyFree(checked as boolean)}
+                  />
+                  <Label 
+                    htmlFor="onlyFree" 
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                  >
+                    Apenas Produtos Gratuitos
+                  </Label>
                 </div>
 
                 {/* Advanced Filters Accordion */}

@@ -162,6 +162,7 @@ export async function searchProducts(filters: {
   experienceFields?: string[];
   themes?: string[];
   sortBy?: "recent" | "popular" | "price_asc" | "price_desc";
+  onlyFree?: boolean;
   limit?: number;
   offset?: number;
 }) {
@@ -204,6 +205,11 @@ export async function searchProducts(filters: {
   }
   if (filters.maxPrice !== undefined) {
     conditions.push(sql`${products.price} <= ${filters.maxPrice * 100}`);
+  }
+
+  // Only free products filter
+  if (filters.onlyFree) {
+    conditions.push(eq(products.price, 0));
   }
 
   // BNCC competencies filter (JSON contains)
@@ -1289,6 +1295,8 @@ export async function getSalesReport(period: "day" | "week" | "month" | "all") {
     .select({
       totalSales: sql<number>`count(*)`,
       totalRevenue: sql<number>`sum(${purchases.amount})`,
+      totalCommission: sql<number>`sum(${purchases.commissionAmount})`,
+      totalSellerAmount: sql<number>`sum(${purchases.sellerAmount})`,
     })
     .from(purchases)
     .where(dateFilter);
@@ -1297,6 +1305,8 @@ export async function getSalesReport(period: "day" | "week" | "month" | "all") {
     sales,
     totalRevenue: totals[0]?.totalRevenue || 0,
     totalSales: totals[0]?.totalSales || 0,
+    totalCommission: totals[0]?.totalCommission || 0,
+    totalSellerAmount: totals[0]?.totalSellerAmount || 0,
   };
 }
 
