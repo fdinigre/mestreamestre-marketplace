@@ -482,3 +482,26 @@
 - [x] Exibir mensagem quando prévia não está disponível
 - [x] Botões "Fechar" e "Ver Detalhes Completos" no modal
 - [ ] Adicionar botão de pré-visualização na página de busca
+
+
+## Redesign Completo da Página de Produto (Inspirado em TPT)
+
+### Layout Principal
+- [ ] Dividir em 2 colunas: imagens à esquerda, info à direita
+- [ ] Lado esquerdo: carrossel de imagens com thumbnails
+- [ ] Lado direito: título, rating, vendedor, botão seguir, preço, adicionar ao carrinho, favoritos
+
+### Seção de Tags e Detalhes
+- [ ] Tags do produto (nível, disciplina, tipo, ano/série)
+- [ ] Competências BNCC selecionadas
+- [ ] Formato e número de páginas
+
+### Descrição do Produto
+- [ ] Seção dedicada para descrição completa escrita pelo vendedor
+
+### Seção de Reviews Avançada
+- [ ] Score total com média e quantidade
+- [ ] Gráfico de distribuição por nota (5 estrelas até 1 estrela)
+- [ ] Filtro por quantidade de estrelas
+- [ ] Ordenação (mais recentes, mais antigas, mais úteis)
+- [ ] Lista de reviews com avatar, nome, data, nota e comentário
