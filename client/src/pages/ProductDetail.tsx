@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, BookOpen, ShoppingCart, User, Download, Plus, Heart } from "lucide-react";
+import { ArrowLeft, BookOpen, ShoppingCart, User, Download, Plus, Heart, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
 import ReviewList from "@/components/ReviewList";
 import ReviewForm from "@/components/ReviewForm";
 import { Link, useParams } from "wouter";
@@ -13,6 +14,7 @@ export default function ProductDetail() {
   const { id } = useParams();
   const { user, isAuthenticated } = useAuth();
   const productId = parseInt(id || "0");
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   
   const { data: product, isLoading } = trpc.products.getById.useQuery({ id: productId });
   const { data: seller } = trpc.user.getById.useQuery(
@@ -141,17 +143,79 @@ export default function ProductDetail() {
           <div className="lg:col-span-2">
             <Card>
               <CardContent className="p-6">
-                {product.coverImageUrl ? (
-                  <img
-                    src={product.coverImageUrl}
-                    alt={product.title}
-                    className="w-full h-96 object-cover rounded-lg mb-6"
-                  />
-                ) : (
-                  <div className="w-full h-96 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mb-6">
-                    <BookOpen className="w-24 h-24 text-blue-600" />
-                  </div>
-                )}
+                {/* Image Carousel */}
+                {(() => {
+                  const images = product.coverImages 
+                    ? JSON.parse(product.coverImages) 
+                    : product.coverImageUrl 
+                    ? [product.coverImageUrl] 
+                    : [];
+                  
+                  return images.length > 0 ? (
+                    <div className="mb-6">
+                      {/* Main Image */}
+                      <div className="relative group">
+                        <img
+                          src={images[currentImageIndex]}
+                          alt={`${product.title} - Imagem ${currentImageIndex + 1}`}
+                          className="w-full h-96 object-cover rounded-lg"
+                        />
+                        
+                        {/* Navigation Arrows */}
+                        {images.length > 1 && (
+                          <>
+                            <button
+                              onClick={() => setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))}
+                              className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <ChevronLeft className="w-6 h-6" />
+                            </button>
+                            <button
+                              onClick={() => setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))}
+                              className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <ChevronRight className="w-6 h-6" />
+                            </button>
+                          </>
+                        )}
+                        
+                        {/* Image Counter */}
+                        {images.length > 1 && (
+                          <div className="absolute bottom-4 right-4 bg-black/70 text-white px-3 py-1 rounded-full text-sm">
+                            {currentImageIndex + 1} / {images.length}
+                          </div>
+                        )}
+                      </div>
+                      
+                      {/* Thumbnails */}
+                      {images.length > 1 && (
+                        <div className="flex gap-2 mt-4 overflow-x-auto">
+                          {images.map((img: string, idx: number) => (
+                            <button
+                              key={idx}
+                              onClick={() => setCurrentImageIndex(idx)}
+                              className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                                idx === currentImageIndex
+                                  ? "border-blue-500 ring-2 ring-blue-200"
+                                  : "border-gray-200 hover:border-gray-400"
+                              }`}
+                            >
+                              <img
+                                src={img}
+                                alt={`Thumbnail ${idx + 1}`}
+                                className="w-full h-full object-cover"
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="w-full h-96 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mb-6">
+                      <BookOpen className="w-24 h-24 text-blue-600" />
+                    </div>
+                  );
+                })()}
 
                 <h1 className="text-3xl font-bold mb-4">{product.title}</h1>
                 
@@ -184,21 +248,91 @@ export default function ProductDetail() {
                   <p className="text-gray-700 whitespace-pre-wrap">{product.description}</p>
                 </div>
 
-                {product.gradeLevel && (
-                  <div className="mb-4">
-                    <span className="font-semibold">Nível:</span> {product.gradeLevel}
+                {/* Categories and Details */}
+                <div className="bg-gray-50 rounded-lg p-6 mb-6">
+                  <h2 className="text-xl font-semibold mb-4">Detalhes do Recurso</h2>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {product.educationLevel && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Nível de Ensino:</span>
+                        <div className="mt-1">
+                          {product.educationLevel.split(',').map((level: string) => (
+                            <span key={level} className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
+                              {level.replace(/_/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    
+                    {product.specificGrade && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Ano/Série:</span>
+                        <div className="mt-1">
+                          {product.specificGrade.split(',').map((grade: string) => (
+                            <span key={grade} className="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
+                              {grade.replace(/_/g, ' ')}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    
+                    {product.subject && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Disciplina:</span>
+                        <div className="mt-1">
+                          {product.subject.split(',').map((subj: string) => (
+                            <span key={subj} className="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
+                              {subj}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    
+                    {product.resourceType && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Tipo de Recurso:</span>
+                        <div className="mt-1">
+                          <span className="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">
+                            {product.resourceType}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {product.pageCount && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Número de Páginas:</span>
+                        <p className="mt-1 text-gray-600">{product.pageCount}</p>
+                      </div>
+                    )}
+                    
+                    {product.fileType && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Formato:</span>
+                        <p className="mt-1 text-gray-600">{product.fileType.toUpperCase()}</p>
+                      </div>
+                    )}
                   </div>
-                )}
-                
-                {product.subject && (
-                  <div className="mb-4">
-                    <span className="font-semibold">Disciplina:</span> {product.subject}
-                  </div>
-                )}
-                
-                {product.pageCount && (
-                  <div className="mb-4">
-                    <span className="font-semibold">Páginas:</span> {product.pageCount}
+                </div>
+
+                {/* Preview Download */}
+                {product.previewFileUrl && (
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-semibold text-blue-900 mb-1">Prévia Disponível</h3>
+                        <p className="text-sm text-blue-700">Baixe uma amostra grátis deste recurso</p>
+                      </div>
+                      <a href={product.previewFileUrl} download target="_blank" rel="noopener noreferrer">
+                        <Button variant="outline" className="border-blue-300 hover:bg-blue-100">
+                          <Download className="w-4 h-4 mr-2" />
+                          Baixar Prévia
+                        </Button>
+                      </a>
+                    </div>
                   </div>
                 )}
               </CardContent>

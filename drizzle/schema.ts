@@ -51,7 +51,8 @@ export const products = mysqlTable("products", {
   title: varchar("title", { length: 255 }).notNull(),
   description: text("description").notNull(),
   price: int("price").notNull(),
-  coverImageUrl: varchar("coverImageUrl", { length: 500 }),
+  coverImageUrl: varchar("coverImageUrl", { length: 500 }), // Primary cover image (backward compatibility)
+  coverImages: text("coverImages"), // JSON array of multiple cover image URLs
   categoryId: int("categoryId"),
   
   // Classificação educacional

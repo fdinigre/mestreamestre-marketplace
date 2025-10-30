@@ -444,3 +444,25 @@
 - [ ] Implementar palavras-chave de alta prioridade nos títulos e H1
 - [ ] Adicionar palavras-chave long-tail nas descrições
 - [ ] Otimizar URLs com slugs amigáveis para SEO
+
+
+## Otimização da Página de Produto
+
+### Backend - Schema e Upload
+- [ ] Adicionar campo para múltiplas imagens de capa no schema de produtos
+- [ ] Adicionar campo para arquivo de prévia (preview) no schema
+- [ ] Atualizar procedimento de upload para aceitar múltiplas imagens
+- [ ] Atualizar procedimento de upload para aceitar arquivo de prévia
+
+### Frontend - Página de Descrição do Produto
+- [x] Implementar carrossel de imagens com navegação por setas (ChevronLeft/Right)
+- [x] Adicionar thumbnails das imagens abaixo do carrossel principal (clicáveis)
+- [x] Exibir todas as categorias selecionadas com badges coloridos (nível, disciplina, tipo, ano/série)
+- [x] Adicionar botão de download de prévia (quando disponível)
+- [x] Melhorar layout geral com seção de detalhes em grid
+- [ ] Adicionar Schema.org Product markup para SEO
+
+### Frontend - Página de Upload de Produto
+- [ ] Adicionar campo para upload de múltiplas imagens de capa
+- [ ] Adicionar campo para upload de arquivo de prévia
+- [ ] Atualizar preview das imagens antes do upload
