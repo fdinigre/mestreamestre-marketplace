@@ -29,6 +29,7 @@ export default function SellerDashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" />
+        <p className="ml-4 text-gray-600">Carregando...</p>
       </div>
     );
   }
@@ -147,6 +148,7 @@ export default function SellerDashboard() {
             {isLoading ? (
               <div className="text-center py-8">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto" />
+                <p className="mt-4 text-gray-600">Carregando produtos...</p>
               </div>
             ) : products && products.length > 0 ? (
               <div className="space-y-4">

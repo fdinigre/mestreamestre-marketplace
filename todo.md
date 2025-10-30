@@ -326,3 +326,21 @@
 ## Melhorias de Navegação
 
 - [x] Mover links "Sobre" e "FAQ" do rodapé para a barra de navegação superior
+
+## Tradução Completa para Português (Em Progresso)
+
+- [x] Traduzir AccountSetup.tsx (loading states, buttons)
+- [x] Traduzir UploadProduct.tsx (form labels, upload messages, buttons)
+- [x] Traduzir Search.tsx (filter labels, buttons, placeholders)
+- [x] Traduzir SellerDashboard.tsx (loading states, buttons)
+- [x] Traduzir SellerReviews.tsx (buttons, messages)
+- [x] Traduzir SellerAnalytics.tsx (loading states)
+- [x] Traduzir SellerSettings.tsx (form labels, buttons, error messages)
+- [x] Traduzir CreateBundle.tsx (form labels, upload messages)
+- [x] Traduzir Cart.tsx (buttons, messages)
+- [x] Traduzir Notifications.tsx (loading states, buttons)
+- [x] Traduzir Favorites.tsx (loading states, buttons)
+- [x] Traduzir AdminDashboard.tsx (loading states, buttons, labels)
+- [x] Traduzir ProductDetail.tsx (buttons, messages)
+- [x] Traduzir Storefront.tsx (loading states)
+- [x] Traduzir BuyerDashboard.tsx (loading states)

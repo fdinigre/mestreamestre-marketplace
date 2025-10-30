@@ -30,6 +30,7 @@ export default function SellerAnalytics() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600" />
+        <p className="ml-4 text-gray-600">Carregando analytics...</p>
       </div>
     );
   }
