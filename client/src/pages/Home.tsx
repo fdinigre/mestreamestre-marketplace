@@ -154,9 +154,9 @@ export default function Home() {
           
           {!isAuthenticated && (
             <div className="mt-6">
-              <a href={getLoginUrl()}>
-                <Button size="lg" variant="secondary" className="bg-white text-blue-900 hover:bg-gray-100">
-                  Começar Agora
+                <a href={getLoginUrl()}>
+                  <Button size="lg" variant="secondary" className="bg-white text-blue-900 hover:bg-gray-100">
+                    Começar Agora
                 </Button>
               </a>
             </div>

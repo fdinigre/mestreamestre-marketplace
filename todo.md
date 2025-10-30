@@ -312,3 +312,12 @@
 - [x] Adicionar procedimento user.getById no backend
 - [x] Corrigir nested anchor tags na página ProductDetail
 - [x] Garantir que queries não retornem undefined
+
+
+## Tradução para Português Brasileiro
+
+- [ ] Traduzir interface de login e autenticação
+- [ ] Traduzir mensagens de erro e validação
+- [ ] Traduzir botões e labels em todas as páginas
+- [ ] Traduzir tooltips e mensagens de toast
+- [ ] Traduzir placeholders de formulários

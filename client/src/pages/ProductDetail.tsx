@@ -264,7 +264,7 @@ export default function ProductDetail() {
                 ) : (
                   <a href={getLoginUrl()}>
                     <Button className="w-full mb-4" size="lg">
-                      Fazer Login para Comprar
+                      Entrar para Comprar
                     </Button>
                   </a>
                 )}
