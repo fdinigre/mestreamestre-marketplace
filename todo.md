@@ -416,3 +416,9 @@
 - [x] Adicionar seção de "Produtos em Destaque" abaixo do banner principal
 - [x] Implementar carrossel horizontal com navegação por setas (ChevronLeft/Right)
 - [x] Exibir produtos com imagem, título, preço, vendas e botão de favorito
+
+
+## Sistema de Avaliação por Estrelas
+
+- [x] Adicionar exibição de nota média com estrelas nos cards de produtos do carrossel
+- [x] Exibir quantidade de avaliações junto com a nota (formato: 4.5 (23))

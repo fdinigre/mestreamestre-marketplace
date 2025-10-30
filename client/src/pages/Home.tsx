@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart, ArrowRight, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart, ArrowRight, Loader2, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
@@ -332,6 +332,24 @@ export default function Home() {
                               <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                                 {product.description}
                               </p>
+
+                              {/* Star Rating */}
+                              <div className="flex items-center gap-1 mb-3">
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                  <Star
+                                    key={star}
+                                    className={`w-4 h-4 ${
+                                      star <= Math.round(Number(product.averageRating) || 0)
+                                        ? "fill-yellow-400 text-yellow-400"
+                                        : "fill-gray-200 text-gray-200"
+                                    }`}
+                                  />
+                                ))}
+                                <span className="text-sm text-gray-600 ml-1">
+                                  {product.averageRating ? Number(product.averageRating).toFixed(1) : "0.0"}
+                                  <span className="text-gray-400 ml-1">({Number(product.reviewCount) || 0})</span>
+                                </span>
+                              </div>
 
                               {/* Price and Sales */}
                               <div className="flex items-center justify-between">

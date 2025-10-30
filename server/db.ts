@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, lte, or, sql } from "drizzle-orm";
+import { eq, desc, asc, and, or, like, gte, lte, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { bundles, bundleProducts, carts, cartItems, categories, favorites, notifications, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users, marketplaceSettings, searchHistory, savedSearches } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -107,11 +107,24 @@ export async function getCategoryBySlug(slug: string) {
 export async function getPublishedProducts(limit?: number) {
   const db = await getDb();
   if (!db) return [];
-  let query = db.select().from(products).where(eq(products.status, "published")).orderBy(desc(products.createdAt));
-  if (limit) {
-    query = query.limit(limit) as any;
-  }
-  return await query;
+  
+  // Use raw SQL to include averageRating and reviewCount
+  const limitClause = limit ? `LIMIT ${limit}` : '';
+  const query = `
+    SELECT 
+      p.*,
+      COALESCE(AVG(r.rating), 0) as averageRating,
+      COUNT(r.id) as reviewCount
+    FROM products p
+    LEFT JOIN reviews r ON p.id = r.productId
+    WHERE p.status = 'published'
+    GROUP BY p.id
+    ORDER BY p.createdAt DESC
+    ${limitClause}
+  `;
+  
+  const [rows] = await db.execute(sql.raw(query)) as any;
+  return rows as any[];
 }
 
 export async function getProductById(id: number) {
