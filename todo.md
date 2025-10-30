@@ -357,3 +357,8 @@
 
 - [x] Corrigir erro na página de criação de produto (rota estava correta: /vendedor/upload)
 - [x] Corrigir erro na página de busca avançada (SelectItem com value="" vazio)
+
+
+## Nova Funcionalidade - Perfil do Usuário
+
+- [x] Criar seção de produtos favoritados na página de perfil do usuário

@@ -22,6 +22,7 @@ import SellerAnalytics from "./pages/SellerAnalytics";
 import SellerSettings from "./pages/SellerSettings";
 import FAQ from "./pages/FAQ";
 import About from "./pages/About";
+import UserProfile from "./pages/UserProfile";
 
 function Router() {
   return (
@@ -34,6 +35,7 @@ function Router() {
       <Route path="/loja/:slug" component={Storefront} />      <Route path={"/carrinho"} component={Cart} />
       <Route path={"/notificacoes"} component={Notifications} />
       <Route path={"/favoritos"} component={Favorites} />
+      <Route path="/perfil" component={UserProfile} />
       <Route path="/admin" component={AdminDashboard} />      <Route path="/vendedor/dashboard" component={SellerDashboard} />
       <Route path="/vendedor/upload" component={UploadProduct} />
       <Route path="/vendedor/criar-bundle" component={CreateBundle} />

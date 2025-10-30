@@ -114,7 +114,11 @@ export default function Home() {
                     </Link>
                   )}
                   
-                  <span className="text-sm text-gray-600">Olá, {user.name || "Professor(a)"}</span>
+                  <Link href="/perfil">
+                    <Button variant="ghost" size="sm" className="text-sm text-gray-600 hover:text-gray-900">
+                      Olá, {user.name || "Professor(a)"}
+                    </Button>
+                  </Link>
                 </>
               ) : (
                 <a href={getLoginUrl()}>
