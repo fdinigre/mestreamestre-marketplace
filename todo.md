@@ -466,3 +466,9 @@
 - [ ] Adicionar campo para upload de múltiplas imagens de capa
 - [ ] Adicionar campo para upload de arquivo de prévia
 - [ ] Atualizar preview das imagens antes do upload
+
+
+## Melhorias de Formatação
+- [x] Melhorar formatação do campo "Formato" (fileType) para exibir nomes legíveis (PDF, Word, PowerPoint, etc.)
+- [x] Melhorar formatação do campo "Tipo de Recurso" (resourceType) usando labels BNCC
+- [x] Melhorar formatação de Nível de Ensino, Disciplina e Ano/Série usando labels BNCC

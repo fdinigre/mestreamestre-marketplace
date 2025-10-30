@@ -5,10 +5,50 @@ import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { ArrowLeft, BookOpen, ShoppingCart, User, Download, Plus, Heart, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { RESOURCE_TYPES, EDUCATION_LEVELS, SUBJECTS, SPECIFIC_GRADES } from "@shared/bncc-constants";
 import ReviewList from "@/components/ReviewList";
 import ReviewForm from "@/components/ReviewForm";
 import { Link, useParams } from "wouter";
 import { toast } from "sonner";
+
+// Helper functions to format labels
+const formatResourceType = (value: string) => {
+  const type = RESOURCE_TYPES.find(t => t.value === value);
+  return type ? type.label : value;
+};
+
+const formatEducationLevel = (value: string) => {
+  const level = EDUCATION_LEVELS.find(l => l.value === value);
+  return level ? level.label : value.replace(/_/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase());
+};
+
+const formatSubject = (value: string) => {
+  const subject = SUBJECTS.find(s => s.value === value);
+  return subject ? subject.label : value;
+};
+
+const formatGrade = (value: string) => {
+  const grade = SPECIFIC_GRADES.find(g => g.value === value);
+  return grade ? grade.label : value.replace(/_/g, ' ');
+};
+
+const formatFileType = (value: string) => {
+  const types: Record<string, string> = {
+    'pdf': 'PDF',
+    'doc': 'Word (DOC)',
+    'docx': 'Word (DOCX)',
+    'ppt': 'PowerPoint (PPT)',
+    'pptx': 'PowerPoint (PPTX)',
+    'xls': 'Excel (XLS)',
+    'xlsx': 'Excel (XLSX)',
+    'zip': 'Arquivo ZIP',
+    'rar': 'Arquivo RAR',
+    'jpg': 'Imagem JPG',
+    'jpeg': 'Imagem JPEG',
+    'png': 'Imagem PNG',
+  };
+  return types[value.toLowerCase()] || value.toUpperCase();
+};
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -258,7 +298,7 @@ export default function ProductDetail() {
                         <div className="mt-1">
                           {product.educationLevel.split(',').map((level: string) => (
                             <span key={level} className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
-                              {level.replace(/_/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}
+                              {formatEducationLevel(level.trim())}
                             </span>
                           ))}
                         </div>
@@ -271,7 +311,7 @@ export default function ProductDetail() {
                         <div className="mt-1">
                           {product.specificGrade.split(',').map((grade: string) => (
                             <span key={grade} className="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
-                              {grade.replace(/_/g, ' ')}
+                              {formatGrade(grade.trim())}
                             </span>
                           ))}
                         </div>
@@ -284,7 +324,7 @@ export default function ProductDetail() {
                         <div className="mt-1">
                           {product.subject.split(',').map((subj: string) => (
                             <span key={subj} className="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
-                              {subj}
+                              {formatSubject(subj.trim())}
                             </span>
                           ))}
                         </div>
@@ -296,7 +336,7 @@ export default function ProductDetail() {
                         <span className="font-semibold text-gray-700">Tipo de Recurso:</span>
                         <div className="mt-1">
                           <span className="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">
-                            {product.resourceType}
+                            {formatResourceType(product.resourceType)}
                           </span>
                         </div>
                       </div>
@@ -312,7 +352,7 @@ export default function ProductDetail() {
                     {product.fileType && (
                       <div>
                         <span className="font-semibold text-gray-700">Formato:</span>
-                        <p className="mt-1 text-gray-600">{product.fileType.toUpperCase()}</p>
+                        <p className="mt-1 text-gray-600">{formatFileType(product.fileType)}</p>
                       </div>
                     )}
                   </div>
