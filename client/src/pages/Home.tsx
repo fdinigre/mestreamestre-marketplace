@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart, ArrowRight, Loader2, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart, ArrowRight, Loader2, ChevronLeft, ChevronRight, Star, Eye } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
 
@@ -15,6 +16,7 @@ export default function Home() {
   const [, setLocation] = useLocation();
   
   const [favorites, setFavorites] = useState<Set<number>>(new Set());
+  const [previewProduct, setPreviewProduct] = useState<any | null>(null);
   
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -352,7 +354,7 @@ export default function Home() {
                               </div>
 
                               {/* Price and Sales */}
-                              <div className="flex items-center justify-between">
+                              <div className="flex items-center justify-between mb-3">
                                 <div>
                                   {product.price > 0 ? (
                                     <span className="text-xl font-bold text-teal-600">
@@ -366,6 +368,22 @@ export default function Home() {
                                   {product.salesCount || 0} vendas
                                 </span>
                               </div>
+
+                              {/* Preview Button */}
+                              {product.previewFileUrl && (
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  className="w-full"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    setPreviewProduct(product);
+                                  }}
+                                >
+                                  <Eye className="w-4 h-4 mr-2" />
+                                  Pré-visualizar
+                                </Button>
+                              )}
                             </div>
                           </CardContent>
                         </Link>
@@ -537,6 +555,41 @@ export default function Home() {
           )}
         </div>
       </main>
+
+      {/* Preview Modal */}
+      <Dialog open={!!previewProduct} onOpenChange={() => setPreviewProduct(null)}>
+        <DialogContent className="max-w-4xl max-h-[90vh]">
+          <DialogHeader>
+            <DialogTitle>{previewProduct?.title}</DialogTitle>
+          </DialogHeader>
+          <div className="mt-4">
+            {previewProduct?.previewFileUrl ? (
+              <div className="w-full h-[70vh] border rounded-lg overflow-hidden">
+                <iframe
+                  src={previewProduct.previewFileUrl}
+                  className="w-full h-full"
+                  title="Pré-visualização do produto"
+                />
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <BookOpen className="w-16 h-16 mx-auto text-gray-400 mb-4" />
+                <p className="text-gray-600">Prévia não disponível para este produto.</p>
+              </div>
+            )}
+          </div>
+          <div className="mt-4 flex gap-3 justify-end">
+            <Button variant="outline" onClick={() => setPreviewProduct(null)}>
+              Fechar
+            </Button>
+            <Link href={`/produto/${previewProduct?.id}`}>
+              <Button>
+                Ver Detalhes Completos
+              </Button>
+            </Link>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-8 mt-12">

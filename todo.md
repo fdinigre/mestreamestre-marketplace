@@ -474,3 +474,11 @@
 - [x] Melhorar formatação de Nível de Ensino, Disciplina e Ano/Série usando labels BNCC
 
 - [x] Modificar campo "Formato" para exibir múltiplos formatos com badges coloridos (indigo)
+
+
+## Botão de Pré-visualização
+- [x] Adicionar botão "Pré-visualizar" nos cards de produtos (carousel homepage)
+- [x] Criar modal de pré-visualização com iframe para PDFs e outros arquivos
+- [x] Exibir mensagem quando prévia não está disponível
+- [x] Botões "Fechar" e "Ver Detalhes Completos" no modal
+- [ ] Adicionar botão de pré-visualização na página de busca
