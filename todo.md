@@ -362,3 +362,8 @@
 ## Nova Funcionalidade - Perfil do Usuário
 
 - [x] Criar seção de produtos favoritados na página de perfil do usuário
+
+
+## Bug Reportado
+
+- [x] Corrigir link "Minha Conta" que não está funcionando (atualizado para /perfil em 4 páginas)

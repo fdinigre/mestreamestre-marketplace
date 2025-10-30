@@ -96,7 +96,7 @@ export default function SellerReviews() {
               <Link href="/vendedor/dashboard">
                 <Button variant="ghost">Dashboard</Button>
               </Link>
-              <Link href="/configurar-conta">
+              <Link href="/perfil">
                 <Button variant="outline">Minha Conta</Button>
               </Link>
             </nav>

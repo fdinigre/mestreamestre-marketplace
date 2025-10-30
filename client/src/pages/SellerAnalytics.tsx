@@ -48,7 +48,7 @@ export default function SellerAnalytics() {
               <Link href="/vendedor/dashboard">
                 <Button variant="ghost">Dashboard</Button>
               </Link>
-              <Link href="/configurar-conta">
+              <Link href="/perfil">
                 <Button variant="outline">Minha Conta</Button>
               </Link>
             </nav>

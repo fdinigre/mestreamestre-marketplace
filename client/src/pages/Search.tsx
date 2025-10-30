@@ -166,7 +166,7 @@ export default function Search() {
               <Link href="/">
                 <Button variant="ghost">Início</Button>
               </Link>
-              <Link href="/account-setup">
+              <Link href="/perfil">
                 <Button variant="outline">Minha Conta</Button>
               </Link>
             </nav>
