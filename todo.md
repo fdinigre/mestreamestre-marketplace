@@ -377,3 +377,11 @@
 - [x] Permitir seleção múltipla de anos/séries (lista BNCC com checkboxes, filtrada por nível)
 - [x] Transformar tipo de recurso em seletor de lista (dropdown com 10 opções BNCC)
 - [x] Remover campo de categoria do formulário de criação de produto
+
+
+## Atualização da Lógica de Filtragem
+
+- [x] Atualizar lógica de filtragem no backend para suportar múltiplas disciplinas (FIND_IN_SET)
+- [x] Atualizar lógica de filtragem no backend para suportar múltiplos níveis de ensino (FIND_IN_SET)
+- [x] Atualizar lógica de filtragem no backend para suportar múltiplos anos/séries (FIND_IN_SET)
+- [x] Atualizar interface de busca para usar multi-select nos filtros (checkboxes)

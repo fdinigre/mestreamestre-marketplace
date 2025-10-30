@@ -25,9 +25,9 @@ import {
 
 export default function Search() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [educationLevel, setEducationLevel] = useState<string>("all");
-  const [specificGrade, setSpecificGrade] = useState<string>("all");
-  const [subject, setSubject] = useState<string>("all");
+  const [selectedEducationLevels, setSelectedEducationLevels] = useState<string[]>([]);
+  const [selectedGrades, setSelectedGrades] = useState<string[]>([]);
+  const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
   const [resourceType, setResourceType] = useState<string>("all");
   const [minPrice, setMinPrice] = useState<string>("");
   const [maxPrice, setMaxPrice] = useState<string>("");
@@ -89,9 +89,9 @@ export default function Search() {
 
   const { data: products, isLoading } = trpc.products.search.useQuery({
     query: searchQuery || undefined,
-    educationLevel: educationLevel !== "all" ? educationLevel : undefined,
-    specificGrade: specificGrade !== "all" ? specificGrade : undefined,
-    subject: subject !== "all" ? subject : undefined,
+    educationLevel: selectedEducationLevels.length > 0 ? selectedEducationLevels[0] : undefined,
+    specificGrade: selectedGrades.length > 0 ? selectedGrades[0] : undefined,
+    subject: selectedSubjects.length > 0 ? selectedSubjects[0] : undefined,
     resourceType: resourceType !== "all" ? resourceType : undefined,
     minPrice: minPrice ? parseFloat(minPrice) : undefined,
     maxPrice: maxPrice ? parseFloat(maxPrice) : undefined,
@@ -103,7 +103,7 @@ export default function Search() {
     limit: 50,
   });
 
-  const availableGrades = educationLevel && educationLevel !== "all" ? getGradesForLevel(educationLevel) : SPECIFIC_GRADES;
+  const availableGrades = selectedEducationLevels.length > 0 ? getGradesForLevel(selectedEducationLevels[0]) : SPECIFIC_GRADES;
 
   const handleCompetencyToggle = (value: string) => {
     setSelectedCompetencies(prev =>
@@ -125,9 +125,9 @@ export default function Search() {
 
   const clearAllFilters = () => {
     setSearchQuery("");
-    setEducationLevel("all");
-    setSpecificGrade("all");
-    setSubject("all");
+    setSelectedEducationLevels([]);
+    setSelectedGrades([]);
+    setSelectedSubjects([]);
     setResourceType("all");
     setMinPrice("");
     setMaxPrice("");
@@ -140,9 +140,9 @@ export default function Search() {
   };
 
   const activeFiltersCount = [
-    educationLevel !== "all" ? educationLevel : null,
-    specificGrade !== "all" ? specificGrade : null,
-    subject !== "all" ? subject : null,
+    ...selectedEducationLevels,
+    ...selectedGrades,
+    ...selectedSubjects,
     resourceType !== "all" ? resourceType : null,
     minPrice,
     maxPrice,
@@ -198,60 +198,122 @@ export default function Search() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-4 max-h-[calc(100vh-200px)] overflow-y-auto">
-                {/* Education Level */}
+                {/* Education Levels - Multi-select */}
                 <div>
-                  <Label>Nível de Ensino</Label>
-                  <Select value={educationLevel} onValueChange={setEducationLevel}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Selecione..." />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Todos</SelectItem>
-                      {EDUCATION_LEVELS.map(level => (
-                        <SelectItem key={level.value} value={level.value}>
+                  <Label>Níveis de Ensino</Label>
+                  <div className="border rounded-lg p-3 space-y-2 max-h-64 overflow-y-auto">
+                    {EDUCATION_LEVELS.map(level => (
+                      <div key={level.value} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`filter-level-${level.value}`}
+                          checked={selectedEducationLevels.includes(level.value)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedEducationLevels([...selectedEducationLevels, level.value]);
+                            } else {
+                              setSelectedEducationLevels(selectedEducationLevels.filter(l => l !== level.value));
+                              // Remove grades from removed level
+                              setSelectedGrades(selectedGrades.filter(g => {
+                                const grade = SPECIFIC_GRADES.find(sg => sg.value === g);
+                                return grade?.level !== level.value;
+                              }));
+                            }
+                          }}
+                        />
+                        <label
+                          htmlFor={`filter-level-${level.value}`}
+                          className="text-sm cursor-pointer"
+                        >
                           {level.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                        </label>
+                      </div>
+                    ))}
+                  </div>
+                  {selectedEducationLevels.length > 0 && (
+                    <p className="text-xs text-gray-600 mt-1">
+                      {selectedEducationLevels.length} selecionado(s)
+                    </p>
+                  )}
                 </div>
 
-                {/* Specific Grade */}
-                {educationLevel && educationLevel !== "all" && (
+                {/* Specific Grades - Multi-select */}
+                {selectedEducationLevels.length > 0 && (
                   <div>
-                    <Label>Ano/Série</Label>
-                    <Select value={specificGrade} onValueChange={setSpecificGrade}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Selecione..." />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">Todos</SelectItem>
-                        {availableGrades.map(grade => (
-                          <SelectItem key={grade.value} value={grade.value}>
-                            {grade.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <Label>Anos/Séries</Label>
+                    <div className="border rounded-lg p-3 space-y-3 max-h-64 overflow-y-auto">
+                      {selectedEducationLevels.map(levelValue => {
+                        const levelGrades = SPECIFIC_GRADES.filter(g => g.level === levelValue || g.level === 'all');
+                        const levelLabel = EDUCATION_LEVELS.find(l => l.value === levelValue)?.label;
+                        
+                        return (
+                          <div key={levelValue} className="space-y-2">
+                            <p className="text-xs font-semibold text-gray-700">{levelLabel}</p>
+                            <div className="space-y-1 pl-3">
+                              {levelGrades.map((grade) => (
+                                <div key={grade.value} className="flex items-center space-x-2">
+                                  <Checkbox
+                                    id={`filter-grade-${grade.value}`}
+                                    checked={selectedGrades.includes(grade.value)}
+                                    onCheckedChange={(checked) => {
+                                      if (checked) {
+                                        setSelectedGrades([...selectedGrades, grade.value]);
+                                      } else {
+                                        setSelectedGrades(selectedGrades.filter(g => g !== grade.value));
+                                      }
+                                    }}
+                                  />
+                                  <label
+                                    htmlFor={`filter-grade-${grade.value}`}
+                                    className="text-sm cursor-pointer"
+                                  >
+                                    {grade.label}
+                                  </label>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    {selectedGrades.length > 0 && (
+                      <p className="text-xs text-gray-600 mt-1">
+                        {selectedGrades.length} selecionado(s)
+                      </p>
+                    )}
                   </div>
                 )}
 
-                {/* Subject */}
+                {/* Subjects - Multi-select */}
                 <div>
-                  <Label>Disciplina</Label>
-                  <Select value={subject} onValueChange={setSubject}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Selecione..." />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Todas</SelectItem>
-                      {SUBJECTS.map(subj => (
-                        <SelectItem key={subj.value} value={subj.value}>
+                  <Label>Disciplinas</Label>
+                  <div className="border rounded-lg p-3 grid grid-cols-1 gap-2 max-h-64 overflow-y-auto">
+                    {SUBJECTS.map(subj => (
+                      <div key={subj.value} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`filter-subject-${subj.value}`}
+                          checked={selectedSubjects.includes(subj.value)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedSubjects([...selectedSubjects, subj.value]);
+                            } else {
+                              setSelectedSubjects(selectedSubjects.filter(s => s !== subj.value));
+                            }
+                          }}
+                        />
+                        <label
+                          htmlFor={`filter-subject-${subj.value}`}
+                          className="text-sm cursor-pointer"
+                        >
                           {subj.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                        </label>
+                      </div>
+                    ))}
+                  </div>
+                  {selectedSubjects.length > 0 && (
+                    <p className="text-xs text-gray-600 mt-1">
+                      {selectedSubjects.length} selecionada(s)
+                    </p>
+                  )}
                 </div>
 
                 {/* Resource Type */}
@@ -361,7 +423,7 @@ export default function Search() {
                   </AccordionItem>
 
                   {/* Experience Fields (Educação Infantil) */}
-                  {educationLevel === "educacao_infantil" && (
+                  {selectedEducationLevels.includes("educacao_infantil") && (
                     <AccordionItem value="experience-fields">
                       <AccordionTrigger>
                         Campos de Experiência
@@ -447,9 +509,9 @@ export default function Search() {
                           onClick={() => {
                             const filters = JSON.parse(saved.filters);
                             setSearchQuery(filters.query || '');
-                            setEducationLevel(filters.educationLevel || '');
-                            setSpecificGrade(filters.specificGrade || '');
-                            setSubject(filters.subject || '');
+                            setSelectedEducationLevels(filters.selectedEducationLevels || []);
+                            setSelectedGrades(filters.selectedGrades || []);
+                            setSelectedSubjects(filters.selectedSubjects || []);
                             setResourceType(filters.resourceType || '');
                             setMinPrice(filters.minPrice?.toString() || '');
                             setMaxPrice(filters.maxPrice?.toString() || '');
@@ -536,9 +598,9 @@ export default function Search() {
                         if (name) {
                           const filters = {
                             query: searchQuery,
-                            educationLevel,
-                            specificGrade,
-                            subject,
+                            selectedEducationLevels,
+                            selectedGrades,
+                            selectedSubjects,
                             resourceType,
                             minPrice: minPrice ? parseFloat(minPrice) : undefined,
                             maxPrice: maxPrice ? parseFloat(maxPrice) : undefined,

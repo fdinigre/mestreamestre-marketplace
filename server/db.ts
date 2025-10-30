@@ -179,19 +179,25 @@ export async function searchProducts(filters: {
     );
   }
 
-  // Education level filter
+  // Education level filter (supports comma-separated values)
   if (filters.educationLevel) {
-    conditions.push(eq(products.educationLevel, filters.educationLevel as any));
+    conditions.push(
+      sql`FIND_IN_SET(${filters.educationLevel}, ${products.gradeLevel}) > 0`
+    );
   }
 
-  // Specific grade filter
+  // Specific grade filter (supports comma-separated values)
   if (filters.specificGrade) {
-    conditions.push(eq(products.specificGrade, filters.specificGrade));
+    conditions.push(
+      sql`FIND_IN_SET(${filters.specificGrade}, ${products.specificGrade}) > 0`
+    );
   }
 
-  // Subject filter
+  // Subject filter (supports comma-separated values)
   if (filters.subject) {
-    conditions.push(eq(products.subject, filters.subject));
+    conditions.push(
+      sql`FIND_IN_SET(${filters.subject}, ${products.subject}) > 0`
+    );
   }
 
   // Resource type filter
