@@ -268,3 +268,16 @@
 - [x] Adicionar filtro por avaliação média na busca avançada
 - [x] Adicionar barra de busca visível na página inicial
 - [x] Implementar redirecionamento da busca da home para página de resultados
+
+
+## Melhorias no Dashboard Administrativo
+
+- [x] Adicionar gráficos de vendas ao longo do tempo no dashboard admin
+- [x] Implementar gerenciamento avançado de vendedores (listar com estatísticas)
+- [x] Adicionar relatórios detalhados de vendas por período
+- [x] Criar seção de produtos mais vendidos globalmente
+- [x] Implementar estatísticas de crescimento de usuários
+- [ ] Adicionar filtros e busca na lista de usuários
+- [ ] Criar logs de ações administrativas
+- [x] Adicionar dashboard de métricas em tempo real (tabs organizadas)
+- [ ] Implementar exportação de relatórios em CSV/PDF

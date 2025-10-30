@@ -3,21 +3,28 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { CheckCircle, XCircle, Users, Package, DollarSign, ShoppingBag, AlertCircle } from "lucide-react";
+import { CheckCircle, XCircle, Users, Package, DollarSign, ShoppingBag, AlertCircle, TrendingUp, Store } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 import { toast } from "sonner";
+import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 export default function AdminDashboard() {
   const { user, isAuthenticated } = useAuth();
   const [commissionInput, setCommissionInput] = useState("");
+  const [salesPeriod, setSalesPeriod] = useState<"day" | "week" | "month" | "all">("month");
   
   const { data: stats, isLoading: statsLoading } = trpc.admin.getStats.useQuery();
   const { data: pendingProducts } = trpc.admin.getPendingProducts.useQuery();
   const { data: commission } = trpc.admin.getCommission.useQuery();
+  const { data: sellers } = trpc.admin.getAllSellers.useQuery();
+  const { data: salesReport } = trpc.admin.getSalesReport.useQuery({ period: salesPeriod });
+  const { data: topProducts } = trpc.admin.getTopProducts.useQuery({ limit: 10 });
+  const { data: userGrowth } = trpc.admin.getUserGrowthStats.useQuery();
   
   const utils = trpc.useUtils();
   
@@ -142,9 +149,18 @@ export default function AdminDashboard() {
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Pending Products */}
-          <div className="lg:col-span-2">
+        {/* Tabs */}
+        <Tabs defaultValue="moderation" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-5">
+            <TabsTrigger value="moderation">Moderação</TabsTrigger>
+            <TabsTrigger value="sellers">Vendedores</TabsTrigger>
+            <TabsTrigger value="sales">Vendas</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="settings">Configurações</TabsTrigger>
+          </TabsList>
+
+          {/* Moderation Tab */}
+          <TabsContent value="moderation">
             <Card>
               <CardHeader>
                 <CardTitle>Produtos Pendentes de Moderação</CardTitle>
@@ -206,14 +222,175 @@ export default function AdminDashboard() {
                 )}
               </CardContent>
             </Card>
-          </div>
+          </TabsContent>
 
-          {/* Settings */}
-          <div>
+          {/* Sellers Tab */}
+          <TabsContent value="sellers">
             <Card>
               <CardHeader>
-                <CardTitle>Configurações</CardTitle>
-                <CardDescription>Gerenciar configurações do marketplace</CardDescription>
+                <CardTitle>Gerenciamento de Vendedores</CardTitle>
+                <CardDescription>{sellers?.length || 0} vendedores cadastrados</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="border-b">
+                        <th className="text-left p-2">Nome</th>
+                        <th className="text-left p-2">Email</th>
+                        <th className="text-left p-2">Loja</th>
+                        <th className="text-right p-2">Produtos</th>
+                        <th className="text-right p-2">Vendas</th>
+                        <th className="text-right p-2">Receita</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sellers?.map((seller) => (
+                        <tr key={seller.id} className="border-b hover:bg-gray-50">
+                          <td className="p-2">{seller.name || "Sem nome"}</td>
+                          <td className="p-2 text-sm text-gray-600">{seller.email || "-"}</td>
+                          <td className="p-2 text-sm">
+                            {seller.storefrontSlug ? (
+                              <Link href={`/loja/${seller.storefrontSlug}`}>
+                                <a className="text-blue-600 hover:underline">{seller.storeName || seller.storefrontSlug}</a>
+                              </Link>
+                            ) : "-"}
+                          </td>
+                          <td className="p-2 text-right">{seller.productCount}</td>
+                          <td className="p-2 text-right">{seller.totalSales}</td>
+                          <td className="p-2 text-right font-medium">R$ {((seller.totalRevenue || 0) / 100).toFixed(2)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Sales Tab */}
+          <TabsContent value="sales">
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle>Relatório de Vendas</CardTitle>
+                      <CardDescription>Análise de vendas por período</CardDescription>
+                    </div>
+                    <Select value={salesPeriod} onValueChange={(v: any) => setSalesPeriod(v)}>
+                      <SelectTrigger className="w-[180px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="day">Últimas 24h</SelectItem>
+                        <SelectItem value="week">Última Semana</SelectItem>
+                        <SelectItem value="month">Último Mês</SelectItem>
+                        <SelectItem value="all">Todo Período</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div className="p-4 bg-blue-50 rounded-lg">
+                      <p className="text-sm text-gray-600">Total de Vendas</p>
+                      <p className="text-2xl font-bold text-blue-900">{salesReport?.totalSales || 0}</p>
+                    </div>
+                    <div className="p-4 bg-green-50 rounded-lg">
+                      <p className="text-sm text-gray-600">Receita Total</p>
+                      <p className="text-2xl font-bold text-green-900">
+                        R$ {((salesReport?.totalRevenue || 0) / 100).toFixed(2)}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  {salesReport && salesReport.sales && salesReport.sales.length > 0 && (
+                    <ResponsiveContainer width="100%" height={300}>
+                      <LineChart data={salesReport.sales.reverse()}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="date" />
+                        <YAxis yAxisId="left" />
+                        <YAxis yAxisId="right" orientation="right" />
+                        <Tooltip />
+                        <Legend />
+                        <Line yAxisId="left" type="monotone" dataKey="count" stroke="#3b82f6" name="Vendas" />
+                        <Line 
+                          yAxisId="right" 
+                          type="monotone" 
+                          dataKey={(data) => (data.revenue / 100).toFixed(2)} 
+                          stroke="#10b981" 
+                          name="Receita (R$)" 
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Produtos Mais Vendidos</CardTitle>
+                  <CardDescription>Top 10 produtos do marketplace</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {topProducts?.map((product, index) => (
+                      <div key={product.id} className="flex items-center gap-4 p-3 border rounded-lg">
+                        <div className="text-2xl font-bold text-gray-400 w-8">#{index + 1}</div>
+                        {product.coverImageUrl && (
+                          <img src={product.coverImageUrl} alt={product.title} className="w-16 h-16 object-cover rounded" />
+                        )}
+                        <div className="flex-1">
+                          <h4 className="font-semibold">{product.title}</h4>
+                          <p className="text-sm text-gray-600">
+                            {product.price === 0 ? "Grátis" : `R$ ${(product.price / 100).toFixed(2)}`}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-semibold">{product.salesCount} vendas</p>
+                          <p className="text-sm text-gray-600">R$ {((product.revenue || 0) / 100).toFixed(2)}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          {/* Analytics Tab */}
+          <TabsContent value="analytics">
+            <Card>
+              <CardHeader>
+                <CardTitle>Crescimento de Usuários</CardTitle>
+                <CardDescription>Novos usuários nos últimos 30 dias</CardDescription>
+              </CardHeader>
+              <CardContent>
+                {userGrowth && userGrowth.length > 0 ? (
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={userGrowth}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="date" />
+                      <YAxis />
+                      <Tooltip />
+                      <Legend />
+                      <Bar dataKey="count" fill="#3b82f6" name="Novos Usuários" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <p className="text-center text-gray-500 py-8">Sem dados de crescimento</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Settings Tab */}
+          <TabsContent value="settings">
+            <Card>
+              <CardHeader>
+                <CardTitle>Configurações do Marketplace</CardTitle>
+                <CardDescription>Gerenciar configurações globais</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
@@ -247,8 +424,8 @@ export default function AdminDashboard() {
                 </div>
               </CardContent>
             </Card>
-          </div>
-        </div>
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );

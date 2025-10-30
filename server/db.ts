@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, lte, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { bundles, bundleProducts, carts, cartItems, categories, favorites, notifications, InsertProduct, InsertPurchase, InsertReview, InsertUser, products, purchases, reviews, users, marketplaceSettings, searchHistory, savedSearches } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -1204,4 +1204,140 @@ export async function deleteSavedSearch(id: number, userId: number) {
   await db
     .delete(savedSearches)
     .where(and(eq(savedSearches.id, id), eq(savedSearches.userId, userId)));
+}
+
+
+// Admin - Seller Management
+export async function getAllSellers() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const sellers = await db
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      storefrontSlug: users.storefrontSlug,
+      storeName: users.storeName,
+      createdAt: users.createdAt,
+    })
+    .from(users)
+    .where(or(eq(users.accountType, "seller"), eq(users.accountType, "both")));
+  
+  // Get product count and total sales for each seller
+  const sellersWithStats = await Promise.all(
+    sellers.map(async (seller) => {
+      const productCount = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(products)
+        .where(eq(products.sellerId, seller.id));
+      
+      const salesData = await db
+        .select({
+          totalSales: sql<number>`count(*)`,
+          totalRevenue: sql<number>`sum(${purchases.amount})`,
+        })
+        .from(purchases)
+        .where(eq(purchases.sellerId, seller.id));
+      
+      return {
+        ...seller,
+        productCount: productCount[0]?.count || 0,
+        totalSales: salesData[0]?.totalSales || 0,
+        totalRevenue: salesData[0]?.totalRevenue || 0,
+      };
+    })
+  );
+  
+  return sellersWithStats;
+}
+
+// Admin - Sales Reports
+export async function getSalesReport(period: "day" | "week" | "month" | "all") {
+  const db = await getDb();
+  if (!db) return { sales: [], totalRevenue: 0, totalSales: 0 };
+  
+  let dateFilter;
+  const now = new Date();
+  
+  switch (period) {
+    case "day":
+      dateFilter = sql`${purchases.purchasedAt} >= DATE_SUB(NOW(), INTERVAL 1 DAY)`;
+      break;
+    case "week":
+      dateFilter = sql`${purchases.purchasedAt} >= DATE_SUB(NOW(), INTERVAL 7 DAY)`;
+      break;
+    case "month":
+      dateFilter = sql`${purchases.purchasedAt} >= DATE_SUB(NOW(), INTERVAL 30 DAY)`;
+      break;
+    default:
+      dateFilter = sql`1=1`;
+  }
+  
+  const sales = await db
+    .select({
+      date: sql<string>`DATE(${purchases.purchasedAt})`,
+      count: sql<number>`count(*)`,
+      revenue: sql<number>`sum(${purchases.amount})`,
+    })
+    .from(purchases)
+    .where(dateFilter)
+    .groupBy(sql`DATE(${purchases.purchasedAt})`)
+    .orderBy(sql`DATE(${purchases.purchasedAt}) DESC`);
+  
+  const totals = await db
+    .select({
+      totalSales: sql<number>`count(*)`,
+      totalRevenue: sql<number>`sum(${purchases.amount})`,
+    })
+    .from(purchases)
+    .where(dateFilter);
+  
+  return {
+    sales,
+    totalRevenue: totals[0]?.totalRevenue || 0,
+    totalSales: totals[0]?.totalSales || 0,
+  };
+}
+
+// Admin - Top Products
+export async function getTopProducts(limit: number = 10) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const topProducts = await db
+    .select({
+      id: products.id,
+      title: products.title,
+      coverImageUrl: products.coverImageUrl,
+      price: products.price,
+      sellerId: products.sellerId,
+      salesCount: sql<number>`count(${purchases.id})`,
+      revenue: sql<number>`sum(${purchases.amount})`,
+    })
+    .from(products)
+    .leftJoin(purchases, eq(purchases.productId, products.id))
+    .groupBy(products.id)
+    .orderBy(sql`count(${purchases.id}) DESC`)
+    .limit(limit);
+  
+  return topProducts;
+}
+
+// Admin - User Growth Stats
+export async function getUserGrowthStats() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const growth = await db
+    .select({
+      date: sql<string>`DATE(${users.createdAt})`,
+      count: sql<number>`count(*)`,
+    })
+    .from(users)
+    .where(sql`${users.createdAt} >= DATE_SUB(NOW(), INTERVAL 30 DAY)`)
+    .groupBy(sql`DATE(${users.createdAt})`)
+    .orderBy(sql`DATE(${users.createdAt}) ASC`);
+  
+  return growth;
 }

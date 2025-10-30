@@ -78,9 +78,19 @@ No dashboard do vendedor clique em "Analytics" para acessar relatórios detalhad
 
 No dashboard do vendedor clique em "Avaliações" para acessar painel de gerenciamento. Você verá três estatísticas principais: Total de Avaliações recebidas, Média de Avaliação geral dos seus produtos e quantidade de avaliações Sem Resposta. Lista mostra todas as avaliações organizadas por produto com badges coloridos indicando status. Para responder avaliação clique em "Responder Avaliação", escreva mensagem e clique em "Enviar Resposta". Suas respostas aparecem publicamente na página do produto com destaque visual mostrando comprometimento com atendimento aos clientes.
 
-### Para Administradores - Dashboard Administrativo
+### Para Administradores - Dashboard Administrativo Completo
 
-Acesse "/admin" para acessar painel administrativo (apenas usuários com role de administrador). Dashboard exibe quatro métricas principais: Total de Usuários, Total de Produtos, Total de Vendas e Receita Total do marketplace. Seção "Produtos Pendentes de Moderação" lista todos os produtos aguardando aprovação. Para cada produto veja imagem de capa, título, descrição e preço. Clique em "Aprovar" para publicar produto no marketplace ou "Rejeitar" para negar publicação (sistema solicitará motivo da rejeição). Seção "Configurações" permite ajustar comissão do marketplace. Digite nova porcentagem de comissão (0-100%) e clique em "Atualizar". Comissão atual é exibida acima do campo de entrada.
+Acesse "/admin" para acessar painel administrativo (apenas usuários com role de administrador). Dashboard exibe quatro métricas principais: Total de Usuários, Total de Produtos, Total de Vendas e Receita Total do marketplace. Interface organizada em cinco abas: Moderação, Vendedores, Vendas, Analytics e Configurações.
+
+**Aba Moderação:** Lista todos os produtos aguardando aprovação com imagem, título, descrição e preço. Clique em "Aprovar" para publicar produto no marketplace ou "Rejeitar" para negar publicação (sistema solicitará motivo da rejeição). Contador mostra quantos produtos estão pendentes.
+
+**Aba Vendedores:** Tabela completa de todos os vendedores cadastrados mostrando nome, email, nome da loja (com link clicável para vitrine pública), quantidade de produtos, total de vendas e receita gerada. Use para identificar vendedores mais ativos e monitorar crescimento do marketplace.
+
+**Aba Vendas:** Selecione período de análise (dia, semana, mês ou todo) no menu superior. Visualize total de vendas e receita em cards destacados. Gráfico de linha mostra evolução de vendas e receita ao longo do tempo permitindo identificar tendências sazonais. Seção "Produtos Mais Vendidos" exibe top 10 produtos do marketplace inteiro com ranking visual, imagem, título, preço, quantidade de vendas e receita total gerada.
+
+**Aba Analytics:** Gráfico de barras mostra crescimento de usuários nos últimos 30 dias permitindo avaliar sucesso de campanhas de marketing e crescimento orgânico do marketplace.
+
+**Aba Configurações:** Ajuste comissão do marketplace digitando nova porcentagem (0-100%) e clicando em "Atualizar". Comissão atual é exibida acima do campo de entrada. Esta configuração afeta cálculo de receita líquida dos vendedores em futuras implementações de split de pagamento.
 
 ## Gerenciando Seu Website
 
@@ -104,4 +114,4 @@ Em "Settings → Domains" modifique prefixo do domínio auto-gerado (xxx.manus.s
 
 ## Próximos Passos
 
-Converse com IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Use barra de busca na página inicial para encontrar recursos rapidamente, filtre por avaliação mínima para ver apenas produtos bem avaliados ou salve suas buscas favoritas para acesso instantâneo!
+Converse com IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Explore o painel administrativo para monitorar crescimento do marketplace, aprove produtos de qualidade para manter alto padrão ou ajuste comissão conforme estratégia de negócio evolui!
