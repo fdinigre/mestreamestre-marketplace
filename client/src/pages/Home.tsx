@@ -265,10 +265,12 @@ export default function Home() {
             <p className="text-gray-400">
               © 2025 {APP_TITLE}. Marketplace de recursos educacionais criado por professores para professores.
             </p>
-            <Link href="/faq">
-              <button className="text-gray-300 hover:text-white transition-colors">
-                Perguntas Frequentes (FAQ)
-              </button>
+            <Link href="/sobre" className="text-gray-400 hover:text-white transition-colors">
+              Sobre
+            </Link>
+            <span className="text-gray-600 mx-2">•</span>
+            <Link href="/faq" className="text-gray-400 hover:text-white transition-colors">
+              Perguntas Frequentes (FAQ)
             </Link>
           </div>
         </div>

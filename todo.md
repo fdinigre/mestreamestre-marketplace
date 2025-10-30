@@ -295,3 +295,13 @@
 - [x] Escrever perguntas frequentes relevantes para marketplace educacional
 - [x] Adicionar link para FAQ no footer e menu
 - [x] Implementar acordeão para perguntas e respostas
+
+
+## Rebranding para Mestre a Mestre
+
+- [x] Visitar site Mestre a Mestre para extrair informações "Sobre Nós"
+- [x] Criar página "Sobre" com conteúdo do Mestre a Mestre
+- [ ] Alterar nome do projeto de "Professores Marketplace" para "Mestre a Mestre" (pendente atualização via Settings)
+- [x] Atualizar todas as referências de nome no código (usando APP_TITLE dinâmico)
+- [ ] Atualizar variáveis de ambiente (VITE_APP_TITLE) - fazer via Settings → General no painel de gerenciamento
+- [x] Adicionar link "Sobre" no menu de navegação

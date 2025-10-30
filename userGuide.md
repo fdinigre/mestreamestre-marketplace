@@ -1,121 +1,105 @@
-# Guia do Professores Marketplace
+# Mestre a Mestre - Guia do Usuário
 
-## Informações Básicas
+**Propósito:** Marketplace de recursos educacionais onde professores compram e vendem materiais didáticos criados por educadores. Suporta contas de comprador, vendedor ou ambos. Recursos incluem busca avançada com filtros BNCC, upload de arquivos, bundles com desconto, avaliações, carrinho de compras, produtos gratuitos, favoritos, notificações e vitrine personalizada para vendedores.
 
-**Propósito:** Compre e venda recursos educacionais digitais criados por professores brasileiros. Encontre atividades, planos de aula, jogos educativos e materiais didáticos alinhados com a BNCC.
+**Acesso:** Público para navegação. Login obrigatório para comprar, vender ou interagir.
 
-**Acesso:** Público para navegação e busca. Login necessário para comprar, vender, favoritar, salvar buscas ou avaliar recursos. Acesso administrativo restrito a administradores do marketplace.
+---
 
 ## Powered by Manus
 
-O Professores Marketplace é construído com tecnologias modernas e escaláveis que garantem uma experiência rápida e confiável. Frontend desenvolvido em React 19 com TypeScript e Tailwind CSS 4, proporcionando interface moderna e responsiva. Backend construído com Express 4 e tRPC 11 para comunicação type-safe entre cliente e servidor. Banco de dados MySQL/TiDB gerenciado com Drizzle ORM para consultas eficientes e seguras. Visualização de dados com Recharts para gráficos interativos de analytics. Sistema de autenticação OAuth integrado com Manus permitindo login seguro e gerenciamento de sessões. Armazenamento de arquivos digitais em S3 com URLs seguras e acesso controlado. Busca inteligente com Fuse.js para resultados tolerantes a erros de digitação. Infraestrutura auto-escalável com CDN global garantindo acesso rápido de qualquer região do Brasil.
+**Stack Tecnológica:** React 19 + TypeScript + Tailwind CSS 4 + tRPC 11 + Express 4 no frontend. Node.js 22 + MySQL/TiDB no backend. Drizzle ORM para banco de dados. Manus OAuth para autenticação. S3 para armazenamento de arquivos. Recharts para gráficos analytics. Fuse.js para busca inteligente.
 
-## Usando Seu Website
+**Deployment:** Infraestrutura auto-escalável com CDN global garantindo performance e disponibilidade mundial.
 
-O Professores Marketplace oferece uma experiência completa para compradores, vendedores e administradores de recursos educacionais.
+---
 
-### Busca Rápida na Página Inicial
+## Usando Seu Marketplace
 
-Na página inicial você encontra barra de busca proeminente no topo. Digite palavras-chave como "alfabetização", "matemática 5º ano" ou "atividades BNCC" e pressione Enter ou clique em "Buscar". Você será redirecionado para página de resultados com produtos correspondentes. Clique em "Busca avançada com filtros BNCC" abaixo da barra para acessar filtros detalhados por nível de ensino, disciplina, competências e muito mais.
+### Página Inicial e Busca
 
-### Busca Inteligente com Sugestões Personalizadas
+Acesse a homepage para ver recursos em destaque organizados por 17 categorias educacionais brasileiras. Use a barra de busca proeminente no topo para encontrar materiais por palavra-chave. Clique em "Busca avançada com filtros BNCC" para acessar filtros detalhados incluindo nível de ensino, ano/série, disciplina, 10 competências gerais da BNCC, campos de experiência para Educação Infantil, tipo de recurso, faixa de preço e avaliação mínima. Buscas são salvas automaticamente no histórico e sugestões aparecem enquanto você digita.
 
-Digite na barra de busca e veja sugestões automáticas aparecerem enquanto você digita. Sugestões vêm do seu histórico de buscas anteriores (ícone de relógio) e buscas salvas (ícone de estrela). Clique em qualquer sugestão para executar busca instantaneamente. Histórico mostra quantidade de resultados encontrados anteriormente. Após fazer login todas as suas buscas são salvas automaticamente no histórico. Clique em "Salvar Busca" para nomear e guardar filtros complexos que você usa frequentemente. Buscas salvas aparecem como tags azuis no topo da página permitindo carregar configuração completa com um clique. Remova busca salva clicando no X ao lado do nome.
+### Criando Conta e Escolhendo Tipo
 
-### Filtros Avançados de Busca
+Clique em "Configurar Conta" após login para selecionar tipo de conta: Comprador (para adquirir recursos), Vendedor (para criar e vender materiais) ou Ambos. Esta escolha define quais funcionalidades você acessa.
 
-Use filtros no painel lateral da página de busca para refinar resultados. Selecione Nível de Ensino, Ano/Série específico, Disciplina e Tipo de Recurso. Defina Faixa de Preço com valores mínimo e máximo. Escolha Avaliação Mínima para ver apenas produtos com 4+ estrelas, 3+ estrelas ou qualquer classificação. Expanda acordeões para selecionar Competências BNCC, Campos de Experiência (Educação Infantil) e Temas Transversais. Contador de filtros ativos aparece no topo do painel. Clique em "Limpar" para remover todos os filtros de uma vez.
+### Comprando Recursos
 
-### Sistema de Notificações
+Navegue produtos clicando em cards. Página de detalhes mostra título, descrição, preço (ou "Grátis" em verde), imagem de capa, informações do vendedor com link para loja, botão de download de preview gratuito em PDF (quando disponível) e seção de avaliações. Clique em "Adicionar ao Carrinho" ou "Obter Grátis" para produtos sem custo. Acesse carrinho pelo ícone no header mostrando contador de itens. Revise compras e clique em "Finalizar Compra" (checkout simplificado para produtos gratuitos). Produtos adquiridos aparecem em "Minhas Compras" com botão de download do arquivo principal.
 
-Clique no ícone de sino no menu superior para acessar notificações. O contador vermelho mostra quantas não lidas você possui. Vendedores recebem notificações sobre novas vendas e avaliações. Compradores são notificados sobre confirmações de compra e respostas dos vendedores. Na página de notificações clique no check para marcar como lida ou use "Marcar todas como lidas". Exclua notificações antigas clicando no ícone de lixeira. Cada notificação tem link direto para o produto relacionado.
+### Vendendo Recursos
 
-### Favoritos e Wishlist
+Vendedores acessam "Dashboard do Vendedor" para ver estatísticas (vendas totais, receita, produtos publicados). Clique em "Adicionar Novo Produto" para fazer upload. Formulário solicita título, descrição, categoria, preço (R$ 0,00 para gratuitos), disciplina, nível de ensino, ano específico, tipo de recurso, competências BNCC (seleção múltipla), campos de experiência e temas. Faça upload de imagem de capa (PNG/JPG até 5MB), arquivo principal do produto (PDF/DOC/PPT até 50MB) e opcionalmente preview gratuito em PDF. Barra de progresso mostra upload. Produtos entram em fila de moderação aguardando aprovação administrativa.
 
-Salve produtos clicando no ícone de coração. Na página do produto clique em "Adicionar aos Favoritos". O ícone de coração no menu superior mostra quantos produtos você favoritou. Acesse "/favoritos" para ver sua lista completa. Na página de favoritos adicione produtos ao carrinho diretamente ou remova da lista. Use favoritos para criar wishlist de materiais que pretende adquirir futuramente.
+### Criando Bundles
 
-### Carrinho de Compras
+Vendedores clicam em "Criar Bundle" no dashboard para agrupar 2+ produtos com desconto. Selecione produtos da lista, defina desconto percentual e veja cálculo automático de economia. Bundles aparecem como ofertas especiais.
 
-Clique em "Carrinho" no menu superior para acessar. O contador vermelho mostra quantos itens você adicionou. Na página de detalhes clique em "Adicionar ao Carrinho". Acesse "/carrinho" para revisar todos os itens antes de finalizar. O sistema calcula automaticamente o total incluindo produtos gratuitos. Remova itens indesejados clicando em "Remover". Clique em "Finalizar Compra" para adquirir todos os produtos de uma vez. Para produtos totalmente gratuitos o botão muda para "Obter Recursos" sem necessidade de pagamento. Após checkout todos os materiais ficam disponíveis em "Minhas Compras".
+### Avaliações e Feedback
 
-### Produtos Gratuitos
+Após compra, acesse produto em "Minhas Compras" e clique em "Avaliar". Escolha 1-5 estrelas e adicione comentário opcional (até 500 caracteres). Vendedores veem avaliações em "Minhas Avaliações" com estatísticas (total, média, sem resposta). Clique em "Responder" para enviar mensagem ao comprador (até 1000 caracteres). Respostas aparecem publicamente na página do produto com destaque verde.
 
-Vendedores podem oferecer recursos com preço R$ 0,00 para compartilhar materiais gratuitamente. Produtos gratuitos exibem "Grátis" em verde em vez do preço nos cards e páginas de detalhes. A categoria especial "Recursos Gratuitos" agrupa todos os materiais sem custo. Adicione produtos gratuitos ao carrinho normalmente. No checkout produtos gratuitos são processados sem pagamento indo direto para sua biblioteca.
+### Favoritos e Notificações
 
-### Vitrine Pública do Vendedor
+Clique no ícone de coração em qualquer produto para adicionar aos favoritos. Acesse lista completa em "Favoritos" pelo header. Adicione produtos favoritos ao carrinho diretamente. Notificações (sino no header com contador) alertam sobre vendas, novas avaliações, respostas de vendedores e confirmações de compra. Clique em notificação para marcar como lida ou use "Marcar Todas como Lidas".
 
-Cada vendedor possui loja pública personalizada acessível via URL amigável. Clique no nome do vendedor em qualquer página de produto para visitar sua loja. A vitrine exibe foto de perfil, nome da loja, biografia e especialidades do vendedor. Estatísticas públicas mostram total de vendas, avaliação média e quantidade de produtos disponíveis. Todos os produtos publicados do vendedor aparecem organizados em cards com imagem, título, preço e informações educacionais. Vendedores configuram URL personalizada em Configurações usando formato "/loja/seu-nome" com validação de unicidade.
+### Personalizando Sua Loja
 
-### Preview Gratuito de Produtos
+Vendedores acessam "Configurações" para personalizar perfil público. Defina nome da loja, faça upload de foto de perfil, escreva biografia e liste especialidades. Configure slug único para URL personalizada (ex: /loja/seu-slug). Validação automática garante unicidade. Vitrine pública exibe perfil completo, estatísticas (vendas totais, avaliação média) e todos os produtos publicados.
 
-Ao visualizar um produto procure pelo botão "Baixar Preview Grátis" na lateral direita. Vendedores podem disponibilizar PDF de preview que mostra amostras do material completo. Clique no botão para fazer download instantâneo sem necessidade de compra. Use o preview para avaliar qualidade e adequação do recurso antes de decidir pela compra.
+### Analytics de Vendas
 
-### Sistema de Avaliações
+Vendedores acessam "Analytics" para visualizar gráficos interativos de vendas ao longo do tempo com filtros por período (7 dias, 30 dias, 90 dias, 1 ano). Veja ranking top 10 produtos mais vendidos, receita por produto e taxa de conversão (visualizações vs vendas). Dashboard mostra métricas em tempo real.
 
-Após comprar um recurso você pode avaliá-lo para ajudar outros professores. Acesse a página do produto e role até a seção de avaliação. Selecione de 1 a 5 estrelas e escreva comentário opcional sobre sua experiência. Clique em "Enviar Avaliação" para publicar. Você só pode avaliar produtos que comprou e apenas uma vez por produto. Veja média de avaliações e comentários de outros professores incluindo respostas dos vendedores na página de cada recurso.
+### Buscas Inteligentes e Salvas
 
-### Para Compradores
+Digite na busca para ver sugestões automáticas baseadas no seu histórico com contador de resultados. Após aplicar filtros complexos, clique em "Salvar Busca" e dê nome personalizado. Buscas salvas aparecem como tags azuis permitindo carregar configuração completa instantaneamente. Exclua buscas salvas clicando no X.
 
-Após fazer login clique em "Configurar Conta" para selecionar tipo "Comprador". Na página inicial use barra de busca proeminente para encontrar recursos rapidamente ou navegue pelas categorias. Use busca avançada para filtros detalhados incluindo avaliação mínima. Clique em qualquer produto para ver detalhes completos incluindo descrição, avaliações e respostas dos vendedores. Visite a loja pública do vendedor clicando no nome dele. Baixe preview gratuito quando disponível para avaliar material. Clique em "Adicionar ao Carrinho" para incluir produtos ou "Adicionar aos Favoritos" para salvar para depois. Acesse carrinho clicando no ícone no menu superior. Revise itens e clique em "Finalizar Compra". Após compra acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
+### Sobre e FAQ
 
-### Para Vendedores - Upload de Produtos
+Clique em "Sobre" no rodapé para conhecer missão, comunidade e estatísticas do Mestre a Mestre. Acesse "Perguntas Frequentes (FAQ)" para 12 perguntas organizadas em acordeões coloridos cobrindo cadastro, vendas, compras, avaliações, bundles, favoritos, notificações, personalização de loja e formatos aceitos. Email de suporte: suporte@professoresmarketplace.com.br
 
-Configure conta como "Vendedor" ou "Ambos" na página de configuração. Acesse "Minha Loja" no menu superior e clique em "Adicionar Produto". Preencha título, descrição detalhada, preço em reais (ou R$ 0,00 para recursos gratuitos), categoria, nível de ensino, ano/série específico, disciplina e tipo de recurso. Clique na área de upload de "Imagem de Capa" para selecionar imagem JPG, PNG ou GIF de até 50MB. Na seção "Arquivo do Produto" selecione arquivo principal em PDF, DOC, DOCX, PPT ou PPTX. Opcionalmente faça upload de "Arquivo de Preview Gratuito" em PDF que compradores podem baixar sem custo. Acompanhe barra de progresso durante upload. Escolha entre salvar como "Rascunho" ou "Publicado" e clique em "Criar Produto". Produtos publicados entram em fila de moderação antes de ficarem visíveis publicamente.
+---
 
-### Para Vendedores - Criar Bundles
+## Gerenciando Seu Marketplace
 
-No dashboard do vendedor clique em "Criar Bundle" para agrupar produtos com desconto. Digite título atrativo como "Kit Completo de Alfabetização" e descrição opcional. Defina desconto percentual (0-100%) que será aplicado sobre preço total. Opcionalmente faça upload de imagem de capa para bundle. Na seção "Selecione os Produtos" marque pelo menos 2 produtos da sua loja que farão parte do bundle. Sistema calcula automaticamente preço total, desconto aplicado e economia para comprador. Escolha entre "Rascunho" ou "Publicado" e clique em "Criar Bundle".
+### Painel Administrativo
 
-### Para Vendedores - Personalizar Vitrine da Loja
+Administradores acessam "/admin" para controle total. Aba "Visão Geral" mostra estatísticas globais (total de usuários, produtos, vendas, receita). Aba "Moderação de Produtos" lista produtos pendentes com botões "Aprovar" ou "Rejeitar" (com motivo). Aba "Gerenciar Usuários" exibe tabela com nome, email, role e tipo de conta. Aba "Vendedores" mostra estatísticas individuais (produtos, vendas, receita). Aba "Relatórios de Vendas" apresenta gráfico de vendas por período e top 10 produtos globais. Aba "Crescimento de Usuários" visualiza novos cadastros ao longo do tempo. Aba "Configurações" permite ajustar comissão do marketplace (0-100%).
 
-No dashboard do vendedor clique em "Configurações" para personalizar vitrine pública. Na seção "URL da Loja" digite slug único usando apenas letras minúsculas, números e hífens. Clique em "Atualizar" para salvar URL personalizada no formato "/loja/seu-slug". Sistema valida unicidade e exibe link clicável para sua loja. Digite "Nome da Loja" atrativo que represente sua marca. Cole URL de foto de perfil hospedada online para dar identidade visual. Escreva "Biografia" de até 2000 caracteres contando sobre sua experiência como educador. Adicione "Especialidades" como Alfabetização ou Matemática. Clique em "Salvar Alterações" para atualizar. Todas essas informações aparecem publicamente na sua vitrine.
+### Preview e Código
 
-### Analytics de Vendas para Vendedores
-
-No dashboard do vendedor clique em "Analytics" para acessar relatórios detalhados de desempenho. Selecione período de análise (últimas 24 horas, última semana, último mês ou todo período) no menu superior direito. Visualize Total de Vendas e Receita Total em cards destacados. Gráfico de linha mostra vendas e receita ao longo dos últimos 30 dias permitindo identificar tendências e picos de vendas. Seção "Produtos Mais Vendidos" exibe ranking dos seus produtos por número de vendas e receita gerada. Seção "Taxa de Conversão" mostra quantas visualizações cada produto recebe versus quantas vendas efetiva ajudando a identificar produtos com boa descrição e precificação.
-
-### Gerenciamento de Avaliações para Vendedores
-
-No dashboard do vendedor clique em "Avaliações" para acessar painel de gerenciamento. Você verá três estatísticas principais: Total de Avaliações recebidas, Média de Avaliação geral dos seus produtos e quantidade de avaliações Sem Resposta. Lista mostra todas as avaliações organizadas por produto com badges coloridos indicando status. Para responder avaliação clique em "Responder Avaliação", escreva mensagem e clique em "Enviar Resposta". Suas respostas aparecem publicamente na página do produto com destaque visual mostrando comprometimento com atendimento aos clientes.
-
-### Para Administradores - Dashboard Administrativo Completo
-
-Acesse "/admin" para acessar painel administrativo (apenas usuários com role de administrador). Dashboard exibe quatro métricas principais: Total de Usuários, Total de Produtos, Total de Vendas e Receita Total do marketplace. Interface organizada em cinco abas: Moderação, Vendedores, Vendas, Analytics e Configurações.
-
-**Aba Moderação:** Lista todos os produtos aguardando aprovação com imagem, título, descrição e preço. Clique em "Aprovar" para publicar produto no marketplace ou "Rejeitar" para negar publicação (sistema solicitará motivo da rejeição). Contador mostra quantos produtos estão pendentes.
-
-**Aba Vendedores:** Tabela completa de todos os vendedores cadastrados mostrando nome, email, nome da loja (com link clicável para vitrine pública), quantidade de produtos, total de vendas e receita gerada. Use para identificar vendedores mais ativos e monitorar crescimento do marketplace.
-
-**Aba Vendas:** Selecione período de análise (dia, semana, mês ou todo) no menu superior. Visualize total de vendas e receita em cards destacados. Gráfico de linha mostra evolução de vendas e receita ao longo do tempo permitindo identificar tendências sazonais. Seção "Produtos Mais Vendidos" exibe top 10 produtos do marketplace inteiro com ranking visual, imagem, título, preço, quantidade de vendas e receita total gerada.
-
-**Aba Analytics:** Gráfico de barras mostra crescimento de usuários nos últimos 30 dias permitindo avaliar sucesso de campanhas de marketing e crescimento orgânico do marketplace.
-
-**Aba Configurações:** Ajuste comissão do marketplace digitando nova porcentagem (0-100%) e clicando em "Atualizar". Comissão atual é exibida acima do campo de entrada. Esta configuração afeta cálculo de receita líquida dos vendedores em futuras implementações de split de pagamento.
-
-## Gerenciando Seu Website
-
-Use painéis de gerenciamento da interface Manus para configurar e monitorar seu marketplace.
-
-### Configurações Gerais
-
-Acesse "Settings → General" para personalizar nome e logo do marketplace. Modifique variáveis VITE_APP_TITLE e VITE_APP_LOGO para refletir sua marca.
-
-### Banco de Dados
-
-Abra "Database" para visualizar e gerenciar dados de produtos, usuários, compras, avaliações, bundles, carrinho, notificações, favoritos, histórico de buscas, buscas salvas e configurações do marketplace. Use interface CRUD para adicionar, editar ou remover registros. Acesse informações de conexão no canto inferior esquerdo (lembre-se de habilitar SSL).
+Clique no botão "View" no card do projeto ou ícone no header do Chatbox para abrir painel Preview mostrando servidor de desenvolvimento ao vivo. Navegue para painel "Code" para visualizar árvore de arquivos e baixar código completo.
 
 ### Dashboard e Analytics
 
-Monitore desempenho do marketplace em "Dashboard". Visualize estatísticas de visitantes únicos (UV) e visualizações de página (PV). Configure visibilidade do site e acompanhe métricas de crescimento.
+Após publicar, acesse painel "Dashboard" para monitorar status, controlar visibilidade e ver analytics (UV/PV) do site publicado.
+
+### Banco de Dados
+
+Painel "Database" oferece interface CRUD visual para gerenciar dados. Informações completas de conexão (host, porta, usuário, senha, SSL) aparecem no canto inferior esquerdo. Lembre-se de habilitar SSL ao conectar ferramentas externas.
+
+### Configurações Gerais
+
+Em "Settings → General" personalize nome e logo do marketplace. Modifique variáveis VITE_APP_TITLE (para "Mestre a Mestre") e VITE_APP_LOGO para refletir sua marca.
+
+### Notificações do Sistema
+
+"Settings → Notifications" configura notificações para API de notificações integrada (requer feature web-db-user).
+
+### Variáveis de Ambiente Secretas
+
+"Settings → Secrets" permite visualizar, editar e excluir variáveis ENV existentes de forma segura. Para adicionar NOVAS secrets durante integração de APIs, use ferramenta webdev_request_secrets que cria card de input.
 
 ### Domínios Personalizados
 
 Em "Settings → Domains" modifique prefixo do domínio auto-gerado (xxx.manus.space) ou conecte domínio personalizado para dar identidade profissional ao seu marketplace.
 
-## Perguntas Frequentes (FAQ)
-
-Acesse a página de FAQ clicando em "Perguntas Frequentes (FAQ)" no rodapé da página inicial. A seção contém 12 perguntas e respostas organizadas em acordeões coloridos cobrindo tópicos como cadastro, vendas, compras, avaliações, bundles, favoritos, notificações, personalização de loja, formatos de arquivo aceitos e muito mais. Clique em qualquer pergunta para expandir e ler a resposta completa. Design inspirado no Mestre a Mestre com bordas coloridas e layout limpo. Seção de contato ao final oferece email de suporte para dúvidas não respondidas: suporte@professoresmarketplace.com.br
+---
 
 ## Próximos Passos
+
+**Para renomear o marketplace para "Mestre a Mestre":** Acesse Management UI → Settings → General e altere VITE_APP_TITLE para "Mestre a Mestre". Isso atualizará automaticamente o nome em todo o site.
 
 Converse com IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Explore o painel administrativo para monitorar crescimento do marketplace, aprove produtos de qualidade para manter alto padrão ou ajuste comissão conforme estratégia de negócio evolui!
