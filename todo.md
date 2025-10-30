@@ -321,3 +321,8 @@
 - [ ] Traduzir botões e labels em todas as páginas
 - [ ] Traduzir tooltips e mensagens de toast
 - [ ] Traduzir placeholders de formulários
+
+
+## Melhorias de Navegação
+
+- [x] Mover links "Sobre" e "FAQ" do rodapé para a barra de navegação superior

@@ -46,7 +46,18 @@ export default function Home() {
               </div>
             </Link>
             
-            <nav className="flex items-center gap-2">
+            <nav className="flex items-center gap-4">
+              <Link href="/sobre">
+                <Button variant="ghost" size="sm" className="text-gray-700 hover:text-blue-600">
+                  Sobre
+                </Button>
+              </Link>
+              <Link href="/faq">
+                <Button variant="ghost" size="sm" className="text-gray-700 hover:text-blue-600">
+                  FAQ
+                </Button>
+              </Link>
+              
               {isAuthenticated && user ? (
                 <>
                   <Link href="/notificacoes">
