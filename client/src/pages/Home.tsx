@@ -227,7 +227,7 @@ export default function Home() {
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <Input
                 type="text"
-                placeholder="Busque por planos de aula, atividades, cartazes..."
+                placeholder='Exemplos: "planos de aula matemática 5º ano", "atividades de alfabetização para imprimir"...'
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-12 pr-32 py-6 text-lg bg-white text-gray-900 border-2 border-white focus:border-blue-300 rounded-lg shadow-xl"

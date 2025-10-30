@@ -422,3 +422,25 @@
 
 - [x] Adicionar exibição de nota média com estrelas nos cards de produtos do carrossel
 - [x] Exibir quantidade de avaliações junto com a nota (formato: 4.5 (23))
+
+
+## Otimização de SEO e Copy
+
+### Fase 1: Meta Tags e Estrutura Básica
+- [x] Adicionar meta tags otimizadas na página inicial (title, description, keywords)
+- [x] Implementar Schema.org markup para website e busca
+- [x] Adicionar Open Graph tags para compartilhamento social (Facebook, Twitter)
+- [x] Alterar lang do HTML para pt-BR
+- [x] Adicionar Google Fonts (Inter) para tipografia consistente
+- [ ] Otimizar alt text de todas as imagens de produtos
+
+### Fase 2: Copy Otimizado
+- [x] Hero section já otimizada com copy persuasivo ("Compartilhando Saberes, Multiplicando Impactos")
+- [x] Melhorar placeholder da barra de busca com exemplos educativos
+- [x] CTAs estratégicos já implementados ("Explorar Produtos", "Começar a Vender")
+- [x] Seção de benefícios já existe com copy focado em conversão
+
+### Fase 3: Palavras-Chave Estratégicas
+- [ ] Implementar palavras-chave de alta prioridade nos títulos e H1
+- [ ] Adicionar palavras-chave long-tail nas descrições
+- [ ] Otimizar URLs com slugs amigáveis para SEO
