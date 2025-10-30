@@ -367,3 +367,13 @@
 ## Bug Reportado
 
 - [x] Corrigir link "Minha Conta" que não está funcionando (atualizado para /perfil em 4 páginas)
+
+
+## Melhorias no Formulário de Criação de Produto
+
+- [x] Permitir seleção múltipla de categorias (removido - categorização automática)
+- [x] Permitir seleção múltipla de disciplinas (lista BNCC com checkboxes)
+- [x] Permitir seleção múltipla de níveis de ensino (lista BNCC com checkboxes)
+- [x] Permitir seleção múltipla de anos/séries (lista BNCC com checkboxes, filtrada por nível)
+- [x] Transformar tipo de recurso em seletor de lista (dropdown com 10 opções BNCC)
+- [x] Remover campo de categoria do formulário de criação de produto

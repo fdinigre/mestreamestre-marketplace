@@ -6,30 +6,31 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { ArrowLeft, Upload, FileText, Image as ImageIcon, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
+import { EDUCATION_LEVELS, SPECIFIC_GRADES, SUBJECTS, RESOURCE_TYPES } from "@shared/bncc-constants";
 
 export default function UploadProduct() {
   const { user, loading, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
-  const { data: categories } = trpc.categories.list.useQuery();
   
   const [formData, setFormData] = useState({
     title: "",
     description: "",
     price: "",
-    categoryId: "",
-    gradeLevel: "",
-    specificGrade: "",
-    subject: "",
-    resourceType: "",
-    pageCount: "",
     status: "draft" as "draft" | "published",
+    pageCount: "",
   });
+  
+  const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
+  const [selectedEducationLevels, setSelectedEducationLevels] = useState<string[]>([]);
+  const [selectedGrades, setSelectedGrades] = useState<string[]>([]);
+  const [selectedResourceType, setSelectedResourceType] = useState<string>("");
 
   const [coverFile, setCoverFile] = useState<File | null>(null);
   const [productFile, setProductFile] = useState<File | null>(null);
@@ -138,11 +139,11 @@ export default function UploadProduct() {
         title: formData.title,
         description: formData.description,
         price: Math.round(parseFloat(formData.price) * 100),
-        categoryId: parseInt(formData.categoryId),
-        gradeLevel: formData.gradeLevel,
-        specificGrade: formData.specificGrade || undefined,
-        subject: formData.subject,
-        resourceType: formData.resourceType,
+        categoryId: 1, // Default category (will be determined by subject/level)
+        gradeLevel: selectedEducationLevels.join(','),
+        specificGrade: selectedGrades.join(',') || undefined,
+        subject: selectedSubjects.join(','),
+        resourceType: selectedResourceType,
         pageCount: formData.pageCount ? parseInt(formData.pageCount) : undefined,
         coverImageUrl: coverResult.url,
         fileUrl: productResult.url,
@@ -278,98 +279,155 @@ export default function UploadProduct() {
                 />
               </div>
 
-              {/* Category and Subject */}
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="category">Categoria *</Label>
-                  <Select
-                    value={formData.categoryId}
-                    onValueChange={(value) => setFormData({ ...formData, categoryId: value })}
-                    required
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Selecione a categoria" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {categories?.map((cat) => (
-                        <SelectItem key={cat.id} value={cat.id.toString()}>
-                          {cat.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+              {/* Subjects - Multi-select with checkboxes */}
+              <div className="space-y-2">
+                <Label>Disciplinas * (selecione uma ou mais)</Label>
+                <div className="border rounded-lg p-4 grid grid-cols-2 gap-2 max-h-64 overflow-y-auto">
+                  {SUBJECTS.map((subject) => (
+                    <div key={subject.value} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`subject-${subject.value}`}
+                        checked={selectedSubjects.includes(subject.value)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setSelectedSubjects([...selectedSubjects, subject.value]);
+                          } else {
+                            setSelectedSubjects(selectedSubjects.filter(s => s !== subject.value));
+                          }
+                        }}
+                      />
+                      <label
+                        htmlFor={`subject-${subject.value}`}
+                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                      >
+                        {subject.label}
+                      </label>
+                    </div>
+                  ))}
                 </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="subject">Disciplina *</Label>
-                  <Input
-                    id="subject"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Ex: Português, Matemática..."
-                    required
-                  />
-                </div>
+                {selectedSubjects.length > 0 && (
+                  <p className="text-sm text-gray-600">
+                    {selectedSubjects.length} disciplina(s) selecionada(s)
+                  </p>
+                )}
               </div>
 
-              {/* Grade Level and Specific Grade */}
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="gradeLevel">Nível de Ensino *</Label>
-                  <Select
-                    value={formData.gradeLevel}
-                    onValueChange={(value) => setFormData({ ...formData, gradeLevel: value })}
-                    required
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Selecione o nível" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="infantil">Educação Infantil</SelectItem>
-                      <SelectItem value="fundamental1">Ensino Fundamental I</SelectItem>
-                      <SelectItem value="fundamental2">Ensino Fundamental II</SelectItem>
-                      <SelectItem value="ensino_medio">Ensino Médio</SelectItem>
-                      <SelectItem value="eja">EJA</SelectItem>
-                      <SelectItem value="educacao_especial">Educação Especial</SelectItem>
-                    </SelectContent>
-                  </Select>
+              {/* Education Levels - Multi-select with checkboxes */}
+              <div className="space-y-2">
+                <Label>Níveis de Ensino * (selecione um ou mais)</Label>
+                <div className="border rounded-lg p-4 space-y-2">
+                  {EDUCATION_LEVELS.map((level) => (
+                    <div key={level.value} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`level-${level.value}`}
+                        checked={selectedEducationLevels.includes(level.value)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setSelectedEducationLevels([...selectedEducationLevels, level.value]);
+                          } else {
+                            setSelectedEducationLevels(selectedEducationLevels.filter(l => l !== level.value));
+                            setSelectedGrades(selectedGrades.filter(g => {
+                              const grade = SPECIFIC_GRADES.find(sg => sg.value === g);
+                              return grade?.level !== level.value;
+                            }));
+                          }
+                        }}
+                      />
+                      <label
+                        htmlFor={`level-${level.value}`}
+                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                      >
+                        {level.label}
+                      </label>
+                    </div>
+                  ))}
                 </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="specificGrade">Ano/Série Específico</Label>
-                  <Input
-                    id="specificGrade"
-                    value={formData.specificGrade}
-                    onChange={(e) => setFormData({ ...formData, specificGrade: e.target.value })}
-                    placeholder="Ex: 1ano, 2ano, 3ano..."
-                  />
-                </div>
+                {selectedEducationLevels.length > 0 && (
+                  <p className="text-sm text-gray-600">
+                    {selectedEducationLevels.length} nível(is) selecionado(s)
+                  </p>
+                )}
               </div>
 
-              {/* Resource Type and Page Count */}
-              <div className="grid md:grid-cols-2 gap-4">
+              {/* Specific Grades - Multi-select with checkboxes (filtered by selected levels) */}
+              {selectedEducationLevels.length > 0 && (
                 <div className="space-y-2">
-                  <Label htmlFor="resourceType">Tipo de Recurso *</Label>
-                  <Input
-                    id="resourceType"
-                    value={formData.resourceType}
-                    onChange={(e) => setFormData({ ...formData, resourceType: e.target.value })}
-                    placeholder="Ex: Atividades, Planos de Aula, Jogos..."
-                    required
-                  />
+                  <Label>Anos/Séries Específicos (opcional)</Label>
+                  <div className="border rounded-lg p-4 space-y-3 max-h-64 overflow-y-auto">
+                    {selectedEducationLevels.map(levelValue => {
+                      const levelGrades = SPECIFIC_GRADES.filter(g => g.level === levelValue || g.level === 'all');
+                      const levelLabel = EDUCATION_LEVELS.find(l => l.value === levelValue)?.label;
+                      
+                      return (
+                        <div key={levelValue} className="space-y-2">
+                          <p className="text-sm font-semibold text-gray-700">{levelLabel}</p>
+                          <div className="grid grid-cols-2 gap-2 pl-4">
+                            {levelGrades.map((grade) => (
+                              <div key={grade.value} className="flex items-center space-x-2">
+                                <Checkbox
+                                  id={`grade-${grade.value}`}
+                                  checked={selectedGrades.includes(grade.value)}
+                                  onCheckedChange={(checked) => {
+                                    if (checked) {
+                                      setSelectedGrades([...selectedGrades, grade.value]);
+                                    } else {
+                                      setSelectedGrades(selectedGrades.filter(g => g !== grade.value));
+                                    }
+                                  }}
+                                />
+                                <label
+                                  htmlFor={`grade-${grade.value}`}
+                                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                                >
+                                  {grade.label}
+                                </label>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  {selectedGrades.length > 0 && (
+                    <p className="text-sm text-gray-600">
+                      {selectedGrades.length} ano(s)/série(s) selecionado(s)
+                    </p>
+                  )}
                 </div>
+              )}
 
-                <div className="space-y-2">
-                  <Label htmlFor="pageCount">Número de Páginas</Label>
-                  <Input
-                    id="pageCount"
-                    type="number"
-                    min="1"
-                    value={formData.pageCount}
-                    onChange={(e) => setFormData({ ...formData, pageCount: e.target.value })}
-                    placeholder="Ex: 10"
-                  />
-                </div>
+              {/* Resource Type - Dropdown */}
+              <div className="space-y-2">
+                <Label htmlFor="resourceType">Tipo de Recurso *</Label>
+                <Select
+                  value={selectedResourceType}
+                  onValueChange={setSelectedResourceType}
+                  required
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecione o tipo de recurso" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {RESOURCE_TYPES.map((type) => (
+                      <SelectItem key={type.value} value={type.value}>
+                        {type.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Page Count */}
+              <div className="space-y-2">
+                <Label htmlFor="pageCount">Número de Páginas</Label>
+                <Input
+                  id="pageCount"
+                  type="number"
+                  min="1"
+                  value={formData.pageCount}
+                  onChange={(e) => setFormData({ ...formData, pageCount: e.target.value })}
+                  placeholder="Ex: 10"
+                />
               </div>
 
               {/* Cover Image Upload */}
