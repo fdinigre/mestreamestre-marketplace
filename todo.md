@@ -281,3 +281,8 @@
 - [ ] Criar logs de ações administrativas
 - [x] Adicionar dashboard de métricas em tempo real (tabs organizadas)
 - [ ] Implementar exportação de relatórios em CSV/PDF
+
+
+## Correções de Bugs
+
+- [x] Corrigir erro de nested anchor tags na página Home (Link dentro de <a>)
