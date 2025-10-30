@@ -409,3 +409,10 @@
 
 - [x] Mover barra de categorias para o topo (abaixo do header, sticky)
 - [x] Reduzir altura do banner hero de py-24 para py-16 e ajustar espaçamentos
+
+
+## Seção de Produtos em Destaque
+
+- [x] Adicionar seção de "Produtos em Destaque" abaixo do banner principal
+- [x] Implementar carrossel horizontal com navegação por setas (ChevronLeft/Right)
+- [x] Exibir produtos com imagem, título, preço, vendas e botão de favorito

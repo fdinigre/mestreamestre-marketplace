@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart, ArrowRight } from "lucide-react";
+import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart, ArrowRight, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
@@ -14,12 +14,57 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
   
+  const [favorites, setFavorites] = useState<Set<number>>(new Set());
+  
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       setLocation(`/buscar?q=${encodeURIComponent(searchQuery)}`);
     } else {
       setLocation('/buscar');
+    }
+  };
+  
+  const toggleFavoriteMutation = trpc.favorites.add.useMutation({
+    onSuccess: () => {
+      toast.success("Favorito adicionado!");
+    },
+    onError: () => {
+      toast.error("Erro ao adicionar favorito");
+    },
+  });
+  
+  const removeFavoriteMutation = trpc.favorites.remove.useMutation({
+    onSuccess: () => {
+      toast.success("Favorito removido!");
+    },
+    onError: () => {
+      toast.error("Erro ao remover favorito");
+    },
+  });
+  
+  const handleToggleFavorite = (productId: number) => {
+    if (!isAuthenticated) {
+      toast.error("Faça login para favoritar produtos");
+      return;
+    }
+    
+    const isFavorited = favorites.has(productId);
+    
+    setFavorites(prev => {
+      const newFavorites = new Set(prev);
+      if (isFavorited) {
+        newFavorites.delete(productId);
+      } else {
+        newFavorites.add(productId);
+      }
+      return newFavorites;
+    });
+    
+    if (isFavorited) {
+      removeFavoriteMutation.mutate({ productId });
+    } else {
+      toggleFavoriteMutation.mutate({ productId });
     }
   };
   const { data: cartCount } = trpc.cart.getCount.useQuery(undefined, {
@@ -31,7 +76,7 @@ export default function Home() {
   const { data: favoritesCount } = trpc.favorites.count.useQuery(undefined, {
     enabled: isAuthenticated,
   });
-  const { data: products, isLoading } = trpc.products.list.useQuery({ limit: 12 });
+  const { data: products, isLoading: isLoadingProducts } = trpc.products.list.useQuery({ limit: 12 });
   const { data: categories } = trpc.categories.list.useQuery();
 
   return (
@@ -222,6 +267,124 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Featured Products Carousel */}
+      <section className="py-12 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-3xl font-bold text-gray-900">Produtos em Destaque</h2>
+            <Link href="/buscar">
+              <Button variant="outline" className="gap-2">
+                Ver Todos
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+          
+          {isLoadingProducts ? (
+            <div className="flex justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-teal-600" />
+            </div>
+          ) : products && products.length > 0 ? (
+            <div className="relative group">
+              {/* Carousel Container */}
+              <div className="overflow-x-auto scrollbar-hide scroll-smooth" id="featured-carousel">
+                <div className="flex gap-6 pb-4">
+                  {products.slice(0, 8).map((product) => (
+                    <div key={product.id} className="flex-none w-[280px]">
+                      <Card className="h-full hover:shadow-xl transition-all duration-300 group/card relative overflow-hidden">
+                        {/* Heart Icon for Favorites */}
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleToggleFavorite(product.id);
+                          }}
+                          className="absolute top-3 right-3 z-10 bg-white/90 backdrop-blur-sm rounded-full p-2 opacity-0 group-hover/card:opacity-100 transition-opacity shadow-lg hover:scale-110"
+                        >
+                          <Heart
+                            className={`w-5 h-5 ${
+                              favorites.has(product.id)
+                                ? "fill-red-500 text-red-500"
+                                : "text-gray-600"
+                            }`}
+                          />
+                        </button>
+
+                        <Link href={`/produto/${product.id}`}>
+                          <CardContent className="p-0">
+                            {/* Product Image */}
+                            <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center overflow-hidden">
+                              {product.coverImageUrl ? (
+                                <img
+                                  src={product.coverImageUrl}
+                                  alt={product.title}
+                                  className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-300"
+                                />
+                              ) : (
+                                <BookOpen className="w-16 h-16 text-blue-400" />
+                              )}
+                            </div>
+
+                            {/* Product Info */}
+                            <div className="p-4">
+                              <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 min-h-[3rem]">
+                                {product.title}
+                              </h3>
+                              <p className="text-sm text-gray-600 mb-3 line-clamp-2">
+                                {product.description}
+                              </p>
+
+                              {/* Price and Sales */}
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  {product.price > 0 ? (
+                                    <span className="text-xl font-bold text-teal-600">
+                                      R$ {product.price.toFixed(2)}
+                                    </span>
+                                  ) : (
+                                    <span className="text-xl font-bold text-green-600">Grátis</span>
+                                  )}
+                                </div>
+                                <span className="text-xs text-gray-500">
+                                  {product.salesCount || 0} vendas
+                                </span>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Link>
+                      </Card>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              {/* Navigation Arrows */}
+              <button
+                onClick={() => {
+                  const carousel = document.getElementById('featured-carousel');
+                  if (carousel) carousel.scrollBy({ left: -300, behavior: 'smooth' });
+                }}
+                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white rounded-full p-3 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gray-50"
+              >
+                <ChevronLeft className="w-6 h-6 text-gray-700" />
+              </button>
+              <button
+                onClick={() => {
+                  const carousel = document.getElementById('featured-carousel');
+                  if (carousel) carousel.scrollBy({ left: 300, behavior: 'smooth' });
+                }}
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white rounded-full p-3 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gray-50"
+              >
+                <ChevronRight className="w-6 h-6 text-gray-700" />
+              </button>
+            </div>
+          ) : (
+            <div className="text-center py-12 text-gray-500">
+              Nenhum produto em destaque no momento
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Benefits Section */}
       <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="container mx-auto px-4">
@@ -272,7 +435,7 @@ export default function Home() {
             <BookOpen className="w-6 h-6 text-blue-600" />
           </div>
 
-          {isLoading ? (
+          {isLoadingProducts ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {[...Array(8)].map((_, i) => (
                 <Card key={i} className="animate-pulse">
