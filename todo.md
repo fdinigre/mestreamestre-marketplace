@@ -385,3 +385,6 @@
 - [x] Atualizar lógica de filtragem no backend para suportar múltiplos níveis de ensino (FIND_IN_SET)
 - [x] Atualizar lógica de filtragem no backend para suportar múltiplos anos/séries (FIND_IN_SET)
 - [x] Atualizar interface de busca para usar multi-select nos filtros (checkboxes)
+
+
+- [x] Alterar texto "Busca avançada com filtros BNCC" para "Busca avançada"

@@ -164,7 +164,7 @@ export default function Home() {
           
           <Link href="/buscar">
             <Button variant="link" className="text-white hover:text-blue-100">
-              Busca avançada com filtros BNCC →
+              Busca avançada →
             </Button>
           </Link>
           
