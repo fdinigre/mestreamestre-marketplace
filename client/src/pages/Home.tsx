@@ -131,13 +131,29 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
-        <div className="container mx-auto px-4 text-center">
-          <GraduationCap className="w-16 h-16 mx-auto mb-4" />
-          <h2 className="text-4xl font-bold mb-4">Marketplace de Recursos Educacionais</h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Compre e venda materiais didáticos criados por professores para professores. 
-            Encontre atividades, planos de aula, jogos educativos e muito mais!
+      <section className="relative bg-gradient-to-r from-teal-700 to-blue-800 text-white py-24 overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-30"
+          style={{ backgroundImage: 'url(/hero-classroom.jpg)' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-teal-700/90 to-blue-800/90" />
+        
+        <div className="container mx-auto px-4 text-center relative z-10">
+          {/* Logo Icon */}
+          <div className="flex justify-center mb-6">
+            <div className="bg-white/10 backdrop-blur-sm rounded-full p-4">
+              <GraduationCap className="w-16 h-16" />
+            </div>
+          </div>
+          
+          <h2 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+            Compartilhando <span className="text-yellow-300">Saberes</span>,<br />
+            Multiplicando <span className="text-yellow-300">Impactos</span>
+          </h2>
+          <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto leading-relaxed">
+            Descubra recursos digitais incríveis criados por educadores, para educadores. 
+            De planos de aula a decorações de sala - encontre tudo que você precisa para inspirar o aprendizado.
           </p>
           
           {/* Search Bar */}
@@ -146,15 +162,15 @@ export default function Home() {
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <Input
                 type="text"
-                placeholder="Buscar recursos educacionais, atividades, planos de aula..."
+                placeholder="Busque por planos de aula, atividades, cartazes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 pr-32 py-6 text-lg bg-white text-gray-900 border-2 border-white focus:border-blue-300"
+                className="pl-12 pr-32 py-6 text-lg bg-white text-gray-900 border-2 border-white focus:border-blue-300 rounded-lg shadow-xl"
               />
               <Button
                 type="submit"
                 size="lg"
-                className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-600 hover:bg-green-700"
+                className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-600 hover:bg-green-700 shadow-lg"
               >
                 Buscar
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -163,20 +179,75 @@ export default function Home() {
           </form>
           
           <Link href="/buscar">
-            <Button variant="link" className="text-white hover:text-blue-100">
+            <Button variant="link" className="text-white hover:text-yellow-300 text-lg">
               Busca avançada →
             </Button>
           </Link>
           
-          {!isAuthenticated && (
-            <div className="mt-6">
-                <a href={getLoginUrl()}>
-                  <Button size="lg" variant="secondary" className="bg-white text-blue-900 hover:bg-gray-100">
-                    Começar Agora
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+            <Link href="/buscar">
+              <Button size="lg" className="bg-teal-900 hover:bg-teal-800 text-white px-8 py-6 text-lg shadow-xl">
+                <Search className="w-5 h-5 mr-2" />
+                Explorar Produtos
+              </Button>
+            </Link>
+            {!isAuthenticated ? (
+              <a href={getLoginUrl()}>
+                <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-teal-900 px-8 py-6 text-lg shadow-xl">
+                  <Store className="w-5 h-5 mr-2" />
+                  Começar a Vender
                 </Button>
               </a>
+            ) : (
+              <Link href="/vendedor/dashboard">
+                <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-teal-900 px-8 py-6 text-lg shadow-xl">
+                  <Store className="w-5 h-5 mr-2" />
+                  Minha Loja
+                </Button>
+              </Link>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Benefit 1: Quality Resources */}
+            <div className="text-center group hover:scale-105 transition-transform duration-300">
+              <div className="bg-gradient-to-br from-blue-500 to-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-xl transition-shadow">
+                <BookOpen className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Recursos de Qualidade</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Produtos digitais selecionados feitos por professores experientes
+              </p>
             </div>
-          )}
+
+            {/* Benefit 2: Active Community */}
+            <div className="text-center group hover:scale-105 transition-transform duration-300">
+              <div className="bg-gradient-to-br from-teal-500 to-teal-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-xl transition-shadow">
+                <User className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Comunidade Ativa</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Conecte-se com educadores do Brasil todo e compartilhe sua expertise
+              </p>
+            </div>
+
+            {/* Benefit 3: Instant Download */}
+            <div className="text-center group hover:scale-105 transition-transform duration-300">
+              <div className="bg-gradient-to-br from-yellow-500 to-yellow-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-xl transition-shadow">
+                <Heart className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Download Instantâneo</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Baixe seus recursos imediatamente e comece a usá-los hoje mesmo
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

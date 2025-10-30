@@ -388,3 +388,11 @@
 
 
 - [x] Alterar texto "Busca avançada com filtros BNCC" para "Busca avançada"
+
+
+## Redesign da Página Inicial
+
+- [x] Analisar mestreamestre.com.br para inspiração
+- [x] Criar nova estrutura de hero section com imagem de fundo
+- [x] Melhorar textos e copywriting da página inicial ("Compartilhando Saberes, Multiplicando Impactos")
+- [x] Adicionar seções de destaque e benefícios (3 cards: Qualidade, Comunidade, Download)
