@@ -260,10 +260,17 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-8 mt-12">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-400">
-            © 2025 {APP_TITLE}. Marketplace de recursos educacionais criado por professores para professores.
-          </p>
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-gray-400">
+              © 2025 {APP_TITLE}. Marketplace de recursos educacionais criado por professores para professores.
+            </p>
+            <Link href="/faq">
+              <button className="text-gray-300 hover:text-white transition-colors">
+                Perguntas Frequentes (FAQ)
+              </button>
+            </Link>
+          </div>
         </div>
       </footer>
     </div>

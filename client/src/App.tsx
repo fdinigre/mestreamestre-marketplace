@@ -20,12 +20,14 @@ import Search from "./pages/Search";
 import SellerReviews from "./pages/SellerReviews";
 import SellerAnalytics from "./pages/SellerAnalytics";
 import SellerSettings from "./pages/SellerSettings";
+import FAQ from "./pages/FAQ";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path="/buscar" component={Search} />
+      <Route path="/faq" component={FAQ} />
       <Route path="/produto/:id" component={ProductDetail} />
       <Route path="/loja/:slug" component={Storefront} />      <Route path={"/carrinho"} component={Cart} />
       <Route path={"/notificacoes"} component={Notifications} />

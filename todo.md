@@ -286,3 +286,12 @@
 ## Correções de Bugs
 
 - [x] Corrigir erro de nested anchor tags na página Home (Link dentro de <a>)
+
+
+## Seção de Perguntas Frequentes (FAQ)
+
+- [x] Visitar Mestre a Mestre para extrair aparência e copy
+- [x] Criar página de FAQ com design inspirado no Mestre a Mestre
+- [x] Escrever perguntas frequentes relevantes para marketplace educacional
+- [x] Adicionar link para FAQ no footer e menu
+- [x] Implementar acordeão para perguntas e respostas

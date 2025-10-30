@@ -112,6 +112,10 @@ Monitore desempenho do marketplace em "Dashboard". Visualize estatísticas de vi
 
 Em "Settings → Domains" modifique prefixo do domínio auto-gerado (xxx.manus.space) ou conecte domínio personalizado para dar identidade profissional ao seu marketplace.
 
+## Perguntas Frequentes (FAQ)
+
+Acesse a página de FAQ clicando em "Perguntas Frequentes (FAQ)" no rodapé da página inicial. A seção contém 12 perguntas e respostas organizadas em acordeões coloridos cobrindo tópicos como cadastro, vendas, compras, avaliações, bundles, favoritos, notificações, personalização de loja, formatos de arquivo aceitos e muito mais. Clique em qualquer pergunta para expandir e ler a resposta completa. Design inspirado no Mestre a Mestre com bordas coloridas e layout limpo. Seção de contato ao final oferece email de suporte para dúvidas não respondidas: suporte@professoresmarketplace.com.br
+
 ## Próximos Passos
 
 Converse com IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Explore o painel administrativo para monitorar crescimento do marketplace, aprove produtos de qualidade para manter alto padrão ou ajuste comissão conforme estratégia de negócio evolui!
