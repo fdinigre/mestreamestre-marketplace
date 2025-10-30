@@ -192,21 +192,12 @@ export default function Home() {
                 Explorar Produtos
               </Button>
             </Link>
-            {!isAuthenticated ? (
-              <a href={getLoginUrl()}>
-                <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-teal-900 px-8 py-6 text-lg shadow-xl">
-                  <Store className="w-5 h-5 mr-2" />
-                  Começar a Vender
-                </Button>
-              </a>
-            ) : (
-              <Link href="/vendedor/dashboard">
-                <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-teal-900 px-8 py-6 text-lg shadow-xl">
-                  <Store className="w-5 h-5 mr-2" />
-                  Minha Loja
-                </Button>
-              </Link>
-            )}
+            <Link href="/vender">
+              <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-teal-900 px-8 py-6 text-lg shadow-xl">
+                <Store className="w-5 h-5 mr-2" />
+                Começar a Vender
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

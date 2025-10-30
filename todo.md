@@ -396,3 +396,10 @@
 - [x] Criar nova estrutura de hero section com imagem de fundo
 - [x] Melhorar textos e copywriting da página inicial ("Compartilhando Saberes, Multiplicando Impactos")
 - [x] Adicionar seções de destaque e benefícios (3 cards: Qualidade, Comunidade, Download)
+
+
+## Página de Onboarding de Vendedores
+
+- [x] Criar página explicativa sobre como se tornar vendedor (/vender)
+- [x] Alterar botão CTA na hero section para "Começar a Vender" linkando para /vender
+- [x] Adicionar informações sobre benefícios, comissões (15%) e processo de criação de conta
