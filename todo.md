@@ -261,3 +261,10 @@
 - [x] Mostrar histórico de buscas recentes
 - [x] Implementar click em sugestão para executar busca
 - [x] Adicionar contador de resultados nas sugestões
+
+
+## Melhorias de Busca Solicitadas
+
+- [x] Adicionar filtro por avaliação média na busca avançada
+- [x] Adicionar barra de busca visível na página inicial
+- [x] Implementar redirecionamento da busca da home para página de resultados

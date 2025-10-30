@@ -14,9 +14,17 @@ O Professores Marketplace é construído com tecnologias modernas e escaláveis 
 
 O Professores Marketplace oferece uma experiência completa para compradores, vendedores e administradores de recursos educacionais.
 
+### Busca Rápida na Página Inicial
+
+Na página inicial você encontra barra de busca proeminente no topo. Digite palavras-chave como "alfabetização", "matemática 5º ano" ou "atividades BNCC" e pressione Enter ou clique em "Buscar". Você será redirecionado para página de resultados com produtos correspondentes. Clique em "Busca avançada com filtros BNCC" abaixo da barra para acessar filtros detalhados por nível de ensino, disciplina, competências e muito mais.
+
 ### Busca Inteligente com Sugestões Personalizadas
 
 Digite na barra de busca e veja sugestões automáticas aparecerem enquanto você digita. Sugestões vêm do seu histórico de buscas anteriores (ícone de relógio) e buscas salvas (ícone de estrela). Clique em qualquer sugestão para executar busca instantaneamente. Histórico mostra quantidade de resultados encontrados anteriormente. Após fazer login todas as suas buscas são salvas automaticamente no histórico. Clique em "Salvar Busca" para nomear e guardar filtros complexos que você usa frequentemente. Buscas salvas aparecem como tags azuis no topo da página permitindo carregar configuração completa com um clique. Remova busca salva clicando no X ao lado do nome.
+
+### Filtros Avançados de Busca
+
+Use filtros no painel lateral da página de busca para refinar resultados. Selecione Nível de Ensino, Ano/Série específico, Disciplina e Tipo de Recurso. Defina Faixa de Preço com valores mínimo e máximo. Escolha Avaliação Mínima para ver apenas produtos com 4+ estrelas, 3+ estrelas ou qualquer classificação. Expanda acordeões para selecionar Competências BNCC, Campos de Experiência (Educação Infantil) e Temas Transversais. Contador de filtros ativos aparece no topo do painel. Clique em "Limpar" para remover todos os filtros de uma vez.
 
 ### Sistema de Notificações
 
@@ -34,10 +42,6 @@ Clique em "Carrinho" no menu superior para acessar. O contador vermelho mostra q
 
 Vendedores podem oferecer recursos com preço R$ 0,00 para compartilhar materiais gratuitamente. Produtos gratuitos exibem "Grátis" em verde em vez do preço nos cards e páginas de detalhes. A categoria especial "Recursos Gratuitos" agrupa todos os materiais sem custo. Adicione produtos gratuitos ao carrinho normalmente. No checkout produtos gratuitos são processados sem pagamento indo direto para sua biblioteca.
 
-### Busca Avançada com Filtros BNCC
-
-Clique em "Buscar" no menu superior para acessar busca avançada. Digite palavras-chave na barra de pesquisa para encontrar recursos específicos. Use filtros no painel lateral para refinar por Nível de Ensino, Ano/Série específico, Disciplina, Tipo de Recurso e Faixa de Preço. Expanda "Competências BNCC" para selecionar as 10 competências gerais da Base Nacional Comum Curricular. Para Educação Infantil filtre por Campos de Experiência. Escolha Temas Transversais como Alfabetização ou Educação Ambiental. Use ordenação para classificar por "Mais Recentes", "Mais Vendidos", "Menor Preço" ou "Maior Preço".
-
 ### Vitrine Pública do Vendedor
 
 Cada vendedor possui loja pública personalizada acessível via URL amigável. Clique no nome do vendedor em qualquer página de produto para visitar sua loja. A vitrine exibe foto de perfil, nome da loja, biografia e especialidades do vendedor. Estatísticas públicas mostram total de vendas, avaliação média e quantidade de produtos disponíveis. Todos os produtos publicados do vendedor aparecem organizados em cards com imagem, título, preço e informações educacionais. Vendedores configuram URL personalizada em Configurações usando formato "/loja/seu-nome" com validação de unicidade.
@@ -52,7 +56,7 @@ Após comprar um recurso você pode avaliá-lo para ajudar outros professores. A
 
 ### Para Compradores
 
-Após fazer login clique em "Configurar Conta" para selecionar tipo "Comprador". Na página inicial navegue pelas categorias ou use busca avançada para encontrar recursos específicos. Clique em qualquer produto para ver detalhes completos incluindo descrição, avaliações e respostas dos vendedores. Visite a loja pública do vendedor clicando no nome dele. Baixe preview gratuito quando disponível para avaliar material. Clique em "Adicionar ao Carrinho" para incluir produtos ou "Adicionar aos Favoritos" para salvar para depois. Acesse carrinho clicando no ícone no menu superior. Revise itens e clique em "Finalizar Compra". Após compra acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
+Após fazer login clique em "Configurar Conta" para selecionar tipo "Comprador". Na página inicial use barra de busca proeminente para encontrar recursos rapidamente ou navegue pelas categorias. Use busca avançada para filtros detalhados incluindo avaliação mínima. Clique em qualquer produto para ver detalhes completos incluindo descrição, avaliações e respostas dos vendedores. Visite a loja pública do vendedor clicando no nome dele. Baixe preview gratuito quando disponível para avaliar material. Clique em "Adicionar ao Carrinho" para incluir produtos ou "Adicionar aos Favoritos" para salvar para depois. Acesse carrinho clicando no ícone no menu superior. Revise itens e clique em "Finalizar Compra". Após compra acesse "Minhas Compras" no menu superior para visualizar todos os materiais adquiridos. Clique em "Baixar" para fazer download dos arquivos sempre que precisar.
 
 ### Para Vendedores - Upload de Produtos
 
@@ -100,4 +104,4 @@ Em "Settings → Domains" modifique prefixo do domínio auto-gerado (xxx.manus.s
 
 ## Próximos Passos
 
-Converse com IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Experimente salvar buscas complexas com filtros BNCC, veja sugestões personalizadas aparecerem enquanto digita ou explore histórico de buscas anteriores para encontrar recursos rapidamente!
+Converse com IA Manus a qualquer momento para solicitar alterações ou adicionar funcionalidades. Use barra de busca na página inicial para encontrar recursos rapidamente, filtre por avaliação mínima para ver apenas produtos bem avaliados ou salve suas buscas favoritas para acesso instantâneo!

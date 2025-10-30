@@ -10,7 +10,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Search as SearchIcon, Filter, X, Clock, Star, Bookmark, Save } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { Link } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
+import { useEffect } from "react";
 import {
   EDUCATION_LEVELS,
   SPECIFIC_GRADES,
@@ -34,7 +35,17 @@ export default function Search() {
   const [selectedExperienceFields, setSelectedExperienceFields] = useState<string[]>([]);
   const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<"recent" | "popular" | "price_asc" | "price_desc">("recent");
+  const [minRating, setMinRating] = useState<string>("");
   const [showFilters, setShowFilters] = useState(false);
+  const searchParams = new URLSearchParams(useSearch());
+  
+  // Handle URL query parameter
+  useEffect(() => {
+    const queryParam = searchParams.get('q');
+    if (queryParam) {
+      setSearchQuery(queryParam);
+    }
+  }, []);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [savingSearch, setSavingSearch] = useState(false);
   const { isAuthenticated } = useAuth();
@@ -118,6 +129,7 @@ export default function Search() {
     setResourceType("");
     setMinPrice("");
     setMaxPrice("");
+    setMinRating("");
     setSelectedCompetencies([]);
     setSelectedExperienceFields([]);
     setSelectedThemes([]);
@@ -131,6 +143,7 @@ export default function Search() {
     resourceType,
     minPrice,
     maxPrice,
+    minRating,
     ...selectedCompetencies,
     ...selectedExperienceFields,
     ...selectedThemes,
@@ -276,6 +289,23 @@ export default function Search() {
                       step="0.01"
                     />
                   </div>
+                </div>
+
+                {/* Minimum Rating Filter */}
+                <div>
+                  <Label>Avaliação Mínima</Label>
+                  <Select value={minRating} onValueChange={setMinRating}>
+                    <SelectTrigger className="mt-2">
+                      <SelectValue placeholder="Todas as avaliações" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Todas as avaliações</SelectItem>
+                      <SelectItem value="4">⭐ 4+ estrelas</SelectItem>
+                      <SelectItem value="3">⭐ 3+ estrelas</SelectItem>
+                      <SelectItem value="2">⭐ 2+ estrelas</SelectItem>
+                      <SelectItem value="1">⭐ 1+ estrela</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 {/* Advanced Filters Accordion */}

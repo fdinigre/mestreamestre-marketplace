@@ -1,13 +1,26 @@
 import { useAuth } from "@/_core/hooks/useAuth";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart } from "lucide-react";
-import { Link } from "wouter";
+import { BookOpen, GraduationCap, Search, User, ShoppingCart, Store, Bell, Heart, ArrowRight } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Link, useLocation } from "wouter";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [, setLocation] = useLocation();
+  
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      setLocation(`/buscar?q=${encodeURIComponent(searchQuery)}`);
+    } else {
+      setLocation('/buscar');
+    }
+  };
   const { data: cartCount } = trpc.cart.getCount.useQuery(undefined, {
     enabled: isAuthenticated,
   });
@@ -110,12 +123,43 @@ export default function Home() {
             Compre e venda materiais didáticos criados por professores para professores. 
             Encontre atividades, planos de aula, jogos educativos e muito mais!
           </p>
-          {!isAuthenticated && (
-            <a href={getLoginUrl()}>
-              <Button size="lg" variant="secondary" className="bg-white text-blue-900 hover:bg-gray-100">
-                Começar Agora
+          
+          {/* Search Bar */}
+          <form onSubmit={handleSearch} className="max-w-2xl mx-auto mb-6">
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Input
+                type="text"
+                placeholder="Buscar recursos educacionais, atividades, planos de aula..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-12 pr-32 py-6 text-lg bg-white text-gray-900 border-2 border-white focus:border-blue-300"
+              />
+              <Button
+                type="submit"
+                size="lg"
+                className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-600 hover:bg-green-700"
+              >
+                Buscar
+                <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
-            </a>
+            </div>
+          </form>
+          
+          <Link href="/buscar">
+            <Button variant="link" className="text-white hover:text-blue-100">
+              Busca avançada com filtros BNCC →
+            </Button>
+          </Link>
+          
+          {!isAuthenticated && (
+            <div className="mt-6">
+              <a href={getLoginUrl()}>
+                <Button size="lg" variant="secondary" className="bg-white text-blue-900 hover:bg-gray-100">
+                  Começar Agora
+                </Button>
+              </a>
+            </div>
           )}
         </div>
       </section>
