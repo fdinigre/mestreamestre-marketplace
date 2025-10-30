@@ -305,3 +305,10 @@
 - [x] Atualizar todas as referências de nome no código (usando APP_TITLE dinâmico)
 - [ ] Atualizar variáveis de ambiente (VITE_APP_TITLE) - fazer via Settings → General no painel de gerenciamento
 - [x] Adicionar link "Sobre" no menu de navegação
+
+
+## Correções de Bugs Urgentes
+
+- [x] Adicionar procedimento user.getById no backend
+- [x] Corrigir nested anchor tags na página ProductDetail
+- [x] Garantir que queries não retornem undefined

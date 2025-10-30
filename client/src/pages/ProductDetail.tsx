@@ -108,10 +108,10 @@ export default function ProductDetail() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <Link href="/">
-              <a className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+              <div className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer">
                 {APP_LOGO && <img src={APP_LOGO} alt={APP_TITLE} className="h-10 w-10 object-contain" />}
                 <h1 className="text-2xl font-bold text-blue-900">{APP_TITLE}</h1>
-              </a>
+              </div>
             </Link>
             
             <nav className="flex items-center gap-4">
