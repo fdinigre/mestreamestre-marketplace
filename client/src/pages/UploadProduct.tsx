@@ -13,7 +13,7 @@ import { ArrowLeft, Upload, FileText, Image as ImageIcon, X } from "lucide-react
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
-import { EDUCATION_LEVELS, SPECIFIC_GRADES, SUBJECTS, RESOURCE_TYPES } from "@shared/bncc-constants";
+import { EDUCATION_LEVELS, SPECIFIC_GRADES, SUBJECTS, RESOURCE_TYPES, BNCC_COMPETENCIES, EXPERIENCE_FIELDS, THEMES } from "@shared/bncc-constants";
 
 export default function UploadProduct() {
   const { user, loading, isAuthenticated } = useAuth();
@@ -25,14 +25,21 @@ export default function UploadProduct() {
     price: "",
     status: "draft" as "draft" | "published",
     pageCount: "",
+    hasAnswerKey: false,
   });
   
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
   const [selectedEducationLevels, setSelectedEducationLevels] = useState<string[]>([]);
   const [selectedGrades, setSelectedGrades] = useState<string[]>([]);
   const [selectedResourceTypes, setSelectedResourceTypes] = useState<string[]>([]);
+  const [selectedCompetencies, setSelectedCompetencies] = useState<string[]>([]);
+  const [selectedExperienceFields, setSelectedExperienceFields] = useState<string[]>([]);
+  const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>([]);
+  const [tagInput, setTagInput] = useState("");
 
-  const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [coverFiles, setCoverFiles] = useState<File[]>([]);
+  const [mainImageIndex, setMainImageIndex] = useState(0);
   const [productFile, setProductFile] = useState<File | null>(null);
   const [previewFile, setPreviewFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -90,8 +97,8 @@ export default function UploadProduct() {
       return;
     }
 
-    if (!coverFile) {
-      toast.error("Por favor, selecione uma imagem de capa");
+    if (coverFiles.length === 0) {
+      toast.error("Por favor, selecione pelo menos uma imagem de capa");
       return;
     }
 
@@ -99,15 +106,20 @@ export default function UploadProduct() {
     setUploadProgress(0);
 
     try {
-      // Upload cover image
+      // Upload cover images
       setUploadProgress(20);
-      const coverBase64 = await fileToBase64(coverFile);
-      const coverResult = await uploadFileMutation.mutateAsync({
-        fileName: coverFile.name,
-        fileData: coverBase64,
-        contentType: coverFile.type,
-        folder: 'covers',
-      });
+      const coverUrls: string[] = [];
+      for (let i = 0; i < coverFiles.length; i++) {
+        const file = coverFiles[i];
+        const coverBase64 = await fileToBase64(file);
+        const coverResult = await uploadFileMutation.mutateAsync({
+          fileName: file.name,
+          fileData: coverBase64,
+          contentType: file.type,
+          folder: 'covers',
+        });
+        coverUrls.push(coverResult.url);
+      }
 
       // Upload product file
       setUploadProgress(50);
@@ -145,7 +157,14 @@ export default function UploadProduct() {
         subject: selectedSubjects.join(','),
         resourceType: selectedResourceTypes.join(','),
         pageCount: formData.pageCount ? parseInt(formData.pageCount) : undefined,
-        coverImageUrl: coverResult.url,
+        coverImageUrl: coverUrls[mainImageIndex], // Main image for backward compatibility
+        coverImages: JSON.stringify(coverUrls), // All images
+        mainImageIndex,
+        tags: tags.length > 0 ? JSON.stringify(tags) : undefined,
+        hasAnswerKey: formData.hasAnswerKey ? 1 : 0,
+        bnccCompetencies: selectedCompetencies.join(',') || undefined,
+        experienceFields: selectedExperienceFields.join(',') || undefined,
+        themes: selectedThemes.join(',') || undefined,
         fileUrl: productResult.url,
         fileKey: productResult.key,
         fileType: productFile.name.split('.').pop()?.toUpperCase() || 'PDF',
@@ -165,24 +184,45 @@ export default function UploadProduct() {
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, type: 'cover' | 'product' | 'preview') => {
+    if (type === 'cover') {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      
+      // Validate max 5 images
+      if (coverFiles.length + files.length > 5) {
+        toast.error("Máximo de 5 imagens permitidas");
+        return;
+      }
+      
+      // Validate file size and type
+      const MAX_SIZE = 10 * 1024 * 1024; // 10MB per image
+      for (const file of files) {
+        if (file.size > MAX_SIZE) {
+          toast.error(`Imagem ${file.name} muito grande. Tamanho máximo: 10MB`);
+          return;
+        }
+        if (!file.type.startsWith('image/')) {
+          toast.error(`${file.name} não é uma imagem válida`);
+          return;
+        }
+      }
+      
+      setCoverFiles(prev => [...prev, ...files]);
+      return;
+    }
+    
+    // Handle product and preview files
     const file = e.target.files?.[0];
     if (!file) return;
-
+    
     // Validate file size (50MB)
     const MAX_SIZE = 50 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
       toast.error("Arquivo muito grande. Tamanho máximo: 50MB");
       return;
     }
-
-    // Validate file type
-    if (type === 'cover') {
-      if (!file.type.startsWith('image/')) {
-        toast.error("Por favor, selecione uma imagem válida");
-        return;
-      }
-      setCoverFile(file);
-    } else if (type === 'product' || type === 'preview') {
+    
+    if (type === 'product' || type === 'preview') {
       const validTypes = [
         'application/pdf',
         'application/msword',
@@ -429,6 +469,106 @@ export default function UploadProduct() {
                 )}
               </div>
 
+              {/* BNCC Competencies */}
+              <div className="space-y-2">
+                <Label>Competências BNCC</Label>
+                <div className="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto border rounded-md p-3">
+                  {BNCC_COMPETENCIES.map((comp) => (
+                    <div key={comp.value} className="flex items-start space-x-2">
+                      <Checkbox
+                        id={`competency-${comp.value}`}
+                        checked={selectedCompetencies.includes(comp.value)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setSelectedCompetencies([...selectedCompetencies, comp.value]);
+                          } else {
+                            setSelectedCompetencies(selectedCompetencies.filter(c => c !== comp.value));
+                          }
+                        }}
+                      />
+                      <label
+                        htmlFor={`competency-${comp.value}`}
+                        className="text-sm cursor-pointer flex-1"
+                      >
+                        <span className="font-medium">{comp.label}</span>
+                        <span className="text-gray-600 block text-xs">{comp.description}</span>
+                      </label>
+                    </div>
+                  ))}
+                </div>
+                {selectedCompetencies.length > 0 && (
+                  <p className="text-xs text-gray-600 mt-1">
+                    {selectedCompetencies.length} selecionada(s)
+                  </p>
+                )}
+              </div>
+
+              {/* Experience Fields (Educação Infantil) */}
+              <div className="space-y-2">
+                <Label>Campos de Experiência (Educação Infantil)</Label>
+                <div className="grid grid-cols-1 gap-2 border rounded-md p-3">
+                  {EXPERIENCE_FIELDS.map((field) => (
+                    <div key={field.value} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`field-${field.value}`}
+                        checked={selectedExperienceFields.includes(field.value)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setSelectedExperienceFields([...selectedExperienceFields, field.value]);
+                          } else {
+                            setSelectedExperienceFields(selectedExperienceFields.filter(f => f !== field.value));
+                          }
+                        }}
+                      />
+                      <label
+                        htmlFor={`field-${field.value}`}
+                        className="text-sm cursor-pointer"
+                      >
+                        {field.label}
+                      </label>
+                    </div>
+                  ))}
+                </div>
+                {selectedExperienceFields.length > 0 && (
+                  <p className="text-xs text-gray-600 mt-1">
+                    {selectedExperienceFields.length} selecionado(s)
+                  </p>
+                )}
+              </div>
+
+              {/* Themes */}
+              <div className="space-y-2">
+                <Label>Temas Transversais</Label>
+                <div className="grid grid-cols-2 gap-2 border rounded-md p-3">
+                  {THEMES.map((theme) => (
+                    <div key={theme.value} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`theme-${theme.value}`}
+                        checked={selectedThemes.includes(theme.value)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setSelectedThemes([...selectedThemes, theme.value]);
+                          } else {
+                            setSelectedThemes(selectedThemes.filter(t => t !== theme.value));
+                          }
+                        }}
+                      />
+                      <label
+                        htmlFor={`theme-${theme.value}`}
+                        className="text-sm cursor-pointer"
+                      >
+                        {theme.label}
+                      </label>
+                    </div>
+                  ))}
+                </div>
+                {selectedThemes.length > 0 && (
+                  <p className="text-xs text-gray-600 mt-1">
+                    {selectedThemes.length} selecionado(s)
+                  </p>
+                )}
+              </div>
+
               {/* Page Count */}
               <div className="space-y-2">
                 <Label htmlFor="pageCount">Número de Páginas</Label>
@@ -442,37 +582,75 @@ export default function UploadProduct() {
                 />
               </div>
 
-              {/* Cover Image Upload */}
+              {/* Cover Images Upload (Multiple) */}
               <div className="space-y-2">
-                <Label htmlFor="coverImage">Imagem de Capa *</Label>
+                <Label htmlFor="coverImage">Imagens do Produto * (até 5)</Label>
+                
+                {/* Image Gallery */}
+                {coverFiles.length > 0 && (
+                  <div className="grid grid-cols-5 gap-2 mb-4">
+                    {coverFiles.map((file, index) => (
+                      <div key={index} className="relative group">
+                        <img
+                          src={URL.createObjectURL(file)}
+                          alt={`Preview ${index + 1}`}
+                          className={`w-full h-24 object-cover rounded border-2 ${
+                            index === mainImageIndex ? 'border-blue-500' : 'border-gray-300'
+                          }`}
+                        />
+                        {index === mainImageIndex && (
+                          <div className="absolute top-1 left-1 bg-blue-500 text-white text-xs px-2 py-0.5 rounded">
+                            Principal
+                          </div>
+                        )}
+                        <div className="absolute top-1 right-1 flex gap-1">
+                          {index !== mainImageIndex && (
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="secondary"
+                              className="h-6 w-6 p-0"
+                              onClick={() => setMainImageIndex(index)}
+                              title="Definir como principal"
+                            >
+                              <ImageIcon className="w-3 h-3" />
+                            </Button>
+                          )}
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="destructive"
+                            className="h-6 w-6 p-0"
+                            onClick={() => {
+                              const newFiles = coverFiles.filter((_, i) => i !== index);
+                              setCoverFiles(newFiles);
+                              if (mainImageIndex === index) setMainImageIndex(0);
+                              else if (mainImageIndex > index) setMainImageIndex(mainImageIndex - 1);
+                            }}
+                          >
+                            <X className="w-3 h-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                
                 <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-green-500 transition-colors">
                   <input
                     id="coverImage"
                     type="file"
                     accept="image/*"
+                    multiple
                     onChange={(e) => handleFileChange(e, 'cover')}
                     className="hidden"
-                    disabled={uploading}
+                    disabled={uploading || coverFiles.length >= 5}
                   />
                   <label htmlFor="coverImage" className="cursor-pointer">
-                    {coverFile ? (
-                      <div className="flex items-center justify-center gap-3">
-                        <ImageIcon className="w-8 h-8 text-green-600" />
-                        <div className="text-left">
-                          <p className="font-medium">{coverFile.name}</p>
-                          <p className="text-sm text-gray-500">{formatFileSize(coverFile.size)}</p>
-                        </div>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setCoverFile(null);
-                          }}
-                        >
-                          <X className="w-4 h-4" />
-                        </Button>
+                    {coverFiles.length >= 5 ? (
+                      <div>
+                        <ImageIcon className="w-12 h-12 mx-auto text-gray-400 mb-2" />
+                        <p className="text-sm text-gray-600">Máximo de 5 imagens atingido</p>
                       </div>
                     ) : (
                       <div>
@@ -496,7 +674,7 @@ export default function UploadProduct() {
                   <input
                     id="productFile"
                     type="file"
-                    accept=".pdf,.doc,.docx,.ppt,.pptx"
+                    accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.jpg,.jpeg,.png"
                     onChange={(e) => handleFileChange(e, 'product')}
                     className="hidden"
                     disabled={uploading}
@@ -586,6 +764,82 @@ export default function UploadProduct() {
                     )}
                   </label>
                 </div>
+              </div>
+
+              {/* Tags */}
+              <div className="space-y-2">
+                <Label htmlFor="tags">Tags (Opcional)</Label>
+                <p className="text-sm text-gray-600 mb-2">
+                  Adicione palavras-chave para ajudar na busca (ex: alfabetização, jogos, atividades)
+                </p>
+                <div className="flex gap-2">
+                  <Input
+                    id="tags"
+                    value={tagInput}
+                    onChange={(e) => setTagInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (tagInput.trim() && tags.length < 10) {
+                          setTags([...tags, tagInput.trim()]);
+                          setTagInput('');
+                        } else if (tags.length >= 10) {
+                          toast.error('Máximo de 10 tags permitidas');
+                        }
+                      }
+                    }}
+                    placeholder="Digite uma tag e pressione Enter"
+                    disabled={uploading || tags.length >= 10}
+                  />
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      if (tagInput.trim() && tags.length < 10) {
+                        setTags([...tags, tagInput.trim()]);
+                        setTagInput('');
+                      } else if (tags.length >= 10) {
+                        toast.error('Máximo de 10 tags permitidas');
+                      }
+                    }}
+                    disabled={!tagInput.trim() || uploading || tags.length >= 10}
+                  >
+                    Adicionar
+                  </Button>
+                </div>
+                {tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {tags.map((tag, index) => (
+                      <div
+                        key={index}
+                        className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm flex items-center gap-2"
+                      >
+                        {tag}
+                        <button
+                          type="button"
+                          onClick={() => setTags(tags.filter((_, i) => i !== index))}
+                          className="hover:text-blue-900"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Answer Key Checkbox */}
+              <div className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  id="hasAnswerKey"
+                  checked={formData.hasAnswerKey}
+                  onChange={(e) => setFormData({ ...formData, hasAnswerKey: e.target.checked })}
+                  className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+                  disabled={uploading}
+                />
+                <Label htmlFor="hasAnswerKey" className="cursor-pointer">
+                  Este recurso inclui gabarito/respostas
+                </Label>
               </div>
 
               {/* Upload Progress */}

@@ -24,6 +24,7 @@ import FAQ from "./pages/FAQ";
 import About from "./pages/About";
 import UserProfile from "./pages/UserProfile";
 import BecomeASeller from "./pages/BecomeASeller";
+import SellerProfile from "./pages/SellerProfile";
 
 function Router() {
   return (
@@ -34,7 +35,7 @@ function Router() {
       <Route path="/sobre" component={About} />
       <Route path="/vender" component={BecomeASeller} />
       <Route path="/produto/:id" component={ProductDetail} />
-      <Route path="/loja/:slug" component={Storefront} />      <Route path={"/carrinho"} component={Cart} />
+      <Route path="/loja/:slug" component={SellerProfile} />      <Route path={"/carrinho"} component={Cart} />
       <Route path={"/notificacoes"} component={Notifications} />
       <Route path={"/favoritos"} component={Favorites} />
       <Route path="/perfil" component={UserProfile} />

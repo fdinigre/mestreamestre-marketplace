@@ -532,3 +532,66 @@
 - [x] Aplicar SiteHeader em BuyerDashboard.tsx
 - [x] Aplicar SiteHeader em UserProfile.tsx
 - [x] Remover headers duplicados dessas páginas
+
+
+## Redesign da Página de Produto (estilo TPT)
+
+### Database Schema
+- [x] Adicio- [x] Adicionar campo `tags` (TEXT) na tabela products
+- [x] Adicionar campo `coverImages` (JSON array) para múltiplas imagens (já existia)
+- [x] Adicionar campo `hasAnswerKey` (BOOLEAN) para indicar se tem gabarito
+- [x] Adicionar campo `mainImageIndex` (INT) para indicar imagem principal
+- [x] Criar tabela `follows` (userId, sellerId, createdAt)
+- [x] Adicionar campo `followerCount` na tabela userss
+
+### Upload de Produto
+- [x] Implementar upload de múltiplas imagens (até 5)
+- [x] Permitir selecionar imagem principal
+- [x] Adicionar campo de tags (input com chips)
+- [ ] Melhorar opções de formato de arquivo (formatos já suportados: PDF, DOC, DOCX, PPT, PPTX)
+- [x] Adicionar checkbox "Inclui Gabarito"
+- [ ] Contar páginas automaticamente do PDF ou permitir input manual (campo manual já existe)
+
+### Página de Produto
+NOTA: Layout = Topo (2 colunas: galeria+sidebar) → Descrição (largura completa) → Avaliações (largura completa)
+- [x] Implementar galeria vertical de imagens à esquerda
+- [x] Adicionar botão "Ver Amostra" abaixo da imagem principal
+- [x] Reorganizar sidebar direita com título destacado
+- [x] Adicionar seção de informações do vendedor (avatar, nome, seguir, seguidores)
+- [x] Implementar sistema de abas "Detalhes" e "O que está incluído"
+- [x] Formatar detalhes em tabela limpa
+- [x] Mostrar tags do produto
+- [x] Adicionar botão "Seguir" vendedor (UI pronta, backend pendente)
+
+### Sistema de Seguir
+- [ ] Criar endpoint para seguir/deixar de seguir vendedor
+- [ ] Mostrar contagem de seguidores
+- [ ] Atualizar contagem em tempo real
+
+- [x] Adicionar seção "Competências e Habilidades" na aba Detalhes da página de produto
+- [x] Exibir competências BNCC selecionadas entre Disciplina e Tags
+
+- [x] Trocar "Formato" por "Tipo de Recurso" na página de produto
+- [x] Adicionar seleção de Competências e Habilidades BNCC no formulário de criação
+
+- [x] Expandir formatos aceitos no upload de produto para incluir Excel, ZIP, RAR e imagens
+
+- [x] Corrigir exibição de informações do vendedor na página de produto
+- [x] Adicionar informações do vendedor nos cards de produto na homepage
+
+- [x] Criar página pública de perfil do vendedor (/loja/[slug])
+- [x] Exibir informações do vendedor (avatar, nome, bio, especialidades, seguidores)
+- [x] Listar todos os produtos do vendedor
+- [x] Adicionar estatísticas do vendedor (total de produtos, avaliação média)
+- [x] Tornar nome do vendedor clicável em todos os lugares
+
+- [x] Corrigir erro de SQL GROUP BY na query getPublishedProducts
+
+- [x] Adicionar avatar do vendedor ao lado do nome nos cards de produto
+
+- [x] Ajustar layout da página do vendedor: título da loja ao lado da imagem
+
+- [x] Corrigir tags <a> aninhadas na homepage (card de produto)
+
+- [ ] Criar repositório no GitHub
+- [ ] Fazer push do código atual para o GitHub

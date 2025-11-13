@@ -108,23 +108,34 @@ export async function getPublishedProducts(limit?: number) {
   const db = await getDb();
   if (!db) return [];
   
-  // Use raw SQL to include averageRating and reviewCount
-  const limitClause = limit ? `LIMIT ${limit}` : '';
-  const query = `
-    SELECT 
-      p.*,
-      COALESCE(AVG(r.rating), 0) as averageRating,
-      COUNT(r.id) as reviewCount
-    FROM products p
-    LEFT JOIN reviews r ON p.id = r.productId
-    WHERE p.status = 'published'
-    GROUP BY p.id
-    ORDER BY p.createdAt DESC
-    ${limitClause}
-  `;
+  // Get published products
+  let query = db
+    .select()
+    .from(products)
+    .where(eq(products.status, 'published'))
+    .orderBy(desc(products.createdAt));
   
-  const [rows] = await db.execute(sql.raw(query)) as any;
-  return rows as any[];
+  const productList = limit ? await query.limit(limit) : await query;
+  
+  // Fetch seller info for each product
+  const productsWithSellers = await Promise.all(
+    productList.map(async (product) => {
+      if (!product.sellerId) {
+        return { ...product, seller_name: null, seller_storeName: null, seller_profileImageUrl: null, seller_storefrontSlug: null };
+      }
+      
+      const seller = await getUserById(product.sellerId);
+      return {
+        ...product,
+        seller_name: seller?.name || null,
+        seller_storeName: seller?.storeName || null,
+        seller_profileImageUrl: seller?.profileImageUrl || null,
+        seller_storefrontSlug: seller?.storefrontSlug || null,
+      };
+    })
+  );
+  
+  return productsWithSellers;
 }
 
 export async function getProductById(id: number) {
@@ -134,11 +145,7 @@ export async function getProductById(id: number) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-export async function getProductsBySeller(sellerId: number) {
-  const db = await getDb();
-  if (!db) return [];
-  return await db.select().from(products).where(eq(products.sellerId, sellerId)).orderBy(desc(products.createdAt));
-}
+// getProductsBySeller moved below with ratings support
 
 export async function createProduct(product: InsertProduct) {
   const db = await getDb();
@@ -364,6 +371,33 @@ export async function getUserById(id: number) {
   if (!db) return null;
   const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
   return result.length > 0 ? result[0] : null;
+}
+
+export async function getUserBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(users).where(eq(users.storefrontSlug, slug)).limit(1);
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function getProductsBySeller(sellerId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const query = `
+    SELECT 
+      p.*,
+      COALESCE(AVG(r.rating), 0) as averageRating,
+      COUNT(r.id) as reviewCount
+    FROM products p
+    LEFT JOIN reviews r ON p.id = r.productId
+    WHERE p.sellerId = ${sellerId} AND p.status = 'published'
+    GROUP BY p.id
+    ORDER BY p.createdAt DESC
+  `;
+  
+  const rows = await db.execute(sql.raw(query));
+  return rows[0] as any[];
 }
 
 export async function updateUserAccountType(userId: number, accountType: "buyer" | "seller" | "both") {

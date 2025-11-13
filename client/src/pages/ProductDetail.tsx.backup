@@ -6,6 +6,7 @@ import { trpc } from "@/lib/trpc";
 import { ArrowLeft, BookOpen, ShoppingCart, User, Download, Plus, Heart, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { RESOURCE_TYPES, EDUCATION_LEVELS, SUBJECTS, SPECIFIC_GRADES } from "@shared/bncc-constants";
+import SiteHeader from "@/components/SiteHeader";
 import ReviewList from "@/components/ReviewList";
 import ReviewForm from "@/components/ReviewForm";
 import { Link, useParams } from "wouter";
@@ -146,29 +147,7 @@ export default function ProductDetail() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/">
-              <div className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer">
-                {APP_LOGO && <img src={APP_LOGO} alt={APP_TITLE} className="h-10 w-10 object-contain" />}
-                <h1 className="text-2xl font-bold text-blue-900">{APP_TITLE}</h1>
-              </div>
-            </Link>
-            
-            <nav className="flex items-center gap-4">
-              {isAuthenticated && user ? (
-                <span className="text-sm text-gray-600">Olá, {user.name || "Professor(a)"}</span>
-              ) : (
-                <a href={getLoginUrl()}>
-                  <Button size="sm">Entrar</Button>
-                </a>
-              )}
-            </nav>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="container mx-auto px-4 py-8">
         <Link href="/">
@@ -288,81 +267,7 @@ export default function ProductDetail() {
                   <p className="text-gray-700 whitespace-pre-wrap">{product.description}</p>
                 </div>
 
-                {/* Categories and Details */}
-                <div className="bg-gray-50 rounded-lg p-6 mb-6">
-                  <h2 className="text-xl font-semibold mb-4">Detalhes do Recurso</h2>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    {product.educationLevel && (
-                      <div>
-                        <span className="font-semibold text-gray-700">Nível de Ensino:</span>
-                        <div className="mt-1">
-                          {product.educationLevel.split(',').map((level: string) => (
-                            <span key={level} className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
-                              {formatEducationLevel(level.trim())}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    
-                    {product.specificGrade && (
-                      <div>
-                        <span className="font-semibold text-gray-700">Ano/Série:</span>
-                        <div className="mt-1">
-                          {product.specificGrade.split(',').map((grade: string) => (
-                            <span key={grade} className="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
-                              {formatGrade(grade.trim())}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    
-                    {product.subject && (
-                      <div>
-                        <span className="font-semibold text-gray-700">Disciplina:</span>
-                        <div className="mt-1">
-                          {product.subject.split(',').map((subj: string) => (
-                            <span key={subj} className="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
-                              {formatSubject(subj.trim())}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    
-                    {product.resourceType && (
-                      <div>
-                        <span className="font-semibold text-gray-700">Tipo de Recurso:</span>
-                        <div className="mt-1">
-                          <span className="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">
-                            {formatResourceType(product.resourceType)}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                    
-                    {product.pageCount && (
-                      <div>
-                        <span className="font-semibold text-gray-700">Número de Páginas:</span>
-                        <p className="mt-1 text-gray-600">{product.pageCount}</p>
-                      </div>
-                    )}
-                    
-                    {product.fileType && (
-                      <div>
-                        <span className="font-semibold text-gray-700">Formato:</span>
-                        <div className="mt-1">
-                          {product.fileType.split(',').map((type: string) => (
-                            <span key={type} className="inline-block bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm mr-2 mb-2">
-                              {formatFileType(type.trim())}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
+                {/* Details moved to sidebar */}
 
                 {/* Preview Download */}
                 {product.previewFileUrl && (
@@ -401,6 +306,77 @@ export default function ProductDetail() {
           <div className="lg:col-span-1">
             <Card className="sticky top-24">
               <CardContent className="p-6">
+                {/* Product Details */}
+                <div className="mb-6 pb-6 border-b">
+                  <h3 className="text-lg font-semibold mb-4">Detalhes do Recurso</h3>
+                  <div className="space-y-3 text-sm">
+                    {product.educationLevel && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Nível:</span>
+                        <div className="mt-1">
+                          {product.educationLevel.split(',').map((level: string) => (
+                            <span key={level} className="inline-block bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-xs mr-1 mb-1">
+                              {formatEducationLevel(level.trim())}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {product.specificGrade && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Ano/Série:</span>
+                        <div className="mt-1">
+                          {product.specificGrade.split(',').map((grade: string) => (
+                            <span key={grade} className="inline-block bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs mr-1 mb-1">
+                              {formatGrade(grade.trim())}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {product.subject && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Disciplina:</span>
+                        <div className="mt-1">
+                          {product.subject.split(',').map((subj: string) => (
+                            <span key={subj} className="inline-block bg-purple-100 text-purple-800 px-2 py-0.5 rounded text-xs mr-1 mb-1">
+                              {formatSubject(subj.trim())}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {product.resourceType && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Tipo:</span>
+                        <div className="mt-1">
+                          <span className="inline-block bg-orange-100 text-orange-800 px-2 py-0.5 rounded text-xs">
+                            {formatResourceType(product.resourceType)}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    {product.pageCount && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Páginas:</span>
+                        <span className="ml-2 text-gray-600">{product.pageCount}</span>
+                      </div>
+                    )}
+                    {product.fileType && (
+                      <div>
+                        <span className="font-semibold text-gray-700">Formato:</span>
+                        <div className="mt-1">
+                          {product.fileType.split(',').map((type: string) => (
+                            <span key={type} className="inline-block bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded text-xs mr-1 mb-1">
+                              {formatFileType(type.trim())}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
                 <div className="text-4xl font-bold text-blue-600 mb-6">
                   {product.price === 0 ? (
                     <span className="text-green-600">Grátis</span>

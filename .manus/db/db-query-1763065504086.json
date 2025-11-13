@@ -1,0 +1,34 @@
+{
+  "query": "SELECT p.id, p.title, ANY_VALUE(u.id) as seller_id, ANY_VALUE(u.name) as seller_name, ANY_VALUE(u.storeName) as seller_storeName, ANY_VALUE(u.storefrontSlug) as seller_storefrontSlug FROM products p LEFT JOIN users u ON p.sellerId = u.id WHERE p.status = 'published' GROUP BY p.id LIMIT 3",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user zyzgDtJyDSjSLoM.root --database PnY4RUifHJKkFi7skRC8kF --execute SELECT p.id, p.title, ANY_VALUE(u.id) as seller_id, ANY_VALUE(u.name) as seller_name, ANY_VALUE(u.storeName) as seller_storeName, ANY_VALUE(u.storefrontSlug) as seller_storefrontSlug FROM products p LEFT JOIN users u ON p.sellerId = u.id WHERE p.status = 'published' GROUP BY p.id LIMIT 3",
+  "rows": [
+    {
+      "id": "1",
+      "title": "Atividades de Alfabetização - Família Silábica",
+      "seller_id": "NULL",
+      "seller_name": "NULL",
+      "seller_storeName": "NULL",
+      "seller_storefrontSlug": "NULL"
+    },
+    {
+      "id": "2",
+      "title": "Plano de Aula - Interpretação de Texto",
+      "seller_id": "NULL",
+      "seller_name": "NULL",
+      "seller_storeName": "NULL",
+      "seller_storefrontSlug": "NULL"
+    },
+    {
+      "id": "3",
+      "title": "Jogo Educativo - Bingo das Sílabas",
+      "seller_id": "NULL",
+      "seller_name": "NULL",
+      "seller_storeName": "NULL",
+      "seller_storefrontSlug": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tseller_id\tseller_name\tseller_storeName\tseller_storefrontSlug\n1\tAtividades de Alfabetização - Família Silábica\tNULL\tNULL\tNULL\tNULL\n2\tPlano de Aula - Interpretação de Texto\tNULL\tNULL\tNULL\tNULL\n3\tJogo Educativo - Bingo das Sílabas\tNULL\tNULL\tNULL\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 1543
+}

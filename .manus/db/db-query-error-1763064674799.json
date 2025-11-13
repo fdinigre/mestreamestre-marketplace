@@ -1,0 +1,8 @@
+{
+  "query": "\nINSERT INTO users (openId, name, email, role, accountType, storeName, storefrontSlug, bio, specialties, followerCount, profileImageUrl, createdAt, updatedAt, lastSignedIn)\nVALUES (\n  'example_seller_001',\n  'Maria Silva',\n  'maria.silva@example.com',\n  'user',\n  'seller',\n  'Recursos da Professora Maria',\n  'prof-maria-silva',\n  'Professora de Educação Infantil e Anos Iniciais com mais de 15 anos de experiência. Especializada em alfabetização e letramento.',\n  'Alfabetização, Letramento, Educação Infantil, Matemática Lúdica',\n  127,\n  NULL,\n  NOW(),\n  NOW(),\n  NOW()\n)\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user zyzgDtJyDSjSLoM.root --database PnY4RUifHJKkFi7skRC8kF --execute \nINSERT INTO users (openId, name, email, role, accountType, storeName, storefrontSlug, bio, specialties, followerCount, profileImageUrl, createdAt, updatedAt, lastSignedIn)\nVALUES (\n  'example_seller_001',\n  'Maria Silva',\n  'maria.silva@example.com',\n  'user',\n  'seller',\n  'Recursos da Professora Maria',\n  'prof-maria-silva',\n  'Professora de Educação Infantil e Anos Iniciais com mais de 15 anos de experiência. Especializada em alfabetização e letramento.',\n  'Alfabetização, Letramento, Educação Infantil, Matemática Lúdica',\n  127,\n  NULL,\n  NOW(),\n  NOW(),\n  NOW()\n)\n",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1062 (23000) at line 2: Duplicate entry '?' for key 'users.users_storefrontSlug_unique'"
+  ]
+}

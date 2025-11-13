@@ -141,6 +141,10 @@ export const appRouter = router({
     getById: publicProcedure
       .input(z.object({ id: z.number() }))
       .query(({ input }) => db.getUserById(input.id)),
+    
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(({ input }) => db.getUserBySlug(input.slug)),
   }),
 
   purchases: router({

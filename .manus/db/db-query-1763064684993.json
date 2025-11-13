@@ -1,0 +1,82 @@
+{
+  "query": "SELECT id, name, email, storeName, storefrontSlug, accountType FROM users LIMIT 10",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user zyzgDtJyDSjSLoM.root --database PnY4RUifHJKkFi7skRC8kF --execute SELECT id, name, email, storeName, storefrontSlug, accountType FROM users LIMIT 10",
+  "rows": [
+    {
+      "id": "1",
+      "name": "Fernanda Dinigre",
+      "email": "fdinigre@gmail.com",
+      "storeName": "NULL",
+      "storefrontSlug": "NULL",
+      "accountType": "both"
+    },
+    {
+      "id": "180001",
+      "name": "Professora Maria Silva",
+      "email": "maria.silva@email.com",
+      "storeName": "Materiais da Profa Maria",
+      "storefrontSlug": "NULL",
+      "accountType": "seller"
+    },
+    {
+      "id": "180002",
+      "name": "Professora Ana Costa",
+      "email": "ana.costa@email.com",
+      "storeName": "Ciências para Todos",
+      "storefrontSlug": "NULL",
+      "accountType": "seller"
+    },
+    {
+      "id": "180003",
+      "name": "Professor João Santos",
+      "email": "joao.santos@email.com",
+      "storeName": "Matemática Divertida",
+      "storefrontSlug": "NULL",
+      "accountType": "seller"
+    },
+    {
+      "id": "180004",
+      "name": "Carla Oliveira",
+      "email": "carla.oliveira@email.com",
+      "storeName": "NULL",
+      "storefrontSlug": "NULL",
+      "accountType": "buyer"
+    },
+    {
+      "id": "180005",
+      "name": "Pedro Almeida",
+      "email": "pedro.almeida@email.com",
+      "storeName": "NULL",
+      "storefrontSlug": "NULL",
+      "accountType": "buyer"
+    },
+    {
+      "id": "180006",
+      "name": "Juliana Ferreira",
+      "email": "juliana.ferreira@email.com",
+      "storeName": "NULL",
+      "storefrontSlug": "NULL",
+      "accountType": "buyer"
+    },
+    {
+      "id": "540001",
+      "name": "Maria Silva",
+      "email": "maria.silva@teste.com",
+      "storeName": "Loja da Professora Maria",
+      "storefrontSlug": "prof-maria-silva",
+      "accountType": "seller"
+    },
+    {
+      "id": "1530001",
+      "name": "ludmilla_kennedy",
+      "email": "ludmilla_kennedy@hotmail.com",
+      "storeName": "NULL",
+      "storefrontSlug": "NULL",
+      "accountType": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\temail\tstoreName\tstorefrontSlug\taccountType\n1\tFernanda Dinigre\tfdinigre@gmail.com\tNULL\tNULL\tboth\n180001\tProfessora Maria Silva\tmaria.silva@email.com\tMateriais da Profa Maria\tNULL\tseller\n180002\tProfessora Ana Costa\tana.costa@email.com\tCiências para Todos\tNULL\tseller\n180003\tProfessor João Santos\tjoao.santos@email.com\tMatemática Divertida\tNULL\tseller\n180004\tCarla Oliveira\tcarla.oliveira@email.com\tNULL\tNULL\tbuyer\n180005\tPedro Almeida\tpedro.almeida@email.com\tNULL\tNULL\tbuyer\n180006\tJuliana Ferreira\tjuliana.ferreira@email.com\tNULL\tNULL\tbuyer\n540001\tMaria Silva\tmaria.silva@teste.com\tLoja da Professora Maria\tprof-maria-silva\tseller\n1530001\tludmilla_kennedy\tludmilla_kennedy@hotmail.com\tNULL\tNULL\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 1508
+}

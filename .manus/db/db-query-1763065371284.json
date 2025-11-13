@@ -1,0 +1,45 @@
+{
+  "query": "SELECT p.id, p.title, p.sellerId, u.name as seller_name, u.storeName FROM products p LEFT JOIN users u ON p.sellerId = u.id WHERE p.status = 'published' LIMIT 5",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user zyzgDtJyDSjSLoM.root --database PnY4RUifHJKkFi7skRC8kF --execute SELECT p.id, p.title, p.sellerId, u.name as seller_name, u.storeName FROM products p LEFT JOIN users u ON p.sellerId = u.id WHERE p.status = 'published' LIMIT 5",
+  "rows": [
+    {
+      "id": "1",
+      "title": "Atividades de Alfabetização - Família Silábica",
+      "sellerId": "2",
+      "seller_name": "NULL",
+      "storeName": "NULL"
+    },
+    {
+      "id": "2",
+      "title": "Plano de Aula - Interpretação de Texto",
+      "sellerId": "2",
+      "seller_name": "NULL",
+      "storeName": "NULL"
+    },
+    {
+      "id": "3",
+      "title": "Jogo Educativo - Bingo das Sílabas",
+      "sellerId": "2",
+      "seller_name": "NULL",
+      "storeName": "NULL"
+    },
+    {
+      "id": "4",
+      "title": "Caderno de Caligrafia - Letra Cursiva",
+      "sellerId": "2",
+      "seller_name": "NULL",
+      "storeName": "NULL"
+    },
+    {
+      "id": "5",
+      "title": "Avaliação Diagnóstica - Matemática 4º Ano",
+      "sellerId": "2",
+      "seller_name": "NULL",
+      "storeName": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tsellerId\tseller_name\tstoreName\n1\tAtividades de Alfabetização - Família Silábica\t2\tNULL\tNULL\n2\tPlano de Aula - Interpretação de Texto\t2\tNULL\tNULL\n3\tJogo Educativo - Bingo das Sílabas\t2\tNULL\tNULL\n4\tCaderno de Caligrafia - Letra Cursiva\t2\tNULL\tNULL\n5\tAvaliação Diagnóstica - Matemática 4º Ano\t2\tNULL\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 1495
+}

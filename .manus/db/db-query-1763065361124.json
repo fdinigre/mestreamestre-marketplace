@@ -1,0 +1,40 @@
+{
+  "query": "SELECT id, title, sellerId, status FROM products LIMIT 10",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user zyzgDtJyDSjSLoM.root --database PnY4RUifHJKkFi7skRC8kF --execute SELECT id, title, sellerId, status FROM products LIMIT 10",
+  "rows": [
+    {
+      "id": "1",
+      "title": "Atividades de Alfabetização - Família Silábica",
+      "sellerId": "2",
+      "status": "published"
+    },
+    {
+      "id": "2",
+      "title": "Plano de Aula - Interpretação de Texto",
+      "sellerId": "2",
+      "status": "published"
+    },
+    {
+      "id": "3",
+      "title": "Jogo Educativo - Bingo das Sílabas",
+      "sellerId": "2",
+      "status": "published"
+    },
+    {
+      "id": "4",
+      "title": "Caderno de Caligrafia - Letra Cursiva",
+      "sellerId": "2",
+      "status": "published"
+    },
+    {
+      "id": "5",
+      "title": "Avaliação Diagnóstica - Matemática 4º Ano",
+      "sellerId": "2",
+      "status": "published"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tsellerId\tstatus\n1\tAtividades de Alfabetização - Família Silábica\t2\tpublished\n2\tPlano de Aula - Interpretação de Texto\t2\tpublished\n3\tJogo Educativo - Bingo das Sílabas\t2\tpublished\n4\tCaderno de Caligrafia - Letra Cursiva\t2\tpublished\n5\tAvaliação Diagnóstica - Matemática 4º Ano\t2\tpublished\n",
+  "stderr": "",
+  "execution_time_ms": 1569
+}

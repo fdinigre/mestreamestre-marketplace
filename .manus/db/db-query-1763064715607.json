@@ -1,0 +1,9 @@
+{
+  "query": "\nUPDATE users \nSET \n  accountType = 'both',\n  storeName = 'Recursos da Fernanda',\n  storefrontSlug = 'prof-fernanda',\n  bio = 'Professora de Educação Infantil e Anos Iniciais com mais de 15 anos de experiência. Especializada em alfabetização e letramento.',\n  specialties = 'Alfabetização, Letramento, Educação Infantil, Matemática Lúdica',\n  followerCount = 127\nWHERE id = 1\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user zyzgDtJyDSjSLoM.root --database PnY4RUifHJKkFi7skRC8kF --execute \nUPDATE users \nSET \n  accountType = 'both',\n  storeName = 'Recursos da Fernanda',\n  storefrontSlug = 'prof-fernanda',\n  bio = 'Professora de Educação Infantil e Anos Iniciais com mais de 15 anos de experiência. Especializada em alfabetização e letramento.',\n  specialties = 'Alfabetização, Letramento, Educação Infantil, Matemática Lúdica',\n  followerCount = 127\nWHERE id = 1\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1553
+}

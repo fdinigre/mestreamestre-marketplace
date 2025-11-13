@@ -20,6 +20,7 @@ export const users = mysqlTable("users", {
   accountType: mysqlEnum("accountType", ["buyer", "seller", "both"]),
   // Seller profile fields
   profileImageUrl: varchar("profileImageUrl", { length: 500 }),
+  followerCount: int("followerCount").default(0).notNull(),
   bio: text("bio"),
   specialties: text("specialties"), // JSON array of specialties
   storeName: varchar("storeName", { length: 200 }),
@@ -93,6 +94,11 @@ export const products = mysqlTable("products", {
   previewFileSize: int("previewFileSize"),
   
   previewUrls: text("previewUrls"),
+  
+  // Additional product metadata
+  tags: text("tags"), // JSON array of tags
+  hasAnswerKey: int("hasAnswerKey").default(0), // 0 = no, 1 = yes
+  mainImageIndex: int("mainImageIndex").default(0), // Index of main image in coverImages array
   
   status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
   moderationStatus: mysqlEnum("moderationStatus", ["pending", "approved", "rejected"]).notNull().default("pending"),
@@ -260,3 +266,14 @@ export const savedSearches = mysqlTable("saved_searches", {
 
 export type SavedSearch = typeof savedSearches.$inferSelect;
 export type InsertSavedSearch = typeof savedSearches.$inferInsert;
+
+// Follows - users following sellers
+export const follows = mysqlTable("follows", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(), // follower
+  sellerId: int("sellerId").notNull(), // seller being followed
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Follow = typeof follows.$inferSelect;
+export type InsertFollow = typeof follows.$inferInsert;

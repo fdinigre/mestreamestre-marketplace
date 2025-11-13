@@ -79,6 +79,11 @@ export default function Home() {
     enabled: isAuthenticated,
   });
   const { data: products, isLoading: isLoadingProducts } = trpc.products.list.useQuery({ limit: 12 });
+  
+  // Debug: log products data
+  if (products && products.length > 0) {
+    console.log('Products data:', products[0]);
+  }
   const { data: categories } = trpc.categories.list.useQuery();
 
   return (
@@ -311,8 +316,7 @@ export default function Home() {
                           />
                         </button>
 
-                        <Link href={`/produto/${product.id}`}>
-                          <CardContent className="p-0">
+                          <CardContent className="p-0 cursor-pointer" onClick={() => window.location.href = `/produto/${product.id}`}>
                             {/* Product Image */}
                             <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center overflow-hidden">
                               {product.coverImageUrl ? (
@@ -334,6 +338,31 @@ export default function Home() {
                               <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                                 {product.description}
                               </p>
+                              
+                              {/* Seller Info */}
+                              {(product.seller_name || product.seller_storeName) && product.seller_storefrontSlug && (
+                                <Link href={`/loja/${product.seller_storefrontSlug}`}>
+                                  <div 
+                                    className="flex items-center gap-2 mb-2 hover:text-blue-600 transition-colors cursor-pointer"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    {product.seller_profileImageUrl ? (
+                                      <img 
+                                        src={product.seller_profileImageUrl} 
+                                        alt={product.seller_storeName || product.seller_name || ''}
+                                        className="w-5 h-5 rounded-full object-cover"
+                                      />
+                                    ) : (
+                                      <div className="w-5 h-5 rounded-full bg-gray-200 flex items-center justify-center">
+                                        <User className="w-3 h-3 text-gray-500" />
+                                      </div>
+                                    )}
+                                    <p className="text-xs text-gray-600">
+                                      Por: {product.seller_storeName || product.seller_name}
+                                    </p>
+                                  </div>
+                                </Link>
+                              )}
 
                               {/* Star Rating */}
                               <div className="flex items-center gap-1 mb-3">
@@ -386,7 +415,6 @@ export default function Home() {
                               )}
                             </div>
                           </CardContent>
-                        </Link>
                       </Card>
                     </div>
                   ))}
@@ -529,6 +557,26 @@ export default function Home() {
                       <p className="text-sm text-gray-600 line-clamp-2 mt-2">
                         {product.description}
                       </p>
+                      {(product.seller_name || product.seller_storeName) && product.seller_storefrontSlug && (
+                        <Link href={`/loja/${product.seller_storefrontSlug}`}>
+                          <div className="flex items-center gap-2 mt-2 hover:text-blue-600 transition-colors cursor-pointer">
+                            {product.seller_profileImageUrl ? (
+                              <img 
+                                src={product.seller_profileImageUrl} 
+                                alt={product.seller_storeName || product.seller_name || ''}
+                                className="w-5 h-5 rounded-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-5 h-5 rounded-full bg-gray-200 flex items-center justify-center">
+                                <User className="w-3 h-3 text-gray-500" />
+                              </div>
+                            )}
+                            <p className="text-xs text-gray-600">
+                              Por: {product.seller_storeName || product.seller_name}
+                            </p>
+                          </div>
+                        </Link>
+                      )}
                     </CardHeader>
                     
                     <CardFooter className="flex items-center justify-between pt-0 cursor-pointer">
