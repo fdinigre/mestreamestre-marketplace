@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import SiteHeader from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,7 +29,7 @@ export default function Search() {
   const [selectedEducationLevels, setSelectedEducationLevels] = useState<string[]>([]);
   const [selectedGrades, setSelectedGrades] = useState<string[]>([]);
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
-  const [resourceType, setResourceType] = useState<string>("all");
+  const [selectedResourceTypes, setSelectedResourceTypes] = useState<string[]>([]);
   const [minPrice, setMinPrice] = useState<string>("");
   const [maxPrice, setMaxPrice] = useState<string>("");
   const [selectedCompetencies, setSelectedCompetencies] = useState<string[]>([]);
@@ -92,7 +93,7 @@ export default function Search() {
     educationLevel: selectedEducationLevels.length > 0 ? selectedEducationLevels[0] : undefined,
     specificGrade: selectedGrades.length > 0 ? selectedGrades[0] : undefined,
     subject: selectedSubjects.length > 0 ? selectedSubjects[0] : undefined,
-    resourceType: resourceType !== "all" ? resourceType : undefined,
+    resourceType: selectedResourceTypes.length > 0 ? selectedResourceTypes[0] : undefined,
     minPrice: minPrice ? parseFloat(minPrice) : undefined,
     maxPrice: maxPrice ? parseFloat(maxPrice) : undefined,
     bnccCompetencies: selectedCompetencies.length > 0 ? selectedCompetencies : undefined,
@@ -128,7 +129,7 @@ export default function Search() {
     setSelectedEducationLevels([]);
     setSelectedGrades([]);
     setSelectedSubjects([]);
-    setResourceType("all");
+    setSelectedResourceTypes([]);
     setMinPrice("");
     setMaxPrice("");
     setMinRating("");
@@ -143,7 +144,7 @@ export default function Search() {
     ...selectedEducationLevels,
     ...selectedGrades,
     ...selectedSubjects,
-    resourceType !== "all" ? resourceType : null,
+    ...selectedResourceTypes,
     minPrice,
     maxPrice,
     minRating,
@@ -155,24 +156,7 @@ export default function Search() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
-      {/* Header */}
-      <header className="bg-white border-b sticky top-0 z-50 shadow-sm">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/">
-              <h1 className="text-2xl font-bold text-green-700 cursor-pointer">Professores Marketplace</h1>
-            </Link>
-            <nav className="flex gap-4">
-              <Link href="/">
-                <Button variant="ghost">Início</Button>
-              </Link>
-              <Link href="/perfil">
-                <Button variant="outline">Minha Conta</Button>
-              </Link>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
@@ -316,22 +300,37 @@ export default function Search() {
                   )}
                 </div>
 
-                {/* Resource Type */}
+                {/* Resource Types - Multi-select */}
                 <div>
-                  <Label>Tipo de Recurso</Label>
-                  <Select value={resourceType} onValueChange={setResourceType}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Selecione..." />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Todos</SelectItem>
-                      {RESOURCE_TYPES.map(type => (
-                        <SelectItem key={type.value} value={type.value}>
+                  <Label>Tipos de Recurso</Label>
+                  <div className="border rounded-lg p-3 grid grid-cols-1 gap-2 max-h-64 overflow-y-auto">
+                    {RESOURCE_TYPES.map(type => (
+                      <div key={type.value} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`filter-resource-${type.value}`}
+                          checked={selectedResourceTypes.includes(type.value)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedResourceTypes([...selectedResourceTypes, type.value]);
+                            } else {
+                              setSelectedResourceTypes(selectedResourceTypes.filter(t => t !== type.value));
+                            }
+                          }}
+                        />
+                        <label
+                          htmlFor={`filter-resource-${type.value}`}
+                          className="text-sm cursor-pointer"
+                        >
                           {type.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                        </label>
+                      </div>
+                    ))}
+                  </div>
+                  {selectedResourceTypes.length > 0 && (
+                    <p className="text-xs text-gray-600 mt-1">
+                      {selectedResourceTypes.length} selecionado(s)
+                    </p>
+                  )}
                 </div>
 
                 {/* Price Range */}
@@ -512,7 +511,7 @@ export default function Search() {
                             setSelectedEducationLevels(filters.selectedEducationLevels || []);
                             setSelectedGrades(filters.selectedGrades || []);
                             setSelectedSubjects(filters.selectedSubjects || []);
-                            setResourceType(filters.resourceType || '');
+                            setSelectedResourceTypes(filters.resourceType ? [filters.resourceType] : []);
                             setMinPrice(filters.minPrice?.toString() || '');
                             setMaxPrice(filters.maxPrice?.toString() || '');
                             setSelectedCompetencies(filters.bnccCompetencies || []);
@@ -601,7 +600,7 @@ export default function Search() {
                             selectedEducationLevels,
                             selectedGrades,
                             selectedSubjects,
-                            resourceType,
+                            resourceType: selectedResourceTypes.length > 0 ? selectedResourceTypes[0] : undefined,
                             minPrice: minPrice ? parseFloat(minPrice) : undefined,
                             maxPrice: maxPrice ? parseFloat(maxPrice) : undefined,
                             bnccCompetencies: selectedCompetencies,

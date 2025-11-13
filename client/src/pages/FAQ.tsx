@@ -11,8 +11,8 @@ interface FAQItem {
 
 const faqData: FAQItem[] = [
   {
-    question: "O que é o Professores Marketplace?",
-    answer: "O Professores Marketplace é uma comunidade de educadores brasileiros que se unem para compartilhar seus trabalhos, insights e inspirações. Somos o primeiro mercado aberto onde professores compartilham, vendem e compram recursos educacionais originais alinhados à BNCC em diversos formatos digitais para download.",
+    question: "O que é o Mestre a Mestre?",
+    answer: "O Mestre a Mestre é uma comunidade de educadores brasileiros que se unem para compartilhar seus trabalhos, insights e inspirações. Somos o primeiro mercado aberto onde professores compartilham, vendem e compram recursos educacionais originais alinhados à BNCC em diversos formatos digitais para download.",
     color: "border-yellow-400 bg-yellow-50"
   },
   {
@@ -26,7 +26,7 @@ const faqData: FAQItem[] = [
     color: "border-blue-400 bg-blue-50"
   },
   {
-    question: "Quanto custa para se cadastrar no Professores Marketplace?",
+    question: "Quanto custa para se cadastrar no Mestre a Mestre?",
     answer: "O cadastro é 100% gratuito! Não cobramos nenhuma taxa de inscrição ou mensalidade. Vendedores pagam apenas uma pequena comissão sobre cada venda realizada, que é configurada pelo administrador do marketplace. Compradores não pagam nenhuma taxa adicional além do preço do produto.",
     color: "border-pink-400 bg-pink-50"
   },
@@ -36,7 +36,7 @@ const faqData: FAQItem[] = [
     color: "border-teal-400 bg-teal-50"
   },
   {
-    question: "Preciso ser professor para usar o Professores Marketplace?",
+    question: "Preciso ser professor para usar o Mestre a Mestre?",
     answer: "Não necessariamente! Embora nossa plataforma seja focada em educadores, qualquer pessoa interessada em recursos educacionais pode se cadastrar e comprar materiais. Pais, tutores, coordenadores pedagógicos e estudantes de pedagogia são muito bem-vindos!",
     color: "border-orange-400 bg-orange-50"
   },
@@ -152,11 +152,11 @@ export default function FAQ() {
               Entre em contato com nossa equipe de suporte e teremos prazer em ajudá-lo.
             </p>
             <a
-              href="mailto:suporte@professoresmarketplace.com.br"
+              href="mailto:suporte@mestreamestre.com.br"
               className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium"
             >
               <Mail className="w-5 h-5" />
-              suporte@professoresmarketplace.com.br
+              suporte@mestreamestre.com.br
             </a>
           </div>
         </div>

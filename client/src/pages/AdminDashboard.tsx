@@ -343,7 +343,7 @@ export default function AdminDashboard() {
               <Card>
                 <CardHeader>
                   <CardTitle>Produtos Mais Vendidos</CardTitle>
-                  <CardDescription>Top 10 produtos do marketplace</CardDescription>
+                  <CardDescription>Top 10 produtos da plataforma</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -401,12 +401,12 @@ export default function AdminDashboard() {
           <TabsContent value="settings">
             <Card>
               <CardHeader>
-                <CardTitle>Configurações do Marketplace</CardTitle>
+                <CardTitle>Configurações da Plataforma</CardTitle>
                 <CardDescription>Gerenciar configurações globais</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <Label>Comissão do Marketplace</Label>
+                  <Label>Comissão da Plataforma</Label>
                   <p className="text-sm text-gray-600 mb-2">
                     Atual: {commission?.percentage || 10}%
                   </p>

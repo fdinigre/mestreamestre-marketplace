@@ -1,4 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
+import SiteHeader from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -50,23 +51,8 @@ export default function UserProfile() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/">
-              <a className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                <img src={APP_LOGO} alt={APP_TITLE} className="h-8 w-8" />
-                <span className="text-xl font-bold text-gray-900">{APP_TITLE}</span>
-              </a>
-            </Link>
-            <Link href="/">
-              <Button variant="outline">Voltar ao Início</Button>
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-gray-50">
+      <SiteHeader />
 
       <div className="container mx-auto px-4 py-8">
         {/* Profile Header */}

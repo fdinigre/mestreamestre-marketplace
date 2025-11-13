@@ -103,7 +103,7 @@ export default function SellerSettings() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <Link href="/">
-              <h1 className="text-2xl font-bold text-green-700 cursor-pointer">Professores Marketplace</h1>
+              <h1 className="text-2xl font-bold text-green-700 cursor-pointer">Mestre a Mestre</h1>
             </Link>
             <nav className="flex gap-4">
               <Link href="/vendedor/dashboard">

@@ -46,7 +46,7 @@ export default function AccountSetup() {
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex items-center justify-center p-4">
       <div className="max-w-4xl w-full">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Bem-vindo ao Professores Marketplace!</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Bem-vindo ao Mestre a Mestre!</h1>
           <p className="text-gray-600">Escolha como você deseja usar a plataforma</p>
         </div>
 

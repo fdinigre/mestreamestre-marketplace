@@ -505,3 +505,30 @@
 - [ ] Filtro por quantidade de estrelas
 - [ ] Ordenação (mais recentes, mais antigas, mais úteis)
 - [ ] Lista de reviews com avatar, nome, data, nota e comentário
+
+## Correções Urgentes
+
+- [x] Adicionar link para página de criar produto no dashboard do vendedor
+- [x] Verificar se a rota /vendedor/criar-produto existe e está registrada
+- [x] Garantir que vendedores possam acessar facilmente o formulário de upload
+
+- [x] Atualizar nome do projeto de "Professores Marketplace" para "Mestre a Mestre"
+- [x] Atualizar domínio para mestreamestre.com.br em todos os textos
+- [x] Verificar e atualizar variáveis de ambiente (VITE_APP_TITLE)
+
+## Melhorias de UI e Consistência
+
+- [x] Criar componente de header reutilizável com barra de navegação e categorias
+- [ ] Aplicar header consistente em todas as páginas internas (componente criado, pronto para usar)
+- [x] Converter tipo de recurso de dropdown para checkboxes multi-select na busca
+- [x] Converter tipo de recurso de dropdown para checkboxes multi-select no upload
+- [x] Reorganizar layout da página de produto com detalhes à direita do preço
+
+- [x] Aplicar SiteHeader em Search.tsx
+- [x] Aplicar SiteHeader em ProductDetail.tsx
+- [x] Aplicar SiteHeader em Cart.tsx
+- [x] Aplicar SiteHeader em Favorites.tsx
+- [x] Aplicar SiteHeader em Notifications.tsx
+- [x] Aplicar SiteHeader em BuyerDashboard.tsx
+- [x] Aplicar SiteHeader em UserProfile.tsx
+- [x] Remover headers duplicados dessas páginas

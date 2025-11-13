@@ -30,7 +30,7 @@ export default function UploadProduct() {
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
   const [selectedEducationLevels, setSelectedEducationLevels] = useState<string[]>([]);
   const [selectedGrades, setSelectedGrades] = useState<string[]>([]);
-  const [selectedResourceType, setSelectedResourceType] = useState<string>("");
+  const [selectedResourceTypes, setSelectedResourceTypes] = useState<string[]>([]);
 
   const [coverFile, setCoverFile] = useState<File | null>(null);
   const [productFile, setProductFile] = useState<File | null>(null);
@@ -143,7 +143,7 @@ export default function UploadProduct() {
         gradeLevel: selectedEducationLevels.join(','),
         specificGrade: selectedGrades.join(',') || undefined,
         subject: selectedSubjects.join(','),
-        resourceType: selectedResourceType,
+        resourceType: selectedResourceTypes.join(','),
         pageCount: formData.pageCount ? parseInt(formData.pageCount) : undefined,
         coverImageUrl: coverResult.url,
         fileUrl: productResult.url,
@@ -396,25 +396,37 @@ export default function UploadProduct() {
                 </div>
               )}
 
-              {/* Resource Type - Dropdown */}
+              {/* Resource Types - Multi-select Checkboxes */}
               <div className="space-y-2">
-                <Label htmlFor="resourceType">Tipo de Recurso *</Label>
-                <Select
-                  value={selectedResourceType}
-                  onValueChange={setSelectedResourceType}
-                  required
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Selecione o tipo de recurso" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {RESOURCE_TYPES.map((type) => (
-                      <SelectItem key={type.value} value={type.value}>
+                <Label>Tipos de Recurso * (selecione um ou mais)</Label>
+                <div className="border rounded-lg p-4 grid grid-cols-2 gap-3 max-h-64 overflow-y-auto">
+                  {RESOURCE_TYPES.map((type) => (
+                    <div key={type.value} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`resource-type-${type.value}`}
+                        checked={selectedResourceTypes.includes(type.value)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setSelectedResourceTypes([...selectedResourceTypes, type.value]);
+                          } else {
+                            setSelectedResourceTypes(selectedResourceTypes.filter(t => t !== type.value));
+                          }
+                        }}
+                      />
+                      <label
+                        htmlFor={`resource-type-${type.value}`}
+                        className="text-sm cursor-pointer"
+                      >
                         {type.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                      </label>
+                    </div>
+                  ))}
+                </div>
+                {selectedResourceTypes.length > 0 && (
+                  <p className="text-xs text-gray-600 mt-1">
+                    {selectedResourceTypes.length} selecionado(s)
+                  </p>
+                )}
               </div>
 
               {/* Page Count */}

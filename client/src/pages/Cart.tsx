@@ -1,4 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
+import SiteHeader from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
@@ -71,21 +72,7 @@ export default function Cart() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/">
-              <a className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-                {APP_LOGO && <img src={APP_LOGO} alt={APP_TITLE} className="h-10 w-10 object-contain" />}
-                <h1 className="text-2xl font-bold text-blue-900">{APP_TITLE}</h1>
-              </a>
-            </Link>
-            
-            <span className="text-sm text-gray-600">Olá, {user?.name || "Professor(a)"}</span>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="container mx-auto px-4 py-8 max-w-4xl">
         <div className="mb-6">
@@ -205,7 +192,7 @@ export default function Cart() {
               <ShoppingCart className="w-16 h-16 mx-auto text-gray-400 mb-4" />
               <h2 className="text-2xl font-semibold mb-2">Seu carrinho está vazio</h2>
               <p className="text-gray-600 mb-6">
-                Explore nosso marketplace e adicione recursos ao carrinho
+                Explore nossa plataforma e adicione recursos ao carrinho
               </p>
               <Link href="/">
                 <Button>Explorar Recursos</Button>
